@@ -2,6 +2,11 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<script>
+// ★ここを好きな合言葉に書き換えてください（空文字 '' にするとロック解除）
+const PASSCODE = 'Yamachi3';
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -45,6 +50,68 @@
     color: var(--text);
     line-height: 1.42;
   }
+
+  /* 入口ロック画面 */
+  #lock-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #eef2f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .lock-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 20px;
+    width: 100%;
+    max-width: 340px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    text-align: center;
+  }
+  .lock-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #0f172a;
+  }
+  .lock-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .lock-input {
+    width: 100%;
+    padding: 9px 10px;
+    font-size: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .lock-btn {
+    width: 100%;
+    padding: 9px 12px;
+    font-size: 14px;
+    font-weight: bold;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .lock-btn:hover { background: #1e40af; }
+  .lock-err {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #dc2626;
+    min-height: 18px;
+  }
+
+  #app-wrapper { display: none; }
 
   /* 上部固定コントロールバー */
   .top-bar {
@@ -178,7 +245,6 @@
     color: #475569;
   }
 
-  /* PC: 直近30日=3列 / 月別=2列 */
   .grid-30d {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -189,12 +255,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
-  /* 絞り込み結果などで1件のみの月は全幅表示で無駄な空白を防ぐ */
   .grid-monthly.is-single {
     grid-template-columns: 1fr;
   }
 
-  /* カード本体（縦詰め＋はみ出し防止） */
   .card {
     background: var(--card-bg);
     border: 1px solid var(--border);
@@ -235,7 +299,6 @@
     min-width: 0;
   }
 
-  /* 左列：大フォントでも収まる幅を固定確保（はみ出し完全防止） */
   .left-col {
     width: var(--left-w);
     min-width: var(--left-w);
@@ -264,7 +327,6 @@
     font-weight: normal;
   }
 
-  /* 実画像サムネイル（高さ固定・縦を伸ばさない） */
   .thumb-wrap {
     position: relative;
     width: 100%;
@@ -386,7 +448,6 @@
     text-decoration: underline;
   }
 
-  /* 会場行（会場名は途中で切らない）＋右端に目立たないシフト確認ボタン */
   .venue-row {
     display: flex;
     align-items: flex-start;
@@ -503,7 +564,6 @@
     color: var(--muted);
   }
 
-  /* スマホ表示（375pxでも横はみ出しゼロ＆1行バー固定） */
   @media (max-width: 768px) {
     body.font-sm { --left-w: 94px; }
     body.font-md { --left-w: 104px; }
@@ -521,47 +581,61 @@
 </head>
 <body class="font-md">
 
-<div class="top-bar">
-  <div class="bar-main">
-    <div class="btn-group">
-      <button class="btn active" id="tab-miyagi" onclick="setArea('miyagi')">宮城・仙台</button>
-      <button class="btn" id="tab-kanto" onclick="setArea('kanto')">近隣県・首都圏</button>
-    </div>
-
-    <div class="btn-group">
-      <button class="btn btn-xs" id="fs-sm" onclick="setFontSize('sm')">小</button>
-      <button class="btn btn-xs" id="fs-md" onclick="setFontSize('md')">中</button>
-      <button class="btn btn-xs" id="fs-lg" onclick="setFontSize('lg')">大</button>
-      <button class="btn btn-xs" onclick="toggleFullscreen()" title="全画面表示切替">⛶ 全画面</button>
-      <button class="btn btn-xs" id="btn-shift-cfg" onclick="openShiftModal()">シフト設定</button>
-      <button class="btn btn-xs" id="btn-reload" onclick="loadEvents(true)">今すぐ更新</button>
-    </div>
-  </div>
-
-  <div class="mobile-bar">
-    <button class="btn btn-xs" onclick="toggleMobileFilter()">絞り込み／検索 ▼</button>
-    <span class="mobile-summary" id="mobile-summary">すべて</span>
-    <button class="btn btn-xs" onclick="clearFilters()">クリア</button>
-  </div>
-
-  <div class="filter-panel" id="filter-panel">
-    <div class="btn-group" id="cat-wrap"></div>
-    <div class="btn-group">
-      <button class="btn btn-xs rec-btn" id="btn-rec" onclick="toggleRec()">◎ やまっち超おすすめだけ (<span id="rec-cnt">0</span>)</button>
-      <button class="btn btn-xs" id="btn-star" onclick="toggleStarOnly()">★ 気になるのみ</button>
-      <button class="btn btn-xs" id="btn-past" onclick="togglePast()">過去日も表示 (<span id="past-cnt">0</span>)</button>
-      <input type="text" class="search-box" id="kw-input" placeholder="キーワード検索..." oninput="render()">
-      <button class="btn btn-xs" onclick="clearFilters()">クリア</button>
-    </div>
+<!-- 簡易パスコード（合言葉）画面 -->
+<div id="lock-screen">
+  <div class="lock-card">
+    <div class="lock-title">🔒 イベント一覧</div>
+    <div class="lock-sub">合言葉を入力してください（この端末では次回から省略されます）</div>
+    <input type="password" id="pass-input" class="lock-input" placeholder="合言葉を入力" onkeydown="if(event.key==='Enter')tryUnlock()">
+    <button class="lock-btn" onclick="tryUnlock()">開く</button>
+    <div id="lock-err" class="lock-err"></div>
   </div>
 </div>
 
-<div class="container">
-  <div class="status-strip">
-    <span id="meta-info">読み込み中...</span>
-    <span id="today-shift-info"></span>
+<div id="app-wrapper">
+  <div class="top-bar">
+    <div class="bar-main">
+      <div class="btn-group">
+        <button class="btn active" id="tab-miyagi" onclick="setArea('miyagi')">宮城・仙台</button>
+        <button class="btn" id="tab-kanto" onclick="setArea('kanto')">近隣県・首都圏</button>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-xs" id="fs-sm" onclick="setFontSize('sm')">小</button>
+        <button class="btn btn-xs" id="fs-md" onclick="setFontSize('md')">中</button>
+        <button class="btn btn-xs" id="fs-lg" onclick="setFontSize('lg')">大</button>
+        <button class="btn btn-xs" onclick="toggleFullscreen()" title="全画面表示切替">⛶ 全画面</button>
+        <button class="btn btn-xs" id="btn-shift-cfg" onclick="openShiftModal()">シフト設定</button>
+        <button class="btn btn-xs" id="btn-reload" onclick="loadEvents(true)">今すぐ更新</button>
+        <button class="btn btn-xs" onclick="lockApp()" title="ロック画面に戻す">🔒</button>
+      </div>
+    </div>
+
+    <div class="mobile-bar">
+      <button class="btn btn-xs" onclick="toggleMobileFilter()">絞り込み／検索 ▼</button>
+      <span class="mobile-summary" id="mobile-summary">すべて</span>
+      <button class="btn btn-xs" onclick="clearFilters()">クリア</button>
+    </div>
+
+    <div class="filter-panel" id="filter-panel">
+      <div class="btn-group" id="cat-wrap"></div>
+      <div class="btn-group">
+        <button class="btn btn-xs rec-btn" id="btn-rec" onclick="toggleRec()">◎ やまっち超おすすめだけ (<span id="rec-cnt">0</span>)</button>
+        <button class="btn btn-xs" id="btn-star" onclick="toggleStarOnly()">★ 気になるのみ</button>
+        <button class="btn btn-xs" id="btn-past" onclick="togglePast()">過去日も表示 (<span id="past-cnt">0</span>)</button>
+        <input type="text" class="search-box" id="kw-input" placeholder="キーワード検索..." oninput="render()">
+        <button class="btn btn-xs" onclick="clearFilters()">クリア</button>
+      </div>
+    </div>
   </div>
-  <div id="app-root"><div class="loading-box">最新イベントを読み込んでいます...</div></div>
+
+  <div class="container">
+    <div class="status-strip">
+      <span id="meta-info">読み込み中...</span>
+      <span id="today-shift-info"></span>
+    </div>
+    <div id="app-root"><div class="loading-box">最新イベントを読み込んでいます...</div></div>
+  </div>
 </div>
 
 <!-- シフト設定モーダル -->
@@ -594,10 +668,8 @@
 </div>
 
 <script>
-// URL末尾に ?share=1 がある場合だけシフト関連を隠す（通常URLではそのままシフト確認可能）
 const IS_SHARE = new URLSearchParams(location.search).get('share') === '1';
 
-// カテゴリ順：車・バイク・レース／ドローン／撮影・写真／祭り・伝統を先頭に固定
 const CATEGORIES = [
   'すべて', '車・バイク・レース', 'ドローン', '撮影・写真',
   '祭り・伝統', '航空・空港', '建築・見学会', '天文・季節'
@@ -627,6 +699,7 @@ function getTodayYMD() {
   return `${y}-${m}-${d}`;
 }
 
+let appStarted = false;
 let appState = {
   today: getTodayYMD(),
   events: [],
@@ -638,10 +711,46 @@ let appState = {
   stars: JSON.parse(localStorage.getItem('ev_stars_gh') || '{}'),
   skips: JSON.parse(localStorage.getItem('ev_skips_gh') || '{}'),
   shiftResults: JSON.parse(localStorage.getItem('ev_shift_res_gh') || '{}'),
-  shiftOpen: {}, // ページを開き直したときは折りたたみ状態
+  shiftOpen: {},
   useCycle: localStorage.getItem('ev_use_cycle_gh') !== '0',
   customPaidLeaves: JSON.parse(localStorage.getItem('ev_custom_yukyu_gh') || '[]')
 };
+
+/* ====== 簡易パスコード制御 ====== */
+function startApp() {
+  document.getElementById('lock-screen').style.display = 'none';
+  document.getElementById('app-wrapper').style.display = 'block';
+  if (appStarted) return;
+  appStarted = true;
+  if (IS_SHARE) {
+    document.getElementById('btn-shift-cfg').style.display = 'none';
+  }
+  setFontSize(localStorage.getItem('ev_font_gh') || 'md');
+  renderCatButtons();
+  updateTodayShiftBadge();
+  loadEvents(false);
+}
+
+function tryUnlock() {
+  const input = document.getElementById('pass-input');
+  const err = document.getElementById('lock-err');
+  if (input.value.trim() === PASSCODE) {
+    localStorage.setItem('ev_pass_ok_gh', PASSCODE);
+    err.textContent = '';
+    input.value = '';
+    startApp();
+  } else {
+    err.textContent = '合言葉が違います。もう一度入力してください。';
+    input.select();
+  }
+}
+
+function lockApp() {
+  localStorage.removeItem('ev_pass_ok_gh');
+  document.getElementById('app-wrapper').style.display = 'none';
+  document.getElementById('lock-screen').style.display = 'flex';
+  document.getElementById('pass-input').focus();
+}
 
 function esc(s) {
   return String(s || '')
@@ -728,7 +837,6 @@ function toggleSkip(id) {
   render();
 }
 
-/* 画像エラー時：1回だけreferrer設定を外して再試行し、失敗時はジャンルアイコン表示 */
 function handleImgError(imgEl) {
   if (!imgEl.dataset.retried) {
     imgEl.dataset.retried = '1';
@@ -935,7 +1043,6 @@ function buildCard(ev) {
 
   const s = fmtMD(ev.startDate);
   const e = fmtMD(ev.endDate);
-  // 期間は2段にして、文字サイズ「大」でも絶対に左枠へはみ出さない
   const dateHtml = ev.startDate === ev.endDate
     ? `<div class="date-line">${s.md}<span class="date-dow">${s.dow}</span></div>`
     : `<div class="date-line">${s.md}<span class="date-dow">${s.dow}</span>〜</div><div class="date-line">${e.md}<span class="date-dow">${e.dow}</span></div>`;
@@ -1045,7 +1152,6 @@ function render() {
     return true;
   });
 
-  // 直近30日：超おすすめ優先、イルミネーション単独は最後尾に回す
   const next30 = filtered
     .filter(ev => ev.endDate >= appState.today && diffDays(appState.today, ev.startDate) <= 30)
     .sort((a, b) => {
@@ -1101,14 +1207,12 @@ function render() {
   document.getElementById('app-root').innerHTML = html;
 }
 
-/* ====== 起動 ====== */
-if (IS_SHARE) {
-  document.getElementById('btn-shift-cfg').style.display = 'none';
+/* ====== 初回ロック判定 ====== */
+if (!PASSCODE || localStorage.getItem('ev_pass_ok_gh') === PASSCODE) {
+  startApp();
+} else {
+  document.getElementById('pass-input').focus();
 }
-setFontSize(localStorage.getItem('ev_font_gh') || 'md');
-renderCatButtons();
-updateTodayShiftBadge();
-loadEvents(false);
 </script>
 </body>
 </html>
