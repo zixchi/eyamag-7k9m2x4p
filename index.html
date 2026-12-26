@@ -245,7 +245,6 @@ const PASSCODE = 'Yamachi0103';
     color: #475569;
   }
 
-  /* PC: 直近30日=最大3列 / 月別=2列（1〜2件・奇数件でも右側空白なし） */
   .grid-30d {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -691,7 +690,16 @@ const CAT_ICONS = {
   '天文・季節': '🔭'
 };
 
-// 類語検索マップ（ひらがな正規化後のキーワードで展開）
+const THEME_FALLBACK_IMGS = {
+  '車・バイク・レース': 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=800&q=80',
+  'ドローン': 'https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=800&q=80',
+  '撮影・写真': 'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=800&q=80',
+  '祭り・伝統': 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=800&q=80',
+  '航空・空港': 'https://images.unsplash.com/photo-1436491865332-7b61a809bdc9?auto=format&fit=crop&w=800&q=80',
+  '建築・見学会': 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80',
+  '天文・季節': 'https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=800&q=80'
+};
+
 const SEARCH_SYNONYM_GROUPS = [
   ['いるみ', 'いるみねーしょん', 'らいとあっぷ', 'ぺーじぇんと', 'はーばーらいと', 'やけい'],
   ['おーとさろん', 'autosalon', 'tokyo auto salon'],
@@ -736,7 +744,6 @@ let appState = {
   customPaidLeaves: JSON.parse(localStorage.getItem('ev_custom_yukyu_gh') || '[]')
 };
 
-/* ====== 検索用正規化・類語マッチ ====== */
 function normSearch(s) {
   return String(s || '')
     .normalize('NFKC')
@@ -770,7 +777,6 @@ function matchKeyword(ev, rawKw) {
   });
 }
 
-/* ====== 簡易パスコード制御 ====== */
 function startApp() {
   document.getElementById('lock-screen').style.display = 'none';
   document.getElementById('app-wrapper').style.display = 'block';
@@ -899,11 +905,16 @@ function handleImgError(imgEl) {
     imgEl.src = baseSrc + (baseSrc.indexOf('?') === -1 ? '?_r=1' : '&_r=1');
     return;
   }
+  if (!imgEl.dataset.fallbackApplied) {
+    imgEl.dataset.fallbackApplied = '1';
+    const cat = imgEl.dataset.cat || '撮影・写真';
+    imgEl.src = THEME_FALLBACK_IMGS[cat] || THEME_FALLBACK_IMGS['撮影・写真'];
+    return;
+  }
   imgEl.style.display = 'none';
   if (imgEl.nextElementSibling) imgEl.nextElementSibling.style.display = 'flex';
 }
 
-/* ====== 日付・シフト判定 ====== */
 function parseDate(s) {
   const p = s.split('-').map(Number);
   return new Date(p[0], p[1] - 1, p[2]);
@@ -1005,7 +1016,6 @@ function updateTodayShiftBadge() {
   el.innerHTML = `今日 ${m.md}${m.dow}：<span class="s-chip ${shiftClass(s)}">${s}</span>`;
 }
 
-/* ====== モーダル ====== */
 function openShiftModal() {
   if (IS_SHARE) return;
   document.getElementById('chk-use-cycle').checked = appState.useCycle;
@@ -1048,7 +1058,6 @@ function renderPaidLeaveList() {
   el.innerHTML = defaults + customs;
 }
 
-/* ====== データ読み込み ====== */
 async function loadEvents(isManual) {
   const btn = document.getElementById('btn-reload');
   if (isManual) {
@@ -1080,7 +1089,6 @@ async function loadEvents(isManual) {
   }
 }
 
-/* ====== 描画 ====== */
 function renderCatButtons() {
   document.getElementById('cat-wrap').innerHTML = CATEGORIES.map(c =>
     `<button class="btn btn-xs ${appState.category === c ? 'active' : ''}" onclick="appState.category='${c}';renderCatButtons();render();">${c}</button>`
@@ -1103,8 +1111,9 @@ function buildCard(ev) {
   const yearTxt = s.year === e.year ? `${s.year}年` : `${s.year}〜${e.year}年`;
   const icon = CAT_ICONS[ev.category] || '📅';
 
-  const imgInner = ev.img
-    ? `<img src="${esc(ev.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="handleImgError(this)"><div class="thumb-fallback" style="display:none;">${icon}</div>`
+  const imgSrc = ev.img || THEME_FALLBACK_IMGS[ev.category] || THEME_FALLBACK_IMGS['撮影・写真'];
+  const imgInner = imgSrc
+    ? `<img src="${esc(imgSrc)}" alt="" data-cat="${esc(ev.category)}" loading="lazy" referrerpolicy="no-referrer" onerror="handleImgError(this)"><div class="thumb-fallback" style="display:none;">${icon}</div>`
     : `<div class="thumb-fallback">${icon}</div>`;
 
   let shiftHtml = '';
@@ -1265,7 +1274,6 @@ function render() {
   document.getElementById('app-root').innerHTML = html;
 }
 
-/* ====== 初回ロック判定 ====== */
 if (!PASSCODE || localStorage.getItem('ev_pass_ok_gh') === PASSCODE) {
   startApp();
 } else {
