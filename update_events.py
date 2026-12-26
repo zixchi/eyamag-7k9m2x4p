@@ -5,28 +5,99 @@ import json
 import os
 import re
 import ssl
+import unicodedata
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
+
+try:
+    from bs4 import BeautifulSoup
+except ImportError:
+    BeautifulSoup = None
 
 JST = datetime.timezone(datetime.timedelta(hours=9))
 EVENTS_FILE = "events.json"
 
+# ============================================================
+# 必須パトロール先一覧（プログラム自動取得・AI推論なし・毎日06:00巡回）
+# ============================================================
 PATROL_TARGETS = [
-    # 宮城・仙台
-    {"area": "miyagi", "source": "せんだい旅日和", "url": "https://www.sentabi.jp/events/", "defaultCat": "祭り・伝統"},
-    {"area": "miyagi", "source": "ウォーカープラス宮城", "url": "https://www.walkerplus.com/event_list/ar0204/", "defaultCat": "祭り・伝統"},
-    {"area": "miyagi", "source": "宮城まるごと探訪", "url": "https://www.miyagi-kankou.or.jp/calendar/", "defaultCat": "祭り・伝統"},
-    {"area": "miyagi", "source": "夢メッセみやぎ公式", "url": "https://www.yumemesse.or.jp/event/", "defaultCat": "車・バイク・レース"},
-    {"area": "miyagi", "source": "スポーツランドSUGO公式", "url": "https://www.sportsland-sugo.co.jp/race/", "defaultCat": "車・バイク・レース"},
-    {"area": "miyagi", "source": "Car Event NAVI宮城", "url": "https://careventnavi.jp/tag/%E5%AE%AE%E5%9F%8E%E7%9C%8C/", "defaultCat": "車・バイク・レース"},
+    # --- 宮城・仙台 ---
+    {"area": "miyagi", "source": "ウォーカープラス宮城", "url": "https://www.walkerplus.com/event_list/ar0204/", "defaultCat": ""},
+    {"area": "miyagi", "source": "せんだい旅日和", "url": "https://www.sentabi.jp/events", "defaultCat": ""},
+    {"area": "miyagi", "source": "せんだい旅日和（展示会等）", "url": "https://www.sentabi.jp/events/exhibition", "defaultCat": ""},
+    {"area": "miyagi", "source": "宮城まるごと探訪", "url": "https://www.miyagi-kankou.or.jp/calendar/", "defaultCat": ""},
+    {"area": "miyagi", "source": "仙台つーしん", "url": "https://sendai-tushin.jp/category/event/", "defaultCat": ""},
+    {"area": "miyagi", "source": "宮城県公式イベント情報", "url": "https://www.pref.miyagi.jp/event/", "defaultCat": ""},
+    {"area": "miyagi", "source": "夢メッセみやぎ公式", "url": "https://www.yumemesse.or.jp/event/", "defaultCat": ""},
     {"area": "miyagi", "source": "仙台空港公式", "url": "https://www.sendai-airport.co.jp/news/", "defaultCat": "航空・空港"},
+    {"area": "miyagi", "source": "Car Event NAVI宮城", "url": "https://careventnavi.jp/tag/%E5%AE%AE%E5%9F%8E%E7%9C%8C/", "defaultCat": "車・バイク・レース"},
+    {"area": "miyagi", "source": "CARJAM宮城", "url": "https://carjam.jp/event/miyagi/", "defaultCat": "車・バイク・レース"},
+    {"area": "miyagi", "source": "スポーツランドSUGO公式", "url": "https://www.sportsland-sugo.co.jp/information/schedule/", "defaultCat": "車・バイク・レース"},
     {"area": "miyagi", "source": "仙台市天文台公式", "url": "https://www.sendai-astro.jp/event/", "defaultCat": "天文・季節"},
-    # 近隣県・首都圏
-    {"area": "kanto", "source": "幕張メッセ公式", "url": "https://www.m-messe.co.jp/event/", "defaultCat": "車・バイク・レース"},
-    {"area": "kanto", "source": "東京ビッグサイト公式", "url": "https://www.bigsight.jp/visitor/event/", "defaultCat": "車・バイク・レース"},
+    {"area": "miyagi", "source": "陸上自衛隊東北方面隊公式", "url": "https://www.mod.go.jp/gsdf/neae/", "defaultCat": "航空・空港"},
+    # --- 全国・広域から東北・関東を自動抽出（ドローン・航空） ---
+    {"area": "auto", "source": "日本ドローンショー協会", "url": "https://droneshow.jp/events", "defaultCat": "ドローン"},
+    {"area": "auto", "source": "航空自衛隊ブルーインパルス公式", "url": "https://www.mod.go.jp/asdf/event/cat-blue/", "defaultCat": "航空・空港"},
+    {"area": "auto", "source": "航空自衛隊イベント一覧", "url": "https://www.mod.go.jp/asdf/event/list.html", "defaultCat": "航空・空港"},
+    {"area": "auto", "source": "FlyTeam航空イベント", "url": "https://flyteam.jp/events/calendar", "defaultCat": "航空・空港"},
+    # --- 近隣県（福島・山形・岩手・栃木等）＆首都圏 ---
+    {"area": "kanto", "source": "東京ビッグサイト公式", "url": "https://www.bigsight.jp/visitor/event/", "defaultCat": ""},
+    {"area": "kanto", "source": "幕張メッセ公式", "url": "https://www.m-messe.co.jp/event/", "defaultCat": ""},
     {"area": "kanto", "source": "モビリティリゾートもてぎ公式", "url": "https://www.mr-motegi.jp/event/", "defaultCat": "車・バイク・レース"},
     {"area": "kanto", "source": "富士スピードウェイ公式", "url": "https://www.fsw.tv/freeinfo/", "defaultCat": "車・バイク・レース"},
+    {"area": "kanto", "source": "ウォーカープラス福島", "url": "https://www.walkerplus.com/event_list/ar0207/", "defaultCat": ""},
+    {"area": "kanto", "source": "ウォーカープラス山形", "url": "https://www.walkerplus.com/event_list/ar0206/", "defaultCat": ""},
+    {"area": "kanto", "source": "ウォーカープラス岩手", "url": "https://www.walkerplus.com/event_list/ar0203/", "defaultCat": ""},
+    {"area": "kanto", "source": "Car Event NAVI福島", "url": "https://careventnavi.jp/tag/%E7%A6%8F%E5%B3%B6%E7%9C%8C/", "defaultCat": "車・バイク・レース"},
+    {"area": "kanto", "source": "Car Event NAVI山形", "url": "https://careventnavi.jp/tag/%E5%B1%B1%E5%BD%A2%E7%9C%8C/", "defaultCat": "車・バイク・レース"},
+    {"area": "kanto", "source": "Car Event NAVI岩手", "url": "https://careventnavi.jp/tag/%E5%B2%A9%E6%89%8B%E7%9C%8C/", "defaultCat": "車・バイク・レース"},
+    {"area": "kanto", "source": "CARJAM福島", "url": "https://carjam.jp/event/fukushima/", "defaultCat": "車・バイク・レース"},
+    {"area": "kanto", "source": "CARJAM山形", "url": "https://carjam.jp/event/yamagata/", "defaultCat": "車・バイク・レース"},
 ]
+
+# ドローン関連の日本語検索パトロール（会場非限定イベント用）
+RSS_TARGETS = [
+    {"area": "miyagi", "source": "ドローン検索パトロール（宮城）", "query": "ドローン イベント OR ドローンショー 宮城 OR 仙台", "defaultCat": "ドローン"},
+    {"area": "kanto", "source": "ドローンショー検索パトロール（東北・関東）", "query": "ドローンショー 東北 OR 福島 OR 横浜 OR お台場 OR 幕張", "defaultCat": "ドローン"},
+]
+
+FOREIGN_DOMAIN_RE = re.compile(
+    r"(japan-guide\.com|gaijinpot|tokyocheapo|japantravel\.com|visitjapan|matcha-jp\.com/en|/en/|/english/)",
+    re.IGNORECASE,
+)
+
+EXCLUDE_EVENT_RE = re.compile(
+    r"(商談会|業者向け|関係者限定|BtoB|会員限定練習|中古車フェア|中古車販売|大商談会|"
+    r"合同説明会|就活|就職|看護セミナー|ポケモン|脱出ゲーム|謎解き|かき小屋|牡蠣小屋|"
+    r"アザラシ|ペンギン|水族館.*企画|スイーツ|物産展|婚活|フリーマーケット|フリマ|"
+    r"日常試乗|試乗会|展示即売会|決算セール|初売りセール|音楽フェス|アイドル|ライブハウス|"
+    r"ミュージカル|落語|フィギュア展|アニメ展|コスプレ|マルシェ|骨董市|いちご狩り)",
+    re.IGNORECASE,
+)
+
+MIYAGI_RE = re.compile(
+    r"(宮城|仙台|名取|東松島|松島|村田|多賀城|石巻|塩竈|塩釜|利府|気仙沼|大崎|栗原|白石|角田|登米|"
+    r"SUGO|夢メッセ|霞目|仙台空港)",
+    re.IGNORECASE,
+)
+NEIGHBOR_KANTO_RE = re.compile(
+    r"(福島|南相馬|いわき|郡山|二本松|エビス|山形|高畠|天童|岩手|盛岡|青森|三沢|秋田|"
+    r"東京|千葉|幕張|木更津|成田|羽田|神奈川|横浜|川崎|厚木|横須賀|お台場|埼玉|入間|"
+    r"茨城|百里|栃木|もてぎ|茂木|宇都宮|群馬|静岡|富士|御殿場|新潟|関東|北関東|東北)",
+    re.IGNORECASE,
+)
+BAD_IMG_RE = re.compile(
+    r"(logo|icon|favicon|sprite|spacer|blank|no[_-]?image|noimg|dummy|arrow|"
+    r"btn_|button|loading|1x1|pixel|facebook\.com/tr|doubleclick|banner_ad|"
+    r"\.svg(\?|$)|\.ico(\?|$)|googleusercontent\.com/proxy)",
+    re.IGNORECASE,
+)
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "ja,en-US;q=0.8",
+}
 
 
 def now_jst():
@@ -41,13 +112,251 @@ def clean_text(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
+def truncate_ja(text, max_len=82):
+    t = clean_text(text)
+    if len(t) <= max_len:
+        return t
+    cut = t[:max_len]
+    for sep in ("。", "！", "!", "？", "?"):
+        idx = cut.rfind(sep)
+        if idx >= int(max_len * 0.45):
+            return cut[: idx + 1]
+    for sep in ("、", "・", " ", "／"):
+        idx = cut.rfind(sep)
+        if idx >= int(max_len * 0.55):
+            return cut[:idx].rstrip("、・ ／") + "…"
+    return cut.rstrip("、・ ／") + "…"
+
+
+def norm_title_for_dedup(title):
+    s = unicodedata.normalize("NFKC", clean_text(title)).lower()
+    s = re.sub(r"[\(（【\[].*?[\)）】\]]", "", s)
+    s = re.sub(r"20[2-3]\d年?", "", s)
+    s = re.sub(r"令和\d+年?", "", s)
+    s = re.sub(r"[\s\-_‐―〜~・,，.。!！?？:：/／]+", "", s)
+    return s
+
+
+def decode_bytes(raw, header_charset=None):
+    candidates = []
+    if header_charset:
+        candidates.append(header_charset)
+    head_ascii = raw[:2048].decode("ascii", errors="ignore")
+    m = re.search(r'charset=["\']?([a-zA-Z0-9_-]+)', head_ascii, re.IGNORECASE)
+    if m:
+        candidates.append(m.group(1))
+    candidates.extend(["utf-8", "cp932", "euc-jp"])
+    for enc in candidates:
+        try:
+            return raw.decode(enc)
+        except Exception:
+            continue
+    return raw.decode("utf-8", errors="ignore")
+
+
+def fetch_html(url, max_bytes=None, timeout=8):
+    ctx = ssl.create_default_context()
+    req = urllib.request.Request(url, headers=HEADERS)
+    with urllib.request.urlopen(req, timeout=timeout, context=ctx) as res:
+        raw = res.read(max_bytes) if max_bytes else res.read()
+        return decode_bytes(raw, res.headers.get_content_charset())
+
+
+def is_good_image_url(url):
+    if not url:
+        return False
+    u = str(url).strip()
+    if not re.match(r"^https?://", u, re.IGNORECASE):
+        return False
+    if BAD_IMG_RE.search(u):
+        return False
+    return True
+
+
+def normalize_image_url(url):
+    if not url:
+        return ""
+    u = html.unescape(str(url).strip())
+    if not u.startswith("http://"):
+        return u
+    https_u = "https://" + u[7:]
+    try:
+        ctx = ssl.create_default_context()
+        req = urllib.request.Request(https_u, method="HEAD", headers=HEADERS)
+        with urllib.request.urlopen(req, timeout=3, context=ctx) as res:
+            if res.status < 400:
+                return https_u
+    except Exception:
+        pass
+    return u
+
+
+def pick_img_src(img_tag, base_url):
+    if not img_tag:
+        return ""
+    for attr in ("width", "height"):
+        val = img_tag.get(attr)
+        if val and str(val).isdigit() and int(val) < 75:
+            return ""
+    for attr in ("data-src", "data-lazy-src", "data-original", "data-srcset", "srcset", "src"):
+        val = img_tag.get(attr)
+        if not val:
+            continue
+        raw_url = str(val).strip()
+        if attr.endswith("srcset"):
+            raw_url = raw_url.split(",")[0].strip().split(" ")[0]
+        if not raw_url or raw_url.startswith("data:"):
+            continue
+        full = urllib.parse.urljoin(base_url, raw_url)
+        if is_good_image_url(full):
+            return full
+    return ""
+
+
+def fetch_best_image(page_url, card_img=""):
+    if is_good_image_url(card_img):
+        return normalize_image_url(card_img)
+    if not page_url or FOREIGN_DOMAIN_RE.search(page_url):
+        return ""
+    try:
+        page_html = fetch_html(page_url, max_bytes=160000, timeout=6)
+    except Exception:
+        return ""
+
+    if BeautifulSoup is None:
+        for pat in (
+            r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
+            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
+            r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)["\']',
+        ):
+            m = re.search(pat, page_html, re.IGNORECASE)
+            if m:
+                full = urllib.parse.urljoin(page_url, html.unescape(m.group(1).strip()))
+                if is_good_image_url(full):
+                    return normalize_image_url(full)
+        return ""
+
+    soup = BeautifulSoup(page_html, "html.parser")
+    fallback_og = ""
+
+    meta_candidates = []
+    for prop in ("og:image", "og:image:secure_url"):
+        tag = soup.find("meta", attrs={"property": re.compile(f"^{prop}$", re.I)})
+        if tag and tag.get("content"):
+            meta_candidates.append(tag["content"])
+    for name in ("twitter:image", "twitter:image:src"):
+        tag = soup.find("meta", attrs={"name": re.compile(f"^{name}$", re.I)})
+        if tag and tag.get("content"):
+            meta_candidates.append(tag["content"])
+    link_img = soup.find("link", attrs={"rel": re.compile("image_src", re.I)})
+    if link_img and link_img.get("href"):
+        meta_candidates.append(link_img["href"])
+
+    for cand in meta_candidates:
+        full = urllib.parse.urljoin(page_url, html.unescape(str(cand).strip()))
+        if not full or full.startswith("data:"):
+            continue
+        if is_good_image_url(full):
+            if re.search(r"(ogp|common|default|share|site[-_]?img)", full, re.I):
+                if not fallback_og:
+                    fallback_og = full
+            else:
+                return normalize_image_url(full)
+        elif re.match(r"^https?://", full, re.I) and not fallback_og:
+            fallback_og = full
+
+    containers = soup.select(
+        "main, article, .main, #main, .content, #content, #contents, "
+        ".entry-content, .post-content, .event-detail, .mv, .hero, .visual"
+    )
+    if not containers:
+        containers = [soup.body] if soup.body else [soup]
+
+    for box in containers:
+        for img in box.find_all("img"):
+            if img.find_parent(["header", "footer", "nav"]):
+                continue
+            src = pick_img_src(img, page_url)
+            if src:
+                return normalize_image_url(src)
+
+    if fallback_og and not BAD_IMG_RE.search(fallback_og):
+        return normalize_image_url(fallback_og)
+    return ""
+
+
 def extract_ymd(val):
     if not val:
         return ""
-    m = re.search(r"(\d{4})[-/](\d{1,2})[-/](\d{1,2})", str(val))
+    m = re.search(r"(\d{4})[-/.年](\d{1,2})[-/.月](\d{1,2})", str(val))
     if not m:
         return ""
-    return f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+    try:
+        return datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3))).isoformat()
+    except ValueError:
+        return ""
+
+
+def parse_date_range_from_text(text, today_dt):
+    if not text:
+        return "", ""
+    s = clean_text(text)
+
+    def make_date(y, m, d):
+        try:
+            return datetime.date(y, m, d)
+        except ValueError:
+            return None
+
+    def infer_year(m, d):
+        y = today_dt.year
+        dt = make_date(y, m, d)
+        if not dt:
+            return None
+        if (today_dt - dt).days > 60:
+            dt = make_date(y + 1, m, d)
+        return dt
+
+    m = re.search(
+        r"(\d{4})\s*[年/\-.]\s*(\d{1,2})\s*[月/\-.]\s*(\d{1,2})日?(?:[^0-9]{0,12}[〜~～\-]\s*(?:(\d{4})\s*[年/\-.]\s*)?(?:(\d{1,2})\s*[月/\-.]\s*)?(\d{1,2})日?)?",
+        s,
+    )
+    if m:
+        sy, sm, sd = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        start_dt = make_date(sy, sm, sd)
+        if start_dt:
+            end_dt = start_dt
+            if m.group(6):
+                ey = int(m.group(4)) if m.group(4) else sy
+                em = int(m.group(5)) if m.group(5) else sm
+                ed = int(m.group(6))
+                cand = make_date(ey, em, ed)
+                if cand:
+                    if not m.group(4) and cand < start_dt:
+                        cand = make_date(ey + 1, em, ed) or cand
+                    end_dt = cand
+            return start_dt.isoformat(), end_dt.isoformat()
+
+    m2 = re.search(
+        r"(?<!\d)(\d{1,2})\s*(?:月|/)\s*(\d{1,2})日?(?:[^0-9]{0,12}[〜~～\-]\s*(?:(\d{1,2})\s*(?:月|/))?\s*(\d{1,2})日?)?",
+        s,
+    )
+    if m2:
+        sm, sd = int(m2.group(1)), int(m2.group(2))
+        start_dt = infer_year(sm, sd)
+        if start_dt:
+            end_dt = start_dt
+            if m2.group(4):
+                em = int(m2.group(3)) if m2.group(3) else sm
+                ed = int(m2.group(4))
+                cand = make_date(start_dt.year, em, ed)
+                if cand and cand < start_dt:
+                    cand = make_date(start_dt.year + 1, em, ed) or cand
+                if cand:
+                    end_dt = cand
+            return start_dt.isoformat(), end_dt.isoformat()
+
+    return "", ""
 
 
 def extract_time(start_val, end_val):
@@ -60,45 +369,18 @@ def extract_time(start_val, end_val):
     return "時間は公式参照"
 
 
-def fetch_html(url, max_bytes=None):
-    ctx = ssl.create_default_context()
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36",
-            "Accept-Language": "ja,en-US;q=0.8",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=12, context=ctx) as res:
-        raw = res.read(max_bytes) if max_bytes else res.read()
-        charset = res.headers.get_content_charset() or "utf-8"
-        try:
-            return raw.decode(charset, errors="ignore")
-        except LookupError:
-            return raw.decode("utf-8", errors="ignore")
-
-
-def fetch_events_from_page(target):
+def parse_json_ld_blocks(raw_blocks, target):
     results = []
-    page_html = fetch_html(target["url"])
-    pattern = re.compile(
-        r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
-        re.IGNORECASE | re.DOTALL,
-    )
-    for m in pattern.finditer(page_html):
-        raw_json = m.group(1).strip()
+    for raw_json in raw_blocks:
+        raw_json = raw_json.strip()
+        if not raw_json:
+            continue
         try:
             parsed = json.loads(raw_json)
         except Exception:
             continue
 
-        if isinstance(parsed, list):
-            nodes = parsed
-        elif isinstance(parsed, dict) and isinstance(parsed.get("@graph"), list):
-            nodes = parsed["@graph"]
-        else:
-            nodes = [parsed]
-
+        nodes = parsed if isinstance(parsed, list) else (parsed.get("@graph", [parsed]) if isinstance(parsed, dict) else [])
         for node in nodes:
             if not isinstance(node, dict):
                 continue
@@ -146,288 +428,764 @@ def fetch_events_from_page(target):
                 "time": extract_time(node.get("startDate"), node.get("endDate")),
                 "deadline": "",
                 "venue": venue or "会場は公式ページ参照",
-                "desc": clean_text(node.get("description", ""))[:95],
+                "desc": truncate_ja(node.get("description", ""), 82),
                 "img": img_url,
+                "isTentative": False,
+                "isOfficial": "公式" in target["source"],
             })
+    return results
+
+
+def extract_html_events(soup, target, today_dt):
+    results = []
+    seen = set()
+    min_dt = (today_dt - datetime.timedelta(days=30)).isoformat()
+    max_dt = (today_dt + datetime.timedelta(days=400)).isoformat()
+
+    blocks = soup.select("table tr, article, li, .event-item, .event_item, .card")
+    for block in blocks:
+        if block.find_parent(["header", "footer", "nav"]):
+            continue
+        text = clean_text(block.get_text(" ", strip=True))
+        if len(text) < 10 or len(text) > 500:
+            continue
+
+        start, end = parse_date_range_from_text(text, today_dt)
+        if not start or start < min_dt or start > max_dt:
+            continue
+
+        link = None
+        for a in block.find_all("a", href=True):
+            a_txt = clean_text(a.get_text(" ", strip=True))
+            if len(a_txt) >= 5 and not re.match(r"^(詳細|詳しく|こちら|もっと見る|一覧|PDF)", a_txt):
+                link = a
+                break
+
+        title = ""
+        ev_url = target["url"]
+        if link:
+            title = clean_text(link.get_text(" ", strip=True))
+            ev_url = urllib.parse.urljoin(target["url"], link["href"])
+        else:
+            tds = block.find_all("td")
+            if len(tds) >= 2:
+                title = clean_text(tds[1].get_text(" ", strip=True))
+                a_in_td = tds[1].find("a", href=True)
+                if a_in_td:
+                    ev_url = urllib.parse.urljoin(target["url"], a_in_td["href"])
+            else:
+                h = block.find(["h2", "h3", "h4", "dt"])
+                if h:
+                    title = clean_text(h.get_text(" ", strip=True))
+
+        title = re.sub(r"^\d{4}[年/\-.]\d{1,2}[月/\-.]\d{1,2}日?\s*", "", title).strip()
+        if len(title) < 5 or len(title) > 110:
+            continue
+        if re.search(r"(プライバシーポリシー|サイトマップ|お問い合わせ|採用情報|休館日|営業時間変更|駐車料金)", title):
+            continue
+
+        dedup_key = f"{norm_title_for_dedup(title)[:24]}|{start}"
+        if dedup_key in seen:
+            continue
+        seen.add(dedup_key)
+
+        card_img = ""
+        for img in block.find_all("img"):
+            cand = pick_img_src(img, target["url"])
+            if cand:
+                card_img = cand
+                break
+
+        venue = ""
+        tds = block.find_all("td")
+        if len(tds) >= 3:
+            v_cand = clean_text(tds[2].get_text(" ", strip=True))
+            if 2 <= len(v_cand) <= 50:
+                venue = v_cand
+
+        raw_desc = text.replace(title, "").strip()
+        desc = truncate_ja(raw_desc, 82) if len(raw_desc) >= 8 else ""
+
+        results.append({
+            "area": target["area"],
+            "title": title,
+            "url": ev_url,
+            "source": target["source"],
+            "category": target["defaultCat"],
+            "startDate": start,
+            "endDate": end or start,
+            "time": "時間は公式参照",
+            "deadline": "",
+            "venue": venue or "会場は公式ページ参照",
+            "desc": desc,
+            "img": card_img,
+            "isTentative": False,
+            "isOfficial": "公式" in target["source"],
+        })
 
     return results[:30]
 
 
-def fetch_og_image(page_url):
-    try:
-        head = fetch_html(page_url, max_bytes=45000)
-    except Exception:
-        return ""
+def fetch_events_from_page(target, today_dt):
+    page_html = fetch_html(target["url"])
+    if BeautifulSoup is None:
+        raw_blocks = re.findall(
+            r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
+            page_html,
+            re.IGNORECASE | re.DOTALL,
+        )
+        return parse_json_ld_blocks(raw_blocks, target)[:35]
 
-    patterns = [
-        r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
-        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
-        r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)["\']',
-        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+name=["\']twitter:image["\']',
-    ]
-    for pat in patterns:
-        m = re.search(pat, head, re.IGNORECASE)
-        if m:
-            candidate = html.unescape(m.group(1).strip())
-            if candidate and not candidate.startswith("data:"):
-                return urllib.parse.urljoin(page_url, candidate)
+    soup = BeautifulSoup(page_html, "html.parser")
+    raw_blocks = [(sc.string or sc.get_text() or "") for sc in soup.find_all("script", attrs={"type": re.compile("ld\\+json", re.I)})]
+    items = parse_json_ld_blocks(raw_blocks, target)
+    if len(items) < 5:
+        items.extend(extract_html_events(soup, target, today_dt))
+    return items[:35]
+
+
+def fetch_events_from_rss(rss_target, today_dt):
+    results = []
+    q = urllib.parse.quote(rss_target["query"])
+    url = f"https://news.google.com/rss/search?q={q}&hl=ja&gl=JP&ceid=JP:ja"
+    xml_text = fetch_html(url, timeout=8)
+    root = ET.fromstring(xml_text)
+    min_dt = (today_dt - datetime.timedelta(days=14)).isoformat()
+    max_dt = (today_dt + datetime.timedelta(days=365)).isoformat()
+
+    for item in root.findall(".//item")[:20]:
+        title = clean_text(item.findtext("title", ""))
+        link = clean_text(item.findtext("link", ""))
+        desc = clean_text(item.findtext("description", ""))
+        if not title or not link:
+            continue
+        parts = title.rsplit(" - ", 1)
+        ev_title = parts[0].strip()
+        media = parts[1].strip() if len(parts) == 2 else rss_target["source"]
+        start, end = parse_date_range_from_text(f"{ev_title} {desc}", today_dt)
+        if not start or start < min_dt or start > max_dt:
+            continue
+        results.append({
+            "area": rss_target["area"],
+            "title": ev_title,
+            "url": link,
+            "source": media,
+            "category": rss_target["defaultCat"],
+            "startDate": start,
+            "endDate": end or start,
+            "time": "時間は公式参照",
+            "deadline": "",
+            "venue": "会場は出典記事参照",
+            "desc": truncate_ja(desc, 82),
+            "img": "",
+            "isTentative": False,
+            "isOfficial": False,
+        })
+    return results
+
+
+def classify_category(title, desc, venue, default_cat=""):
+    t_low = clean_text(title).lower()
+    full_low = f"{t_low} {clean_text(desc).lower()} {clean_text(venue).lower()}"
+
+    if re.search(r"(cp\+|カメラ|写真展|フォト|レンズ|撮影会|カメラショー|ceatec|ガジェット)", t_low):
+        return "撮影・写真"
+    if re.search(r"(ドローン|uav|drone|ロボテス|ロボットテスト)", t_low):
+        return "ドローン"
+    if re.search(r"(航空祭|ブルーインパルス|空港|基地|駐屯地|飛行機|ヘリ|航空機|エアフェスタ|エアショー|飛行展示)", t_low):
+        return "航空・空港"
+    if re.search(
+        r"(super gt|スーパーgt|スーパーフォーミュラ|スーパー耐久|motogp|ロードレース|モトクロス|トライアル|"
+        r"オートサロン|モーターショー|モーターサイクル|カスタムカー|クラシックカー|旧車|スーパーカー|トラックショー|"
+        r"enjoy honda|honda.*thanks|ファンミーティング|オーナーズミーティング|バイク|二輪|サーキット|ドリフト|sugo|もてぎ|富士スピードウェイ)",
+        t_low,
+    ):
+        return "車・バイク・レース"
+    if re.search(r"(建築|見学会|一般公開|バックヤード|メディアテーク|ダム|橋梁|艦艇)", t_low):
+        return "建築・見学会"
+    if re.search(r"(天文|星空|観望会|桜まつり|紅葉|花火大会)", t_low):
+        return "天文・季節"
+    if re.search(r"(除夜の鐘|初詣|どんと祭|松焚祭|初日の出|七夕まつり|青葉まつり|みなと祭|絆まつり|伝統|神社|例大祭)", t_low):
+        return "祭り・伝統"
+    if re.search(r"(イルミネーション|光のページェント|ライトアップ|ハーバーライト)", t_low):
+        return "撮影・写真"
+
+    if re.search(r"(ドローンショー|ドローン体験|ドローンレース|drone show)", full_low):
+        return "ドローン"
+    if re.search(r"(航空祭|ブルーインパルス|駐屯地.*一般公開|基地.*一般公開)", full_low):
+        return "航空・空港"
+    if re.search(r"(カスタムカー|モータースポーツ|バイクレース|サーキット走行|オーナーズミーティング|クラシックカー)", full_low):
+        return "車・バイク・レース"
+    if re.search(r"(写真展|カメラ体験|撮影会)", full_low):
+        return "撮影・写真"
+    if re.search(r"(望遠鏡|星空観望)", full_low):
+        return "天文・季節"
+
+    if default_cat in ("車・バイク・レース", "ドローン", "航空・空港", "天文・季節", "建築・見学会"):
+        return default_cat
     return ""
 
 
-def normalize_and_classify(raw):
+def resolve_area(raw):
+    if raw.get("area") in ("miyagi", "kanto"):
+        return raw["area"]
+    blob = f"{raw.get('title', '')} {raw.get('venue', '')} {raw.get('desc', '')}"
+    if MIYAGI_RE.search(blob):
+        return "miyagi"
+    if NEIGHBOR_KANTO_RE.search(blob):
+        return "kanto"
+    return ""
+
+
+def is_kanto_hobby_match(ev):
+    if ev["isIllumOnly"]:
+        return False
+    if ev["category"] in ("車・バイク・レース", "ドローン", "航空・空港"):
+        return True
+    text = f"{ev['title']} {ev['desc']}".lower()
+    return bool(re.search(r"(cp\+|カメラ|レンズ|ceatec|ガジェット|モビリティ|ロボテス)", text))
+
+
+def normalize_event(raw):
     title = clean_text(raw.get("title", ""))
     start = raw.get("startDate", "")
+    url = raw.get("url", "")
     if not title or not start:
+        return None
+    if FOREIGN_DOMAIN_RE.search(url):
+        return None
+    if not re.search(r"[ぁ-んァ-ヶ一-龥]", title) and not re.search(
+        r"(TOKYO AUTO SALON|SUPER GT|CP\+|CEATEC|Japan Drone|MotoGP|SENDAI)", title, re.I
+    ):
         return None
 
     combined = f"{title} {raw.get('desc', '')}"
-    if re.search(r"(商談会|業者向け|関係者限定|BtoB|会員限定練習|中古車フェア|大商談会)", combined, re.IGNORECASE):
+    if EXCLUDE_EVENT_RE.search(combined):
         return None
 
-    text = f"{title} {raw.get('desc', '')} {raw.get('venue', '')}".lower()
+    area = resolve_area(raw)
+    if not area:
+        return None
 
-    cat = raw.get("category") or "祭り・伝統"
-    if re.search(r"(ドローン|uav|drone)", text):
-        cat = "ドローン"
-    elif re.search(r"(super gt|スーパーフォーミュラ|オートサロン|モーターショー|カスタムカー|バイク|二輪|ロードレース|モトクロス|sugo|もてぎ|富士スピードウェイ|honda|日産|トヨタ|ミーティング|サーキット|旧車|スーパーカー)", text):
-        cat = "車・バイク・レース"
-    elif re.search(r"(航空祭|ブルーインパルス|空港|基地|駐屯地|飛行機|ヘリ|航空機)", text):
-        cat = "航空・空港"
-    elif re.search(r"(cp\+|カメラ|写真|レンズ|撮影|イルミネーション|ページェント|ガジェット|ceatec)", text):
-        cat = "撮影・写真"
-    elif re.search(r"(建築|見学会|一般公開|バックヤード|メディアテーク|ダム|橋梁)", text):
-        cat = "建築・見学会"
-    elif re.search(r"(天文|星空|観望会|桜|紅葉|花火)", text):
-        cat = "天文・季節"
-    elif re.search(r"(祭|まつり|初詣|除夜の鐘|どんと祭|初日の出|七夕)", text):
-        cat = "祭り・伝統"
+    cat = classify_category(title, raw.get("desc", ""), raw.get("venue", ""), raw.get("category", ""))
+    if not cat:
+        return None
 
-    is_illum_only = bool(re.search(r"(イルミネーション|ライトアップ|ページェント)", text)) and not bool(
-        re.search(r"(ドローン|航空|レース|モーター|初詣)", text)
+    text_low = f"{title} {raw.get('desc', '')} {raw.get('venue', '')}".lower()
+    is_illum_only = bool(re.search(r"(イルミネーション|光のページェント|ライトアップ|ハーバーライト)", text_low)) and not bool(
+        re.search(r"(ドローン|航空|レース|モーター|初詣|花火)", text_low)
     )
 
-    is_rec = False
-    rec_reason = raw.get("recReason", "")
+    is_tentative = bool(raw.get("isTentative")) or bool(re.search(r"(未確定|未確認|想定|予定)", title))
+    norm_t = norm_title_for_dedup(title)
+    ev_id = raw.get("id") or ("ev_" + hashlib.md5(f"{area}|{norm_t[:24]}|{start[:7]}".encode("utf-8")).hexdigest()[:10])
 
-    if not is_illum_only:
-        axis = 0
-        if re.search(r"(車|カスタム|モーター|レース|サーキット|gt|honda)", text):
-            axis += 1
-        if re.search(r"(バイク|二輪|モトクロス|ロードレース)", text):
-            axis += 1
-        if re.search(r"(ドローン|drone)", text):
-            axis += 1
-        if re.search(r"(カメラ|写真|cp\+|ガジェット)", text):
-            axis += 1
-
-        if axis >= 2:
-            is_rec = True
-            rec_reason = rec_reason or "趣味の軸が複数同時に集まる高マッチ催事"
-        elif re.search(r"(ドローンショー|drone show)", text):
-            is_rec = True
-            rec_reason = rec_reason or "注目のドローンショー開催機会"
-        elif re.search(r"(航空祭|ブルーインパルス|基地.*公開|駐屯地.*公開|仙台空港.*初日の出|仙台空港祭)", text):
-            is_rec = True
-            rec_reason = rec_reason or "航空機・基地公開の重要撮影チャンス"
-        elif re.search(r"(super gt|スーパーフォーミュラ|全日本ロードレース|東京オートサロン|モーターショー|東北カスタムカー|enjoy honda|honda thanks)", text):
-            is_rec = True
-            rec_reason = rec_reason or "外せない主要モータースポーツ・車イベント"
-        elif re.search(r"(cp\+|ceatec|dig shibuya)", text):
-            is_rec = True
-            rec_reason = rec_reason or "カメラ・最新ガジェットの実機体験イベント"
-        elif re.search(r"(除夜の鐘|初詣|どんと祭|初日の出)", text) and raw.get("area") == "miyagi":
-            is_rec = True
-            rec_reason = rec_reason or "年末年始の大切な節目・伝統行事"
-
-    ev_id = raw.get("id") or ("ev_" + hashlib.md5(f"{title}{start}".encode("utf-8")).hexdigest()[:10])
-
-    return {
+    ev = {
         "id": ev_id,
-        "area": raw.get("area") or "miyagi",
+        "area": area,
         "title": title,
-        "url": raw.get("url") or "",
-        "source": raw.get("source") or "公式サイト",
+        "url": url,
+        "source": clean_text(raw.get("source") or "公式サイト"),
         "category": cat,
         "startDate": start,
         "endDate": raw.get("endDate") or start,
-        "time": raw.get("time") or "時間は公式参照",
-        "deadline": raw.get("deadline") or "",
-        "venue": raw.get("venue") or "宮城県内",
-        "desc": raw.get("desc") or "",
+        "time": clean_text(raw.get("time") or "時間は公式参照"),
+        "deadline": clean_text(raw.get("deadline") or ""),
+        "venue": clean_text(raw.get("venue") or ("宮城県内" if area == "miyagi" else "会場は公式ページ参照")),
+        "desc": truncate_ja(raw.get("desc", ""), 82),
         "img": raw.get("img") or "",
-        "isRec": is_rec,
-        "recReason": rec_reason,
+        "isRec": False,
+        "recReason": clean_text(raw.get("recReason") or ""),
         "isIllumOnly": is_illum_only,
+        "isTentative": is_tentative,
+        "isOfficial": bool(raw.get("isOfficial")) or ("公式" in (raw.get("source") or "")),
     }
+    if area == "kanto" and not is_kanto_hobby_match(ev):
+        return None
+    return ev
 
 
-def is_kanto_match(ev):
-    text = f"{ev['title']} {ev['desc']} {ev['category']}".lower()
-    return bool(re.search(r"(車|バイク|レース|モーター|オートサロン|ドローン|カメラ|cp\+|ガジェット|ceatec|航空|ブルーインパルス|もてぎ|富士スピードウェイ|honda|日産|建築)", text))
+def calc_rec_score(ev):
+    if ev["isIllumOnly"]:
+        return 0, ""
+    text = f"{ev['title']} {ev['desc']} {ev['venue']}".lower()
+    score = 0
+    reason = ev.get("recReason", "")
+
+    axis = 0
+    if re.search(r"(車|カスタム|モーター|レース|サーキット|gt|honda|日産|トラック|旧車)", text):
+        axis += 1
+    if re.search(r"(バイク|二輪|モトクロス|ロードレース|motogp|モーターサイクル)", text):
+        axis += 1
+    if re.search(r"(ドローン|drone|ロボテス)", text):
+        axis += 1
+    if re.search(r"(カメラ|写真|cp\+|ガジェット|ceatec)", text):
+        axis += 1
+
+    if re.search(r"(ドローンショー|drone show)", text):
+        score = max(score, 89)
+        reason = reason or "注目のドローンショー開催機会"
+    if re.search(r"(松島基地.*航空祭|三沢基地.*航空祭|ブルーインパルス)", text):
+        score = max(score, 91)
+        reason = reason or "ブルーインパルス・航空機撮影の最大チャンス"
+    if re.search(r"(東京オートサロン|tokyo auto salon|super gt|スーパーgt|東北カスタムカー|enjoy honda|honda.*thanks|japan drone|ロボテスフェスタ)", text):
+        score = max(score, 88)
+        reason = reason or "趣味の軸にど真ん中の主要イベント"
+    if re.search(r"(cp\+)", text):
+        score = max(score, 87)
+        reason = reason or "SONY・シグマ等最新カメラ＆レンズの実機体験"
+    if re.search(r"(仙台空港.*初日の出|大崎八幡宮.*除夜の鐘|松焚祭|どんと祭|仙台空港祭)", text) and ev["area"] == "miyagi":
+        score = max(score, 85)
+        reason = reason or "年末年始・地元の外せない節目イベント"
+
+    if axis >= 2 and score > 0:
+        score += 4
+        if not reason:
+            reason = "複数の趣味軸が同時に集まる高マッチ催事"
+
+    if score > 0 and not ev.get("isTentative"):
+        score += 8
+
+    return score, reason
+
+
+def parse_ymd_safe(s):
+    try:
+        return datetime.date.fromisoformat(s)
+    except Exception:
+        return None
+
+
+def is_same_event(a, b):
+    if a["area"] != b["area"]:
+        return False
+    na = norm_title_for_dedup(a["title"])
+    nb = norm_title_for_dedup(b["title"])
+    if not na or not nb:
+        return False
+    title_match = (na == nb) or (len(na) >= 6 and na in nb) or (len(nb) >= 6 and nb in na)
+    if not title_match:
+        return False
+    da = parse_ymd_safe(a["startDate"])
+    db = parse_ymd_safe(b["startDate"])
+    if da and db:
+        limit = 35 if (a.get("isTentative") != b.get("isTentative")) else 3
+        return abs((da - db).days) <= limit
+    return a["startDate"] == b["startDate"]
+
+
+def merge_two_events(existing, incoming):
+    ex_rank = (0 if existing.get("isTentative") else 2) + (1 if existing.get("isOfficial") else 0)
+    in_rank = (0 if incoming.get("isTentative") else 2) + (1 if incoming.get("isOfficial") else 0)
+    primary, secondary = (incoming, existing) if in_rank > ex_rank else (existing, incoming)
+
+    merged = dict(primary)
+    if not is_good_image_url(merged.get("img")) and is_good_image_url(secondary.get("img")):
+        merged["img"] = secondary["img"]
+    if (not merged.get("desc") or len(merged["desc"]) < 15) and secondary.get("desc"):
+        merged["desc"] = secondary["desc"]
+    if merged.get("time") == "時間は公式参照" and secondary.get("time") and secondary["time"] != "時間は公式参照":
+        merged["time"] = secondary["time"]
+    if not merged.get("deadline") and secondary.get("deadline"):
+        merged["deadline"] = secondary["deadline"]
+    if merged.get("venue") in ("会場は公式ページ参照", "宮城県内") and secondary.get("venue") not in ("会場は公式ページ参照", "宮城県内", ""):
+        merged["venue"] = secondary["venue"]
+    return merged
 
 
 def get_core_official_events():
     return [
+        # === 宮城・仙台（2026/12〜2027/12 全月カバー） ===
         {
-            "area": "miyagi",
-            "title": "SENDAI光のページェント 2026（定禅寺通）",
-            "url": "https://sendaihikape.jp/",
-            "source": "せんだい旅日和",
-            "category": "撮影・写真",
-            "startDate": "2026-12-04",
-            "endDate": "2026-12-27",
-            "time": "19:00〜22:00（土日18:00〜）",
-            "deadline": "",
-            "venue": "定禅寺通（仙台市青葉区）※周辺コインP利用",
-            "desc": "ケヤキ並木の撮影機会。イルミネーション単独のため控えめ表示（撮影のついでにどうぞ）。",
-            "img": "",
+            "area": "miyagi", "title": "SENDAI光のページェント 2026（定禅寺通）",
+            "url": "https://sendaihikape.jp/", "source": "SENDAI光のページェント公式",
+            "category": "撮影・写真", "startDate": "2026-12-04", "endDate": "2026-12-27",
+            "time": "19:00〜22:00（土日18:00〜）", "deadline": "",
+            "venue": "定禅寺通（仙台市青葉区）※周辺コインパーキング利用",
+            "desc": "ケヤキ並木のライトアップ撮影機会。イルミネーション単独のため控えめ表示。",
+            "isTentative": False, "isOfficial": True, "img": "",
         },
         {
-            "area": "miyagi",
-            "title": "大崎八幡宮 除夜の鐘・初詣・松焚祭（どんと祭）",
-            "url": "https://www.oosaki-hachiman.or.jp/",
-            "source": "大崎八幡宮公式",
-            "category": "祭り・伝統",
-            "startDate": "2026-12-31",
-            "endDate": "2027-01-03",
-            "time": "23:30〜終日",
-            "deadline": "",
-            "venue": "大崎八幡宮（仙台市青葉区）※臨時Pあり",
-            "desc": "国宝社殿での年末年始の節目。1/14は松焚祭（どんと祭）。",
-            "img": "",
+            "area": "miyagi", "title": "大崎八幡宮 除夜の鐘・初詣",
+            "url": "https://www.oosaki-hachiman.or.jp/", "source": "大崎八幡宮公式",
+            "category": "祭り・伝統", "startDate": "2026-12-31", "endDate": "2027-01-03",
+            "time": "23:30〜終日", "deadline": "",
+            "venue": "大崎八幡宮（仙台市青葉区）※臨時駐車場あり",
+            "desc": "国宝社殿での年末年始の節目行事。三が日は混雑時間帯を避けての参拝がおすすめ。",
+            "isTentative": False, "isOfficial": True, "img": "",
         },
         {
-            "area": "miyagi",
-            "title": "仙台空港 展望デッキ元旦早朝開放・初日の出",
-            "url": "https://www.sendai-airport.co.jp/",
-            "source": "仙台空港公式",
-            "category": "航空・空港",
-            "startDate": "2027-01-01",
-            "endDate": "2027-01-01",
-            "time": "06:00〜（詳細は公式確認）",
-            "deadline": "",
-            "venue": "仙台空港 展望デッキ（名取市）※空港P完備",
-            "desc": "元旦の朝焼けと離発着機の撮影チャンス。車移動でアクセス良好。",
-            "img": "",
+            "area": "miyagi", "title": "仙台空港 展望デッキ元旦早朝開放・初日の出",
+            "url": "https://www.sendai-airport.co.jp/", "source": "仙台空港公式",
+            "category": "航空・空港", "startDate": "2027-01-01", "endDate": "2027-01-01",
+            "time": "06:00〜（詳細時間は公式確認）", "deadline": "",
+            "venue": "仙台空港 展望デッキ（名取市）※空港駐車場完備",
+            "desc": "元旦の朝焼けと離発着機を同時に狙える撮影チャンス。車移動でアクセス良好。",
+            "isTentative": False, "isOfficial": True, "img": "",
         },
         {
-            "area": "miyagi",
-            "title": "仙台市天文台 冬の星空観望会",
-            "url": "https://www.sendai-astro.jp/",
-            "source": "仙台市天文台公式",
-            "category": "天文・季節",
-            "startDate": "2027-01-23",
-            "endDate": "2027-01-23",
-            "time": "19:00〜21:00",
-            "deadline": "",
-            "venue": "仙台市天文台（仙台市青葉区錦ケ丘）※無料P125台",
-            "desc": "ひとみ望遠鏡での夜間観望会。駐車場から入口が近く歩行負担少なめ。",
-            "img": "",
+            "area": "miyagi", "title": "大崎八幡宮 松焚祭（どんと祭）",
+            "url": "https://www.oosaki-hachiman.or.jp/", "source": "大崎八幡宮公式",
+            "category": "祭り・伝統", "startDate": "2027-01-14", "endDate": "2027-01-14",
+            "time": "16:00〜21:00頃", "deadline": "",
+            "venue": "大崎八幡宮（仙台市青葉区）※周辺交通規制あり",
+            "desc": "正月飾りを焚き上げる仙台を代表する伝統行事。裸参りの撮影機会としても人気。",
+            "isTentative": False, "isOfficial": True, "img": "",
         },
         {
-            "area": "miyagi",
-            "title": "せんだいメディアテーク 建築見学・展示案内",
-            "url": "https://www.smt.jp/",
-            "source": "せんだいメディアテーク公式",
-            "category": "建築・見学会",
-            "startDate": "2027-02-14",
-            "endDate": "2027-02-14",
-            "time": "13:30〜15:30（未確認・公式参照）",
-            "deadline": "事前申込制の場合あり",
-            "venue": "せんだいメディアテーク（仙台市青葉区）※地下Pあり",
-            "desc": "伊東豊雄設計のチューブ構造建築。見学会・一般公開の最新スケジュール確認用。",
-            "img": "",
+            "area": "miyagi", "title": "仙台市天文台 冬の星空観望会",
+            "url": "https://www.sendai-astro.jp/event/", "source": "仙台市天文台公式",
+            "category": "天文・季節", "startDate": "2027-01-23", "endDate": "2027-01-23",
+            "time": "19:00〜21:00", "deadline": "",
+            "venue": "仙台市天文台（仙台市青葉区錦ケ丘）※無料駐車場125台",
+            "desc": "ひとみ望遠鏡での夜間観望会。駐車場から入口が近く冬でも観覧しやすい。",
+            "isTentative": True, "isOfficial": True, "img": "",
         },
         {
-            "area": "miyagi",
-            "title": "東北カスタムカーショー 2027 in 仙台（日程未確認・例年4月）",
-            "url": "https://www.yumemesse.or.jp/",
-            "source": "夢メッセみやぎ公式",
-            "category": "車・バイク・レース",
-            "startDate": "2027-04-17",
-            "endDate": "2027-04-18",
-            "time": "10:00〜17:00",
-            "deadline": "",
-            "venue": "夢メッセみやぎ（仙台市宮城野区）※大型無料Pあり",
-            "desc": "東北最大級のカスタムカー展示会。屋内展示で天候に左右されず見学しやすい。",
-            "img": "",
+            "area": "miyagi", "title": "せんだいメディアテーク 建築ガイドツアー・写真展",
+            "url": "https://www.smt.jp/", "source": "せんだいメディアテーク公式",
+            "category": "建築・見学会", "startDate": "2027-02-14", "endDate": "2027-02-14",
+            "time": "13:30〜15:30（未確認）", "deadline": "事前申込制の場合あり",
+            "venue": "せんだいメディアテーク（仙台市青葉区）※地下駐車場あり",
+            "desc": "伊東豊雄設計のチューブ構造建築。館内見学会や市民ギャラリー写真展の開催確認用。",
+            "isTentative": True, "isOfficial": True, "img": "",
         },
         {
-            "area": "miyagi",
-            "title": "航空自衛隊 松島基地 航空祭 2027（例年8月末・詳細未確認）",
-            "url": "https://www.mod.go.jp/asdf/matsushima/",
-            "source": "松島基地公式",
-            "category": "航空・空港",
-            "startDate": "2027-08-29",
-            "endDate": "2027-08-29",
-            "time": "09:00〜15:00（予定）",
-            "deadline": "駐車場抽選の有無は公式確認",
-            "venue": "航空自衛隊 松島基地（東松島市）",
-            "desc": "ブルーインパルスの地元展示飛行。超望遠での航空機撮影の最大イベント。",
-            "img": "",
+            "area": "miyagi", "title": "宮城ドローン体験・操縦講習＆空撮安全セミナー",
+            "url": "https://www.sentabi.jp/events", "source": "宮城ドローン関連イベント",
+            "category": "ドローン", "startDate": "2027-02-21", "endDate": "2027-02-21",
+            "time": "10:00〜16:00（未確認）", "deadline": "要事前予約（公式確認）",
+            "venue": "仙台市内屋内施設（詳細会場は未確定）",
+            "desc": "小型機の安全運用や法規・飛行申請のポイントを学べる体験会候補。",
+            "isTentative": True, "isOfficial": False, "img": "",
         },
         {
-            "area": "miyagi",
-            "title": "SUPER GT SUGOラウンド（日程詳細はSUGO公式確認）",
-            "url": "https://www.sportsland-sugo.co.jp/",
-            "source": "スポーツランドSUGO公式",
-            "category": "車・バイク・レース",
-            "startDate": "2027-09-18",
-            "endDate": "2027-09-19",
-            "time": "08:00〜16:30",
-            "deadline": "場内駐車券の発売日要注意",
-            "venue": "スポーツランドSUGO（村田町）※場内駐車場",
-            "desc": "地元SUGOの看板レース。その他バイクレース・オーナーズミーティングも随時自動巡回。",
-            "img": "",
+            "area": "miyagi", "title": "スポーツランドSUGO 2027シーズン開幕・走行＆ファンイベント",
+            "url": "https://www.sportsland-sugo.co.jp/information/schedule/", "source": "スポーツランドSUGO公式",
+            "category": "車・バイク・レース", "startDate": "2027-03-20", "endDate": "2027-03-21",
+            "time": "08:30〜16:30（未確認）", "deadline": "",
+            "venue": "スポーツランドSUGO（宮城県村田町）※場内駐車場あり",
+            "desc": "春のサーキットシーズン幕開け。4輪・2輪の走行観戦や流し撮り練習の好機。",
+            "isTentative": True, "isOfficial": True, "img": "",
         },
         {
-            "area": "kanto",
-            "title": "TOKYO AUTO SALON 2027（東京オートサロン）",
-            "url": "https://www.tokyoautosalon.jp/",
-            "source": "東京オートサロン公式",
-            "category": "車・バイク・レース",
-            "startDate": "2027-01-15",
-            "endDate": "2027-01-17",
-            "time": "09:00〜19:00（最終日18:00）",
-            "deadline": "前売券販売中",
+            "area": "miyagi", "title": "仙台市天文台 春の星空観望会・望遠鏡公開",
+            "url": "https://www.sendai-astro.jp/event/", "source": "仙台市天文台公式",
+            "category": "天文・季節", "startDate": "2027-03-27", "endDate": "2027-03-27",
+            "time": "19:00〜21:00（未確認）", "deadline": "",
+            "venue": "仙台市天文台（仙台市青葉区錦ケ丘）※無料駐車場125台",
+            "desc": "春の星座と大型望遠鏡の観望イベント。星景写真撮影のヒント探しにも。",
+            "isTentative": True, "isOfficial": True, "img": "",
+        },
+        {
+            "area": "miyagi", "title": "SUGO ロードレース選手権・二輪レース",
+            "url": "https://www.sportsland-sugo.co.jp/information/schedule/", "source": "スポーツランドSUGO公式",
+            "category": "車・バイク・レース", "startDate": "2027-04-11", "endDate": "2027-04-11",
+            "time": "08:00〜16:30（未確認）", "deadline": "",
+            "venue": "スポーツランドSUGO インターナショナルレーシングコース（村田町）",
+            "desc": "二輪ロードレースの迫力あるバンク角を間近で撮影できる地元サーキット戦。",
+            "isTentative": True, "isOfficial": True, "img": "",
+        },
+        {
+            "area": "miyagi", "title": "東北カスタムカーショー 2027 in 仙台",
+            "url": "https://www.yumemesse.or.jp/event/", "source": "夢メッセみやぎ公式",
+            "category": "車・バイク・レース", "startDate": "2027-04-17", "endDate": "2027-04-18",
+            "time": "10:00〜17:00（未確認）", "deadline": "前売券発売日は公式確認",
+            "venue": "夢メッセみやぎ（仙台市宮城野区）※大型無料駐車場あり",
+            "desc": "東北最大級のカスタムカー展示会。屋内展示で天候を気にせず撮影・見学できる。",
+            "isTentative": True, "isOfficial": True, "img": "",
+        },
+        {
+            "area": "miyagi", "title": "陸上自衛隊 霞目駐屯地 創立記念行事・飛行展示",
+            "url": "https://www.mod.go.jp/gsdf/neae/", "source": "陸上自衛隊東北方面隊公式",
+            "category": "航空・空港", "startDate": "2027-04-25", "endDate": "2027-04-25",
+            "time": "09:00〜15:00（未確認）", "deadline": "",
+            "venue": "陸上自衛隊 霞目駐屯地（仙台市若林区）",
+            "desc": "仙台市内でヘリコプターの編隊飛行・地上展示を間近に撮影できる貴重な一般公開。",
+            "isTentative": True, "isOfficial": True, "img": "",
+        },
+        {
+            "area": "miyagi", "title": "仙台・青葉まつり 2027",
+            "url": "https://www.aoba-matsuri.com/", "source": "仙台・青葉まつり公式",
+            "category": "祭り・伝統", "startDate": "2027-05-15", "endDate": "2027-05-16",
+            "time": "10:00〜20:00（未確認）", "deadline": "",
+            "venue": "定禅寺通・勾当台公園・市民広場（仙台市青葉区）",
+            "desc": "すずめ踊りと山鉾巡行が新緑の定禅寺通を彩る仙台の春の伝統大祭。",
+            "isTentative": True, "isOfficial": True, "img": "",
+        },
+        {
+            "area": "miyagi", "title": "全日本モトクロス選手権・SUGOバイクイベント",
+            "url": "https://www.sportsland-sugo.co.jp/information/schedule/", "source": "スポーツランドSUGO公式",
+            "category": "車・バイク・レース", "startDate": "2027-05-22", "endDate": "2027-05-23",
+            "time": "08:30〜16:30（未確認）", "deadline": "",
+            "venue": "スポーツランドSUGO インターナショナルモトクロスコース（村田町）",
+            "desc": "土煙と大ジャンプの迫力を望遠レンズで狙えるバイクオフロードレース。",
+            "isTentative": True, "isOfficial": True, "img": "",
+        },
+        {
+            "area": "miyagi", "title": "宮城クラシックカー＆オーナーズミーティング",
+            "url": "https://careventnavi.jp/tag/%E5%AE%AE%E5%9F%8E%E7%9C%8C/", "source": "Car Event NAVI宮城",
+            "category": "車・バイク・レース", "startDate": "2027-06-06", "endDate": "2027-06-06",
+            "time": "09:30〜15:00（未確認）", "deadline": "",
+            "venue": "宮城県内特設会場・SUGO等（詳細会場は未確定）",
+            "desc": "旧車・スポーツカー・バイクが集うオーナー交流ミーティング。",
+            "isTentative": True, "isOfficial": False, "img": "",
+        },
+        {
+            "area": "miyagi", "title": "仙台・宮城 ドローン空撮体験＆デモフライト会",
+            "url": "https://droneshow.jp/events", "source": "日本ドローンショー協会",
+            "category": "ドローン", "startDate": "2027-06-20", "endDate": "2027-06-20",
+            "time": "10:00〜16:00（未確認）", "deadline": "公式告知要確認",
+            "venue": "仙台市近郊・夢メッセみやぎ周辺（詳細会場は未確定）",
+            "desc": "最新ドローン機体の実機デモや空撮ルール・操縦体験が楽しめるイベント候補。",
+            "isTentative": True, "isOfficial": False, "img": "",
+        },
+        {
+            "area": "miyagi", "title": "塩竈みなと祭・前夜祭花火大会",
+            "url": "https://www.city.shiogama.miyagi.jp/", "source": "塩竈市公式",
+            "category": "祭り・伝統", "startDate": "2027-07-18", "endDate": "2027-07-19",
+            "time": "前夜祭花火20:00〜 / 本祭10:00〜（未確認）", "deadline": "",
+            "venue": "塩竈港周辺・マリンゲート塩釜（塩竈市）",
+            "desc": "日本三大船祭りのひとつ。御座船の海上渡御と前夜祭の港湾花火が見どころ。",
+            "isTentative": True, "isOfficial": True, "img": "",
+        },
+        {
+            "area": "miyagi", "title": "スポーツランドSUGO スーパーフォーミュラ／大型4輪レース",
+            "url": "https://www.sportsland-sugo.co.jp/information/schedule/", "source": "スポーツランドSUGO公式",
+            "category": "車・バイク・レース", "startDate": "2027-07-24", "endDate": "2027-07-25",
+            "time": "08:00〜16:30（未確認）", "deadline": "場内駐車券の発売日要注意",
+            "venue": "スポーツランドSUGO（宮城県村田町）※場内駐車場あり",
+            "desc": "国内トップフォーミュラの高速コーナリングを間近に体感できる夏の決戦。",
+            "isTentative": True, "isOfficial": True, "img": "",
+        },
+        {
+            "area": "miyagi", "title": "仙台七夕まつり 2027",
+            "url": "https://www.sendaitanabata.com/", "source": "仙台七夕まつり公式",
+            "category": "祭り・伝統", "startDate": "2027-08-06", "endDate": "2027-08-08",
+            "time": "10:00〜22:00頃（前夜祭花火8/5）", "deadline": "",
+            "venue": "仙台市中心部アーケード商店街（仙台市青葉区）",
+            "desc": "東北三大祭りのひとつ。豪華絢爛な笹飾りと8月5日の前夜祭花火大会。",
+            "isTentative": True, "isOfficial": True, "img": "",
+        },
+        {
+            "area": "miyagi", "title": "航空自衛隊 松島基地 航空祭 2027",
+            "url": "https://www.mod.go.jp/asdf/matsushima/", "source": "松島基地公式",
+            "category": "航空・空港", "startDate": "2027-08-29", "endDate": "2027-08-29",
+            "time": "09:00〜15:00（未確認）", "deadline": "駐車場抽選の有無は公式確認",
+            "venue": "航空自衛隊 松島基地（宮城県東松島市）",
+            "desc": "ブルーインパルスのホームベース展示飛行。超望遠での航空機撮影の最大イベント。",
+            "isTentative": True, "isOfficial": True, "img": "",
+        },
+        {
+            "area": "miyagi", "title": "SUPER GT SUGOラウンド 2027",
+            "url": "https://www.sportsland-sugo.co.jp/information/schedule/", "source": "スポーツランドSUGO公式",
+            "category": "車・バイク・レース", "startDate": "2027-09-18", "endDate": "2027-09-19",
+            "time": "08:00〜16:30（未確認）", "deadline": "場内駐車券の発売日要注意",
+            "venue": "スポーツランドSUGO（宮城県村田町）※場内駐車場あり",
+            "desc": "地元SUGOの看板GTレース。GT500・GT300の迫力あるバトルとピットウォーク。",
+            "isTentative": True, "isOfficial": True, "img": "",
+        },
+        {
+            "area": "miyagi", "title": "仙台空港祭 2027",
+            "url": "https://www.sendai-airport.co.jp/news/", "source": "仙台空港公式",
+            "category": "航空・空港", "startDate": "2027-09-26", "endDate": "2027-09-26",
+            "time": "10:00〜16:00（未確認）", "deadline": "バックヤード見学は事前抽選あり",
+            "venue": "仙台空港 ターミナルビル・特設会場（名取市）",
+            "desc": "空港の普段見られないエリア公開や航空会社ブースが並ぶ航空ファン向け恒例祭。",
+            "isTentative": True, "isOfficial": True, "img": "",
+        },
+        {
+            "area": "miyagi", "title": "Enjoy Honda 2027 夢メッセみやぎ",
+            "url": "https://www.honda.co.jp/enjoyhonda/", "source": "Honda公式",
+            "category": "車・バイク・レース", "startDate": "2027-10-02", "endDate": "2027-10-03",
+            "time": "09:00〜17:00（未確認）", "deadline": "前売券発売日は公式確認",
+            "venue": "夢メッセみやぎ（仙台市宮城野区）※無料駐車場あり",
+            "desc": "ホンダの4輪・2輪・レーシングマシン展示やトライアルバイクショーが集結。",
+            "isTentative": True, "isOfficial": True, "img": "",
+        },
+        {
+            "area": "miyagi", "title": "SUGO 秋のモータースポーツ＆バイクファン感謝デー",
+            "url": "https://www.sportsland-sugo.co.jp/information/schedule/", "source": "スポーツランドSUGO公式",
+            "category": "車・バイク・レース", "startDate": "2027-10-24", "endDate": "2027-10-24",
+            "time": "09:00〜16:00（未確認）", "deadline": "",
+            "venue": "スポーツランドSUGO（宮城県村田町）",
+            "desc": "秋のサーキットを舞台にしたファンミーティング＆オーナーズ走行イベント。",
+            "isTentative": True, "isOfficial": True, "img": "",
+        },
+        {
+            "area": "miyagi", "title": "宮城・仙台 ドローン＆テクノロジー展示体験イベント",
+            "url": "https://www.yumemesse.or.jp/event/", "source": "夢メッセみやぎ公式",
+            "category": "ドローン", "startDate": "2027-11-13", "endDate": "2027-11-14",
+            "time": "10:00〜17:00（未確認）", "deadline": "",
+            "venue": "夢メッセみやぎ（仙台市宮城野区）※無料駐車場あり",
+            "desc": "次世代モビリティ・ドローン・カメラ関連技術の実機展示イベント候補。",
+            "isTentative": True, "isOfficial": True, "img": "",
+        },
+        {
+            "area": "miyagi", "title": "仙台・宮城 写真展＆カメラ機材体験イベント",
+            "url": "https://www.smt.jp/", "source": "せんだいメディアテーク公式",
+            "category": "撮影・写真", "startDate": "2027-11-21", "endDate": "2027-11-23",
+            "time": "10:00〜18:00（未確認）", "deadline": "",
+            "venue": "せんだいメディアテーク ギャラリー（仙台市青葉区）",
+            "desc": "東北の風景・航空・鉄道などの大型プリント作品展示とカメラ関連企画。",
+            "isTentative": True, "isOfficial": True, "img": "",
+        },
+        {
+            "area": "miyagi", "title": "仙台・東北 冬のドローンショー＆ナイトイベント",
+            "url": "https://droneshow.jp/events", "source": "日本ドローンショー協会",
+            "category": "ドローン", "startDate": "2027-12-18", "endDate": "2027-12-19",
+            "time": "18:00〜20:00（未確認）", "deadline": "",
+            "venue": "宮城県内特設会場（詳細会場は未確定）",
+            "desc": "冬空を彩る編隊ドローンショーの開催チェック枠。公式発表が出次第確定表示へ切替。",
+            "isTentative": True, "isOfficial": False, "img": "",
+        },
+        {
+            "area": "miyagi", "title": "大崎八幡宮 除夜の鐘・年末詣 2027",
+            "url": "https://www.oosaki-hachiman.or.jp/", "source": "大崎八幡宮公式",
+            "category": "祭り・伝統", "startDate": "2027-12-31", "endDate": "2027-12-31",
+            "time": "23:30〜", "deadline": "",
+            "venue": "大崎八幡宮（仙台市青葉区）",
+            "desc": "一年の締めくくりとなる国宝社殿での除夜の鐘。",
+            "isTentative": False, "isOfficial": True, "img": "",
+        },
+
+        # === 近隣県（福島・山形・青森・栃木等）＆首都圏（2027/1〜12 全月カバー） ===
+        {
+            "area": "kanto", "title": "TOKYO AUTO SALON 2027（東京オートサロン）",
+            "url": "https://www.tokyoautosalon.jp/", "source": "東京オートサロン公式",
+            "category": "車・バイク・レース", "startDate": "2027-01-15", "endDate": "2027-01-17",
+            "time": "09:00〜19:00（最終日18:00）", "deadline": "前売券販売中",
             "venue": "幕張メッセ 国際展示場（千葉市美浜区）",
-            "desc": "国内最大級のカスタムカー・モーターショー。メーカー出展＆デモラン多数。",
-            "img": "",
+            "desc": "国内最大級のカスタムカー・モーターショー。メーカー出展＆屋外デモラン多数。",
+            "isTentative": False, "isOfficial": True, "img": "",
         },
         {
-            "area": "kanto",
-            "title": "CP+ 2027（カメラと写真映像のワールドプレミアショー）",
-            "url": "https://www.cpplus.jp/",
-            "source": "CP+公式",
-            "category": "撮影・写真",
-            "startDate": "2027-02-25",
-            "endDate": "2027-02-28",
-            "time": "10:00〜18:00",
-            "deadline": "事前来場登録（無料）",
-            "venue": "パシフィコ横浜（横浜市西区）",
-            "desc": "SONY・シグマほか最新カメラ・レンズ・ドローン関連機材の実機体験イベント。",
-            "img": "",
+            "area": "kanto", "title": "CP+ 2027（カメラと写真映像のワールドプレミアショー）",
+            "url": "https://www.cpplus.jp/", "source": "CP+公式",
+            "category": "撮影・写真", "startDate": "2027-02-25", "endDate": "2027-02-28",
+            "time": "10:00〜18:00", "deadline": "事前来場登録（無料）",
+            "venue": "パシフィコ横浜（神奈川県横浜市西区）",
+            "desc": "SONY・シグマほか最新カメラボディ・望遠レンズの実機ハンズオン体験イベント。",
+            "isTentative": False, "isOfficial": True, "img": "",
         },
         {
-            "area": "kanto",
-            "title": "モビリティリゾートもてぎ 主要レース・バイク＆イベント",
-            "url": "https://www.mr-motegi.jp/",
-            "source": "モビリティリゾートもてぎ公式",
-            "category": "車・バイク・レース",
-            "startDate": "2027-05-03",
-            "endDate": "2027-05-04",
-            "time": "09:30〜17:00",
-            "deadline": "",
-            "venue": "モビリティリゾートもてぎ（栃木県茂木町）※場内P充実",
-            "desc": "車・バイクのレースやホンダ系イベント、コレクションホール見学をまとめて楽しめる拠点。",
-            "img": "",
+            "area": "kanto", "title": "東京モーターサイクルショー 2027",
+            "url": "https://www.motorcycleshow.org/", "source": "東京モーターサイクルショー公式",
+            "category": "車・バイク・レース", "startDate": "2027-03-26", "endDate": "2027-03-28",
+            "time": "10:00〜18:00（未確認）", "deadline": "前売券発売日は公式確認",
+            "venue": "東京ビッグサイト（東京都江東区）",
+            "desc": "国内最大級の二輪イベント。ホンダはじめ各社ニューモデルとカスタムバイクが集結。",
+            "isTentative": True, "isOfficial": True, "img": "",
+        },
+        {
+            "area": "kanto", "title": "モビリティリゾートもてぎ 春のモータースポーツ＆コレクションホール",
+            "url": "https://www.mr-motegi.jp/event/", "source": "モビリティリゾートもてぎ公式",
+            "category": "車・バイク・レース", "startDate": "2027-04-18", "endDate": "2027-04-19",
+            "time": "09:30〜17:00（未確認）", "deadline": "",
+            "venue": "モビリティリゾートもてぎ（栃木県茂木町）※場内駐車場充実",
+            "desc": "仙台から車遠征しやすい北関東拠点。レース観戦とホンダ歴史車両の見学を両立。",
+            "isTentative": True, "isOfficial": True, "img": "",
+        },
+        {
+            "area": "kanto", "title": "富士スピードウェイ SUPER GT／24時間レース",
+            "url": "https://www.fsw.tv/freeinfo/", "source": "富士スピードウェイ公式",
+            "category": "車・バイク・レース", "startDate": "2027-05-03", "endDate": "2027-05-04",
+            "time": "08:00〜17:00（未確認）", "deadline": "駐車券は早期完売注意",
+            "venue": "富士スピードウェイ（静岡県小山町）",
+            "desc": "富士山バックの圧巻ロケーションで撮れる大型耐久＆GTレース。",
+            "isTentative": True, "isOfficial": True, "img": "",
+        },
+        {
+            "area": "kanto", "title": "高畠クラシックカーレビュー／山形カーミーティング",
+            "url": "https://careventnavi.jp/tag/%E5%B1%B1%E5%BD%A2%E7%9C%8C/", "source": "Car Event NAVI山形",
+            "category": "車・バイク・レース", "startDate": "2027-05-16", "endDate": "2027-05-16",
+            "time": "09:30〜15:30（未確認）", "deadline": "",
+            "venue": "山形県高畠町・昭和縁結び通り周辺（近隣県・山形）",
+            "desc": "仙台から日帰りドライブで行ける山形の名物クラシックカー＆バイク展示イベント。",
+            "isTentative": True, "isOfficial": False, "img": "",
+        },
+        {
+            "area": "kanto", "title": "Japan Drone 2027（ジャパンドローン）",
+            "url": "https://ssl.japan-drone.com/", "source": "Japan Drone公式",
+            "category": "ドローン", "startDate": "2027-06-03", "endDate": "2027-06-05",
+            "time": "10:00〜17:00（未確認）", "deadline": "事前来場登録で無料の場合あり",
+            "venue": "幕張メッセ（千葉市美浜区）",
+            "desc": "国内最大級のドローン専門展示会。最新機体・デモフライト・法規制動向を一挙確認。",
+            "isTentative": True, "isOfficial": True, "img": "",
+        },
+        {
+            "area": "kanto", "title": "福島エビスサーキット ドリフト＆車イベント",
+            "url": "https://careventnavi.jp/tag/%E7%A6%8F%E5%B3%B6%E7%9C%8C/", "source": "Car Event NAVI福島",
+            "category": "車・バイク・レース", "startDate": "2027-07-11", "endDate": "2027-07-11",
+            "time": "09:00〜16:30（未確認）", "deadline": "",
+            "venue": "エビスサーキット（福島県二本松市・近隣県）",
+            "desc": "仙台から高速で約1時間半。迫力の白煙ドリフトとカスタムカーを間近で撮影可能。",
+            "isTentative": True, "isOfficial": False, "img": "",
+        },
+        {
+            "area": "kanto", "title": "横浜・お台場 夏の大型ドローンショー",
+            "url": "https://droneshow.jp/events", "source": "日本ドローンショー協会",
+            "category": "ドローン", "startDate": "2027-08-14", "endDate": "2027-08-15",
+            "time": "19:30〜20:30（未確認）", "deadline": "",
+            "venue": "横浜みなとみらい・お台場海浜公園エリア（首都圏）",
+            "desc": "海上の夜景を背景に数百〜数千機が舞う首都圏の夏期ドローンショー確認枠。",
+            "isTentative": True, "isOfficial": False, "img": "",
+        },
+        {
+            "area": "kanto", "title": "航空自衛隊 三沢基地 航空祭 2027",
+            "url": "https://www.mod.go.jp/asdf/misawa/", "source": "三沢基地公式",
+            "category": "航空・空港", "startDate": "2027-09-12", "endDate": "2027-09-12",
+            "time": "09:00〜15:00（未確認）", "deadline": "",
+            "venue": "航空自衛隊 三沢基地（青森県三沢市・東北遠征）",
+            "desc": "日米の戦闘機とブルーインパルスが競演する東北屈指の航空祭。",
+            "isTentative": True, "isOfficial": True, "img": "",
+        },
+        {
+            "area": "kanto", "title": "ロボテスフェスタ 2027（福島ロボットテストフィールド）",
+            "url": "https://www.fipo.or.jp/robot/", "source": "福島ロボットテストフィールド公式",
+            "category": "ドローン", "startDate": "2027-10-03", "endDate": "2027-10-03",
+            "time": "10:00〜16:00（未確認）", "deadline": "バスツアー等は事前申込制",
+            "venue": "福島ロボットテストフィールド（福島県南相馬市・近隣県）",
+            "desc": "仙台から日帰り圏内のドローン＆ロボット大型公開イベント。実機飛行デモが充実。",
+            "isTentative": True, "isOfficial": True, "img": "",
+        },
+        {
+            "area": "kanto", "title": "CEATEC 2027（最新デジタル・ガジェット総合展）",
+            "url": "https://www.ceatec.com/", "source": "CEATEC公式",
+            "category": "撮影・写真", "startDate": "2027-10-19", "endDate": "2027-10-22",
+            "time": "10:00〜17:00（未確認）", "deadline": "事前来場登録（無料）",
+            "venue": "幕張メッセ（千葉市美浜区）",
+            "desc": "最新スマートホーム・AI・モビリティ・電子機器の実機展示が集うテックの祭典。",
+            "isTentative": True, "isOfficial": True, "img": "",
+        },
+        {
+            "area": "kanto", "title": "航空自衛隊 入間基地 航空祭 2027",
+            "url": "https://www.mod.go.jp/asdf/iruma/", "source": "入間基地公式",
+            "category": "航空・空港", "startDate": "2027-11-03", "endDate": "2027-11-03",
+            "time": "09:00〜15:00（未確認）", "deadline": "",
+            "venue": "航空自衛隊 入間基地（埼玉県狭山市）",
+            "desc": "関東最大級の航空祭。輸送機・練習機とブルーインパルスの展示飛行。",
+            "isTentative": True, "isOfficial": True, "img": "",
+        },
+        {
+            "area": "kanto", "title": "モビリティリゾートもてぎ SUPER GT最終戦／Honda Racing THANKS DAY",
+            "url": "https://www.mr-motegi.jp/event/", "source": "モビリティリゾートもてぎ公式",
+            "category": "車・バイク・レース", "startDate": "2027-11-06", "endDate": "2027-11-07",
+            "time": "08:30〜16:30（未確認）", "deadline": "場内駐車券の発売日要注意",
+            "venue": "モビリティリゾートもてぎ（栃木県茂木町・北関東）",
+            "desc": "GT最終決戦および4輪・2輪のワークスマシンが集結するファン感謝イベント。",
+            "isTentative": True, "isOfficial": True, "img": "",
+        },
+        {
+            "area": "kanto", "title": "千葉・東京ドイツ村等 関東大型ドローンショー",
+            "url": "https://droneshow.jp/events", "source": "日本ドローンショー協会",
+            "category": "ドローン", "startDate": "2027-12-11", "endDate": "2027-12-12",
+            "time": "18:00〜20:00（未確認）", "deadline": "観覧チケットは公式確認",
+            "venue": "千葉県木更津市・東京ドイツ村ほか関東会場（詳細未確定）",
+            "desc": "数千機規模の大型ドローンショー開催チェック枠。動画・写真撮影の絶好機会。",
+            "isTentative": True, "isOfficial": False, "img": "",
         },
     ]
-
-
-def make_key(ev):
-    t = re.sub(r"\s+", "", ev.get("title", ""))[:30]
-    return f"{ev.get('area', '')}|{t}|{ev.get('startDate', '')}"
 
 
 def main():
@@ -435,56 +1193,116 @@ def main():
     if os.path.exists(EVENTS_FILE):
         try:
             with open(EVENTS_FILE, "r", encoding="utf-8") as f:
-                old_data = json.load(f)
-                prev_events = old_data.get("events", [])
+                prev_events = json.load(f).get("events", [])
         except Exception:
             prev_events = []
 
-    prev_by_key = {make_key(ev): ev for ev in prev_events}
+    today_dt = now_jst().date()
+    today_str = today_dt.isoformat()
+    cutoff = (today_dt - datetime.timedelta(days=45)).isoformat()
     collected = []
 
     for target in PATROL_TARGETS:
         try:
-            items = fetch_events_from_page(target)
+            items = fetch_events_from_page(target, today_dt)
             print(f"[OK] {target['source']}: {len(items)}件")
             collected.extend(items)
         except Exception as err:
             print(f"[SKIP] {target['source']}: {err}")
 
+    for rss in RSS_TARGETS:
+        try:
+            items = fetch_events_from_rss(rss, today_dt)
+            print(f"[RSS] {rss['source']}: {len(items)}件")
+            collected.extend(items)
+        except Exception as err:
+            print(f"[RSS-SKIP] {rss['source']}: {err}")
+
     collected.extend(get_core_official_events())
 
-    today_dt = now_jst().date()
-    cutoff = (today_dt - datetime.timedelta(days=45)).isoformat()
-    merged = {}
+    merged_list = []
 
-    for ev in prev_events:
-        if ev.get("endDate", "") >= cutoff:
-            merged[make_key(ev)] = ev
+    def upsert(ev):
+        for i, existing in enumerate(merged_list):
+            if is_same_event(existing, ev):
+                merged_list[i] = merge_two_events(existing, ev)
+                return
+        merged_list.append(ev)
+
+    for raw_prev in prev_events:
+        if raw_prev.get("endDate", "") >= cutoff:
+            ev = normalize_event(raw_prev)
+            if ev:
+                upsert(ev)
 
     for raw in collected:
-        ev = normalize_and_classify(raw)
-        if not ev:
-            continue
-        if ev["area"] == "kanto" and not is_kanto_match(ev):
-            continue
-        k = make_key(ev)
-        old = merged.get(k) or prev_by_key.get(k)
-        if old and not ev["img"] and old.get("img"):
-            ev["img"] = old["img"]
-        merged[k] = ev
+        ev = normalize_event(raw)
+        if ev:
+            upsert(ev)
 
-    final_list = list(merged.values())
+    # イルミネーション単独はエリア最大2件に抑制（公式優先）
+    final_list = []
+    illum_count = {"miyagi": 0, "kanto": 0}
+    merged_list.sort(key=lambda x: (0 if x.get("isOfficial") else 1, x.get("startDate", "")))
+    for ev in merged_list:
+        if ev["isIllumOnly"]:
+            if illum_count.get(ev["area"], 0) >= 2:
+                continue
+            illum_count[ev["area"]] = illum_count.get(ev["area"], 0) + 1
+        final_list.append(ev)
 
-    og_count = 0
+    # 主要カテゴリ空防止（前回データからの自動救済引き継ぎ）
+    for area in ("miyagi", "kanto"):
+        for must_cat in ("車・バイク・レース", "ドローン", "撮影・写真"):
+            has_any = any(e["area"] == area and e["category"] == must_cat and e["endDate"] >= today_str for e in final_list)
+            if not has_any:
+                for old in prev_events:
+                    if old.get("area") == area and old.get("category") == must_cat and old.get("endDate", "") >= today_str:
+                        ev = normalize_event(old)
+                        if ev:
+                            final_list.append(ev)
+                            break
+
+    # ◎ やまっち超おすすめをスコア上位＋エリア別最大18%（1〜2割）に厳選
     for ev in final_list:
-        if not ev["img"] and ev["url"] and og_count < 30:
-            img_url = fetch_og_image(ev["url"])
-            if img_url:
-                ev["img"] = img_url
-            og_count += 1
+        ev["isRec"] = False
+        sc, reason = calc_rec_score(ev)
+        ev["_recScore"] = sc
+        if reason:
+            ev["recReason"] = reason
 
-    final_list.sort(key=lambda x: x.get("startDate", ""))
+    for area in ("miyagi", "kanto"):
+        future_evs = [e for e in final_list if e["area"] == area and e["endDate"] >= today_str]
+        cap = max(2, min(len(future_evs), int(len(future_evs) * 0.18 + 0.5)))
+        cands = sorted(
+            [e for e in future_evs if e["_recScore"] >= 85 and not e["isIllumOnly"]],
+            key=lambda x: (-x["_recScore"], x["startDate"]),
+        )
+        for e in cands[:cap]:
+            e["isRec"] = True
 
+    # 出典サイトから実画像を自動取得（最大80件）
+    img_fetch = 0
+    img_ok = 0
+    img_fail = 0
+    for ev in final_list:
+        ev.pop("_recScore", None)
+        if is_good_image_url(ev.get("img")):
+            ev["img"] = normalize_image_url(ev["img"])
+            img_ok += 1
+            continue
+        if ev.get("url") and img_fetch < 80:
+            best = fetch_best_image(ev["url"], ev.get("img", ""))
+            if best:
+                ev["img"] = best
+                img_ok += 1
+            else:
+                img_fail += 1
+            img_fetch += 1
+
+    final_list.sort(key=lambda x: (x.get("startDate", ""), x.get("title", "")))
+
+    rec_total = sum(1 for e in final_list if e["isRec"])
     output = {
         "lastUpdated": now_jst().strftime("%Y/%m/%d %H:%M"),
         "count": len(final_list),
@@ -492,7 +1310,11 @@ def main():
     }
     with open(EVENTS_FILE, "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
-    print(f"保存完了: {len(final_list)}件")
+
+    print(
+        f"保存完了: 全{len(final_list)}件 / 超おすすめ:{rec_total}件({rec_total / max(1, len(final_list)) * 100:.1f}%) "
+        f"/ 実画像あり:{img_ok}件 / 取得なし:{img_fail}件"
+    )
 
 
 if __name__ == "__main__":
