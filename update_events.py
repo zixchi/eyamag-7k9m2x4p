@@ -18,7 +18,7 @@ except ImportError:
 
 JST = datetime.timezone(datetime.timedelta(hours=9))
 EVENTS_FILE = "events.json"
-IMG_CACHE_VER = 5  # クエリ除去重複除外＆テーマ画像完全撤去版
+IMG_CACHE_VER = 6  # 記事個別ページURL取得＋サイズ違い同一画像の重複除外版
 
 PATROL_TARGETS = [
     # --- 宮城・仙台 ---
@@ -242,6 +242,8 @@ def is_listing_url(url):
     u = url.split("?")[0].split("#")[0].rstrip("/")
     if re.search(r"/(event|events|calendar|schedule|event_list|freeinfo|news|exhibition)$", u, re.I):
         return True
+    if re.search(r"/(tag|category|author|page)/", u + "/", re.I):
+        return True
     return False
 
 
@@ -251,6 +253,8 @@ def canonical_img_key(url):
         return ""
     u = html.unescape(str(url)).strip().split("#")[0].split("?")[0].rstrip("/").lower()
     u = re.sub(r"^https?://", "", u)
+    # WordPressのサイズ違い（-1024x682 / -300x200 / -scaled）は同一画像として扱う
+    u = re.sub(r"-(\d+x\d+|scaled)(\.[a-z0-9]+)$", r"\2", u)
     return u
 
 
@@ -566,7 +570,7 @@ def parse_json_ld_blocks(raw_blocks, target):
 
             ev_url = urllib.parse.urljoin(target["url"], str(node.get("url") or target["url"]))
             img_url = urllib.parse.urljoin(target["url"], img) if img else ""
-            if is_blocked_img_source(target["source"], ev_url) or is_common_or_bad_image(img_url):
+            if is_common_or_bad_image(img_url):
                 img_url = ""
 
             results.append({
@@ -607,11 +611,23 @@ def extract_html_events(soup, target, today_dt):
             continue
 
         link = None
-        for a in block.find_all("a", href=True):
-            a_txt = clean_text(a.get_text(" ", strip=True))
-            if len(a_txt) >= 5 and not re.match(r"^(詳細|詳しく|こちら|もっと見る|一覧|PDF)", a_txt):
-                link = a
-                break
+        heading = block.find(["h2", "h3", "h4"])
+        if heading:
+            ha = heading.find("a", href=True)
+            if ha and not is_listing_url(urllib.parse.urljoin(target["url"], ha["href"])):
+                link = ha
+        if link is None:
+            cands = []
+            for a in block.find_all("a", href=True):
+                a_txt = clean_text(a.get_text(" ", strip=True))
+                a_url = urllib.parse.urljoin(target["url"], a["href"])
+                if len(a_txt) < 5 or re.match(r"^(詳細|詳しく|こちら|もっと見る|一覧|PDF)", a_txt):
+                    continue
+                if is_listing_url(a_url) or a_url.rstrip("/") == target["url"].rstrip("/"):
+                    continue
+                cands.append((len(a_txt), a))
+            if cands:
+                link = max(cands, key=lambda x: x[0])[1]
 
         title = ""
         ev_url = target["url"]
@@ -642,7 +658,7 @@ def extract_html_events(soup, target, today_dt):
         seen.add(dedup_key)
 
         card_img = ""
-        if not is_listing_url(ev_url) and not is_blocked_img_source(target["source"], ev_url):
+        if not is_listing_url(ev_url):
             for img in block.find_all("img"):
                 cand = pick_img_src(img, target["url"])
                 if cand:
@@ -838,11 +854,7 @@ def normalize_event(raw):
     ev_id = raw.get("id") or ("ev_" + hashlib.md5(f"{area}|{norm_t[:24]}|{start[:7]}".encode("utf-8")).hexdigest()[:10])
 
     raw_img = raw.get("img") or ""
-    if (
-        raw.get("imgVer", 0) < IMG_CACHE_VER
-        or is_blocked_img_source(source, url)
-        or is_common_or_bad_image(raw_img)
-    ):
+    if raw.get("imgVer", 0) < IMG_CACHE_VER or is_common_or_bad_image(raw_img):
         raw_img = ""
 
     ev = {
@@ -1479,18 +1491,14 @@ def main():
 
     detail_fetch = 0
     venue_filled = 0
+    final_list.sort(key=lambda x: (x.get("startDate", ""), x.get("title", "")))
     for ev in final_list:
         ev.pop("_recScore", None)
-        blocked_src = is_blocked_img_source(ev.get("source"), ev.get("url"))
-        if blocked_src:
-            ev["img"] = ""
-
         has_valid_real_img = (
-            not blocked_src
-            and not is_common_or_bad_image(ev.get("img"))
+            not is_common_or_bad_image(ev.get("img"))
             and ev.get("imgVer", 0) >= IMG_CACHE_VER
         )
-        need_img = (not blocked_src) and (not has_valid_real_img)
+        need_img = not has_valid_real_img
         need_venue = venue_quality(ev.get("venue")) < 2
 
         if (need_img or need_venue) and ev.get("url") and not is_listing_url(ev["url"]) and detail_fetch < 100:
@@ -1506,7 +1514,7 @@ def main():
             ev["img"] = ""
             ev["imgVer"] = IMG_CACHE_VER
 
-        if blocked_src or is_common_or_bad_image(ev.get("img")):
+        if is_common_or_bad_image(ev.get("img")):
             ev["img"] = ""
         else:
             ev["img"] = normalize_image_url(ev["img"])
