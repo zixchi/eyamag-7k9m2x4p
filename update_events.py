@@ -6,6 +6,7 @@ import json
 import os
 import re
 import ssl
+import time
 import unicodedata
 import urllib.parse
 import urllib.request
@@ -55,10 +56,42 @@ PATROL_TARGETS = [
     {"area": "kanto", "source": "CARJAM山形", "url": "https://carjam.jp/event/yamagata/", "defaultCat": "車・バイク・レース"},
 ]
 
-RSS_TARGETS = [
-    {"area": "miyagi", "source": "ドローン検索パトロール（宮城）", "query": "ドローン イベント OR ドローンショー 宮城 OR 仙台", "defaultCat": "ドローン"},
-    {"area": "kanto", "source": "ドローンショー検索パトロール（東北・関東）", "query": "ドローンショー 東北 OR 福島 OR 横浜 OR お台場 OR 幕張", "defaultCat": "ドローン"},
+# === 趣味プロファイルから検索巡回を自動生成（手動ドメイン許可リストなし） ===
+# 軸: 車・バイク / ドローン / カメラ撮影 / 航空 / 建築見学 / 祭り / 天文
+# エリア: 宮城・仙台（本枠）/ 近隣県 / 首都圏（趣味マッチ枠）
+TASTE_AREAS = [
+    ("miyagi", "宮城", "宮城 OR 仙台"),
+    ("kanto", "近隣県", "福島 OR 山形 OR 岩手 OR 青森"),
+    ("kanto", "首都圏", "東京 OR 横浜 OR 幕張 OR 千葉 OR お台場"),
 ]
+TASTE_CATEGORIES = [
+    # (カテゴリ, 検索語, 対象エリア名。None=全エリア)
+    ("車・バイク・レース", "モーターショー OR カスタムカー OR 車 イベント OR バイク イベント OR クラシックカー", None),
+    ("ドローン", "ドローンショー OR ドローン イベント OR ドローン体験", None),
+    ("撮影・写真", "カメラ イベント OR 写真展 OR 撮影会 OR フォトウォーク", None),
+    ("航空・空港", "航空祭 OR ブルーインパルス OR 空港 イベント OR 飛行展示", None),
+    ("建築・見学会", "建築 見学会 OR 建物 一般公開 OR オープンハウス OR 施設公開", None),
+    ("祭り・伝統", "祭り 開催 OR 花火大会 OR どんと祭", ("宮城", "近隣県")),
+    ("天文・季節", "星空 観望会 OR 天文台 イベント OR 桜まつり OR 紅葉まつり", ("宮城",)),
+]
+
+
+def build_rss_targets():
+    targets = []
+    for area, area_label, area_query in TASTE_AREAS:
+        for cat, cat_query, only_areas in TASTE_CATEGORIES:
+            if only_areas and area_label not in only_areas:
+                continue
+            targets.append({
+                "area": area,
+                "source": f"{cat}検索パトロール（{area_label}）",
+                "query": f"({cat_query}) ({area_query}) 開催",
+                "defaultCat": cat,
+            })
+    return targets
+
+
+RSS_TARGETS = build_rss_targets()
 
 SYNONYM_MAP = [
     (r"tokyo\s*auto\s*salon", "東京オートサロン"),
@@ -143,7 +176,7 @@ EXCLUDE_EVENT_RE = re.compile(
     r"(商談会|業者向け|関係者限定|BtoB|会員限定練習|中古車フェア|中古車販売|大商談会|"
     r"合同説明会|就活|就職|看護セミナー|ポケモン|脱出ゲーム|謎解き|かき小屋|牡蠣小屋|"
     r"アザラシ|ペンギン|水族館.*企画|スイーツ|物産展|婚活|フリーマーケット|フリマ|"
-    r"日常試乗|試乗会|展示即売会|決算セール|初売りセール|音楽フェス|アイドル|ライブハウス|"
+    r"日常試乗|試乗会|試乗車|福祉まつり|障害者記念|交流イベント|展示即売会|セミナー|イベント\\d+選|おすすめイベント\\d+選|決算セール|初売りセール|音楽フェス|アイドル|ライブハウス|"
     r"ミュージカル|落語|フィギュア展|アニメ展|コスプレ|マルシェ|骨董市|いちご狩り|"
     r"化粧品|コスメ|cosme|美容展|ビューティーワールド|ファッションワールド)",
     re.IGNORECASE,
@@ -633,6 +666,9 @@ def extract_html_events(soup, target, today_dt):
         start, end = parse_date_range_from_text(text, today_dt)
         if not start or start < min_dt or start > max_dt:
             continue
+        # 終了済みニュース（過去開催）は載せない。開催中（開始が過去・終了が未来）は残す
+        if (end or start) < (today_dt - datetime.timedelta(days=1)).isoformat():
+            continue
 
         link = None
         # カード全体を包む親<a>（Cocoon entry-card-wrap等）が個別ページURL
@@ -750,7 +786,7 @@ def fetch_events_from_rss(rss_target, today_dt):
     url = f"https://news.google.com/rss/search?q={q}&hl=ja&gl=JP&ceid=JP:ja"
     xml_text = fetch_html(url, timeout=8)
     root = ET.fromstring(xml_text)
-    min_dt = (today_dt - datetime.timedelta(days=14)).isoformat()
+    min_dt = (today_dt - datetime.timedelta(days=60)).isoformat()
     max_dt = (today_dt + datetime.timedelta(days=365)).isoformat()
 
     for item in root.findall(".//item")[:20]:
@@ -784,6 +820,9 @@ def fetch_events_from_rss(rss_target, today_dt):
                     continue
         if not start or start < min_dt or start > max_dt:
             continue
+        # 終了済みニュース（過去開催）は載せない。開催中（開始が過去・終了が未来）は残す
+        if (end or start) < (today_dt - datetime.timedelta(days=1)).isoformat():
+            continue
         results.append({
             "area": rss_target["area"],
             "title": ev_title,
@@ -799,6 +838,7 @@ def fetch_events_from_rss(rss_target, today_dt):
             "img": "",
             "isTentative": False,
             "isOfficial": False,
+            "fromSearch": True,
         })
     return results
 
@@ -807,7 +847,7 @@ def classify_category(title, desc, venue, default_cat=""):
     t_low = clean_text(title).lower()
     full_low = f"{t_low} {clean_text(desc).lower()} {clean_text(venue).lower()}"
 
-    if re.search(r"(cp\+|カメラ|写真展|フォト|レンズ|撮影会|カメラショー|ceatec|ガジェット)", t_low):
+    if re.search(r"(cp\+|カメラ|写真|フォト|レンズ|撮影会|カメラショー|ceatec|ガジェット)", t_low):
         return "撮影・写真"
     if re.search(r"(ドローン|uav|drone|ロボテス|ロボットテスト)", t_low):
         return "ドローン"
@@ -816,15 +856,15 @@ def classify_category(title, desc, venue, default_cat=""):
     if re.search(
         r"(super gt|スーパーgt|スーパーフォーミュラ|スーパー耐久|motogp|ロードレース|モトクロス|トライアル|"
         r"オートサロン|モーターショー|モーターサイクル|カスタムカー|クラシックカー|旧車|スーパーカー|トラックショー|"
-        r"enjoy honda|honda.*thanks|ファンミーティング|オーナーズミーティング|バイク|二輪|サーキット|ドリフト|sugo|もてぎ|富士スピードウェイ)",
+        r"enjoy honda|honda.*thanks|ファンミーティング|オーナーズミーティング|バイク|二輪|サーキット|ドリフト|sugo|もてぎ|富士スピードウェイ|自動車|カーショー|カーイベント|車イベント|オートフェス|モーターフェス|ライダー)",
         t_low,
     ):
         return "車・バイク・レース"
-    if re.search(r"(建築|見学会|一般公開|バックヤード|メディアテーク|ダム|橋梁|艦艇)", t_low):
+    if re.search(r"(建築|見学会|一般公開|バックヤード|メディアテーク|ダム|橋梁|艦艇|オープンハウス|建物公開|施設公開|工場見学)", t_low):
         return "建築・見学会"
     if re.search(r"(天文|星空|観望会|桜まつり|紅葉|花火大会)", t_low):
         return "天文・季節"
-    if re.search(r"(除夜の鐘|初詣|どんと祭|松焚祭|初日の出|七夕まつり|青葉まつり|みなと祭|絆まつり|伝統|神社|例大祭)", t_low):
+    if re.search(r"(除夜の鐘|初詣|どんと祭|松焚祭|初日の出|七夕まつり|青葉まつり|みなと祭|絆まつり|伝統|神社|例大祭|まつり|祭り|花火)", t_low):
         return "祭り・伝統"
     if re.search(r"(イルミネーション|光のページェント|ライトアップ|ハーバーライト)", t_low):
         return "撮影・写真"
@@ -840,7 +880,7 @@ def classify_category(title, desc, venue, default_cat=""):
     if re.search(r"(望遠鏡|星空観望)", full_low):
         return "天文・季節"
 
-    if default_cat in ("車・バイク・レース", "ドローン", "航空・空港", "天文・季節", "建築・見学会"):
+    if default_cat in ("車・バイク・レース", "ドローン", "航空・空港", "天文・季節", "建築・見学会", "祭り・伝統", "撮影・写真"):
         return default_cat
     return ""
 
@@ -859,14 +899,21 @@ def resolve_area(raw):
 def is_kanto_hobby_match(ev):
     if ev["isIllumOnly"]:
         return False
-    if ev["category"] in ("車・バイク・レース", "ドローン", "航空・空港"):
+    if ev["category"] in ("車・バイク・レース", "ドローン", "航空・空港", "建築・見学会"):
         return True
     text = f"{ev['title']} {ev['desc']}".lower()
     return bool(re.search(r"(cp\+|カメラ|レンズ|ceatec|ガジェット|モビリティ|ロボテス)", text))
 
 
+
+def is_removed_seed(title):
+    nt = norm_title_for_dedup(title)
+    return any(nt.startswith(norm_title_for_dedup(t)[:18]) for t in REMOVED_SEED_TITLES)
+
 def normalize_event(raw):
     title = clean_text(raw.get("title", ""))
+    if is_removed_seed(title):
+        return None
     start = raw.get("startDate", "")
     url = raw.get("url", "")
     if not title or not start:
@@ -890,7 +937,7 @@ def normalize_event(raw):
     desc = truncate_ja(raw.get("desc", ""), 82)
     venue = infer_venue(title, desc, raw.get("venue", ""), source, area)
 
-    cat = classify_category(title, desc, venue, raw.get("category", ""))
+    cat = classify_category(title, desc, venue, "" if raw.get("fromSearch") else raw.get("category", ""))
     if not cat:
         return None
 
@@ -1059,8 +1106,50 @@ def merge_two_events(existing, incoming):
     return merged
 
 
+# 過去に載っていた例年想定・未確定の種イベント（前回データからも除去する）
+REMOVED_SEED_TITLES = [
+    "仙台市天文台 冬の星空観望会",
+    "せんだいメディアテーク 建築ガイドツアー・写真展",
+    "宮城ドローン体験・操縦講習＆空撮安全セミナー",
+    "スポーツランドSUGO 2027シーズン開幕・走行＆ファンイベント",
+    "仙台市天文台 春の星空観望会・望遠鏡公開",
+    "SUGO ロードレース選手権・二輪レース",
+    "東北カスタムカーショー 2027 in 仙台",
+    "陸上自衛隊 霞目駐屯地 創立記念行事・飛行展示",
+    "仙台・青葉まつり 2027",
+    "全日本モトクロス選手権・SUGOバイクイベント",
+    "宮城クラシックカー＆オーナーズミーティング",
+    "仙台・宮城 ドローン空撮体験＆デモフライト会",
+    "塩竈みなと祭・前夜祭花火大会",
+    "スポーツランドSUGO スーパーフォーミュラ／大型4輪レース",
+    "仙台七夕まつり 2027",
+    "航空自衛隊 松島基地 航空祭 2027",
+    "SUPER GT SUGOラウンド 2027",
+    "仙台空港祭 2027",
+    "Enjoy Honda 2027 夢メッセみやぎ",
+    "SUGO 秋のモータースポーツ＆バイクファン感謝デー",
+    "宮城・仙台 ドローン＆テクノロジー展示体験イベント",
+    "仙台・宮城 写真展＆カメラ機材体験イベント",
+    "仙台・東北 冬のドローンショー＆ナイトイベント",
+    "東京モーターサイクルショー 2027",
+    "モビリティリゾートもてぎ 春のモータースポーツ＆コレクションホール",
+    "富士スピードウェイ SUPER GT／24時間レース",
+    "高畠クラシックカーレビュー／山形カーミーティング",
+    "Japan Drone 2027（ジャパンドローン）",
+    "福島エビスサーキット ドリフト＆車イベント",
+    "横浜・お台場 夏の大型ドローンショー",
+    "航空自衛隊 三沢基地 航空祭 2027",
+    "ロボテスフェスタ 2027（福島ロボットテストフィールド）",
+    "CEATEC 2027（最新デジタル・ガジェット総合展）",
+    "航空自衛隊 入間基地 航空祭 2027",
+    "モビリティリゾートもてぎ SUPER GT最終戦／Honda Racing THANKS DAY",
+    "千葉・東京ドイツ村等 関東大型ドローンショー",
+]
+
+
 def get_core_official_events():
-    return [
+    # 公式URLで日程が確認できる確定イベントだけ残す。例年想定・未確定の種イベントは載せない
+    return [e for e in [
         {
             "area": "miyagi", "title": "SENDAI光のページェント 2026（定禅寺通）",
             "url": "https://sendaihikape.jp/", "source": "SENDAI光のページェント公式",
@@ -1449,24 +1538,148 @@ def get_core_official_events():
             "desc": "数千機規模の大型ドローンショー開催チェック枠。動画・写真撮影の絶好機会。",
             "isTentative": True, "isOfficial": False, "img": "",
         },
-    ]
+    ] if not e.get("isTentative")]
+
+
+
+# === 出典の自動発見 ===
+# 収集済みイベントのURLドメインから、まだ巡回していない公式・主催者サイトを見つけ、
+# 一覧ページ候補（/event/ 等）を自動で試し、イベントが取れたら次回から巡回先に追加する。
+# 発見済み出典と試行済みドメインは events.json 内に保存して引き継ぐ（手動許可リスト不要）。
+DISCOVERY_PROBE_PATHS = ["/event/", "/events/", "/calendar/", "/schedule/", "/event.html"]
+DISCOVERY_MAX_NEW_PER_RUN = 8
+DISCOVERY_MAX_SOURCES = 30
+DISCOVERY_RETRY_DAYS = 30
+PLATFORM_DOMAINS = (
+    "google.com", "google.co.jp", "youtube.com", "instagram.com", "facebook.com",
+    "x.com", "twitter.com", "line.me", "tiktok.com", "wikipedia.org",
+)
+
+
+def _domain_of(url):
+    try:
+        return urllib.parse.urlparse(url or "").netloc.lower().split(":")[0].removeprefix("www.")
+    except Exception:
+        return ""
+
+
+def discover_new_sources(collected, known_targets, prev_state, today_dt):
+    """新しい出典を試し、(追加イベント, 発見済み出典リスト, 試行済みdict) を返す。"""
+    discovered = list(prev_state.get("discoveredSources") or [])
+    tried = dict(prev_state.get("triedDomains") or {})
+    known_domains = {_domain_of(t.get("url")) for t in known_targets}
+    known_domains |= {_domain_of(t.get("url")) for t in discovered}
+
+    counts = Counter()
+    cat_by_domain = defaultdict(Counter)
+    for ev in collected:
+        dom = _domain_of(ev.get("url"))
+        if not dom or dom in known_domains:
+            continue
+        if any(dom == p or dom.endswith("." + p) for p in PLATFORM_DOMAINS):
+            continue
+        if FOREIGN_DOMAIN_RE.search(ev.get("url", "")):
+            continue
+        counts[dom] += 1
+        if ev.get("category"):
+            cat_by_domain[dom][ev["category"]] += 1
+
+    new_items = []
+    probed = 0
+    for dom, _cnt in counts.most_common():
+        if probed >= DISCOVERY_MAX_NEW_PER_RUN or len(discovered) >= DISCOVERY_MAX_SOURCES:
+            break
+        last_tried = tried.get(dom, "")
+        if last_tried:
+            try:
+                if (today_dt - datetime.date.fromisoformat(last_tried)).days < DISCOVERY_RETRY_DAYS:
+                    continue
+            except Exception:
+                pass
+        probed += 1
+        tried[dom] = today_dt.isoformat()
+        default_cat = cat_by_domain[dom].most_common(1)[0][0] if cat_by_domain[dom] else ""
+        # トップページ内の「イベント/お知らせ/カレンダー」系リンクを候補にし、
+        # 無ければ定番パスを試す（ドメインごとの手動設定は不要）
+        candidate_urls = []
+        try:
+            home_html = fetch_html(f"https://{dom}/", timeout=8)
+            if BeautifulSoup is not None:
+                soup = BeautifulSoup(home_html, "html.parser")
+                scored = []
+                for a in soup.find_all("a", href=True):
+                    href = urllib.parse.urljoin(f"https://{dom}/", a["href"])
+                    if _domain_of(href) != dom:
+                        continue
+                    label = clean_text(a.get_text(" ", strip=True))
+                    score = 0
+                    if re.search(r"(event|calendar|schedule)", href, re.I):
+                        score += 3
+                    if re.search(r"(news|info|topics)", href, re.I):
+                        score += 1
+                    if re.search(r"(イベント|行事|カレンダー|スケジュール|開催情報)", label):
+                        score += 3
+                    if re.search(r"(お知らせ|ニュース|新着)", label):
+                        score += 1
+                    # ニュース一覧は記事日付をイベント日と誤認しやすいので、
+                    # イベント系リンク（hrefとラベル両方一致）だけ候補にする
+                    if score >= 6 and "#" not in href:
+                        scored.append((-score, href))
+                for _sc, href in sorted(set(scored)):
+                    if href not in candidate_urls:
+                        candidate_urls.append(href)
+        except Exception:
+            pass
+        candidate_urls = candidate_urls[:4] + [f"https://{dom}{path}" for path in DISCOVERY_PROBE_PATHS]
+        best = None
+        seen_urls = set()
+        for cand_url in candidate_urls:
+            if cand_url in seen_urls:
+                continue
+            seen_urls.add(cand_url)
+            target = {
+                "area": "auto",
+                "source": f"{dom}（自動発見）",
+                "url": cand_url,
+                "defaultCat": default_cat,
+            }
+            try:
+                items = fetch_events_from_page(target, today_dt)
+            except Exception:
+                continue
+            # 趣味・エリア判定を通るものが1件以上ある出典だけ採用する
+            dated = [i for i in items if i.get("startDate") and normalize_event(i)]
+            if dated and (best is None or len(dated) > len(best[1])):
+                best = (target, dated)
+            if best and len(best[1]) >= 3:
+                break
+        if best:
+            target, items = best
+            discovered.append(target)
+            new_items.extend(items)
+            print(f"[DISCOVER] {dom}: {target['url']} から{len(items)}件 → 巡回先に追加")
+    return new_items, discovered[:DISCOVERY_MAX_SOURCES], tried
 
 
 def main():
     prev_events = []
+    prev_state = {}
     if os.path.exists(EVENTS_FILE):
         try:
             with open(EVENTS_FILE, "r", encoding="utf-8") as f:
-                prev_events = json.load(f).get("events", [])
+                prev_state = json.load(f)
+                prev_events = prev_state.get("events", [])
         except Exception:
             prev_events = []
+            prev_state = {}
 
     today_dt = now_jst().date()
     today_str = today_dt.isoformat()
     cutoff = (today_dt - datetime.timedelta(days=45)).isoformat()
     collected = []
 
-    for target in PATROL_TARGETS:
+    discovered_sources = list(prev_state.get("discoveredSources") or [])
+    for target in PATROL_TARGETS + discovered_sources:
         try:
             items = fetch_events_from_page(target, today_dt)
             print(f"[OK] {target['source']}: {len(items)}件")
@@ -1475,6 +1688,7 @@ def main():
             print(f"[SKIP] {target['source']}: {err}")
 
     for rss in RSS_TARGETS:
+        time.sleep(1.5)
         try:
             items = fetch_events_from_rss(rss, today_dt)
             print(f"[RSS] {rss['source']}: {len(items)}件")
@@ -1483,6 +1697,17 @@ def main():
             print(f"[RSS-SKIP] {rss['source']}: {err}")
 
     collected.extend(get_core_official_events())
+
+    # 趣味に合う新しい出典を自動発見して、その場で収集にも加える
+    try:
+        disc_items, discovered_sources, tried_domains = discover_new_sources(
+            collected, PATROL_TARGETS + discovered_sources, prev_state, today_dt
+        )
+        collected.extend(disc_items)
+        print(f"[DISCOVER] 巡回先 自動発見分: {len(discovered_sources)}件 / 検索巡回: {len(RSS_TARGETS)}クエリ")
+    except Exception as err:
+        tried_domains = dict(prev_state.get("triedDomains") or {})
+        print(f"[DISCOVER-SKIP] {err}")
 
     merged_list = []
 
@@ -1630,6 +1855,8 @@ def main():
         "lastUpdated": now_jst().strftime("%Y/%m/%d %H:%M"),
         "count": len(final_list),
         "events": final_list,
+        "discoveredSources": discovered_sources,
+        "triedDomains": tried_domains,
     }
     with open(EVENTS_FILE, "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
