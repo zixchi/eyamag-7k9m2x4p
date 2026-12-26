@@ -17,6 +17,7 @@ except ImportError:
 
 JST = datetime.timezone(datetime.timedelta(hours=9))
 EVENTS_FILE = "events.json"
+IMG_CACHE_VER = 2  # バージョン更新で過去の誤取得画像キャッシュを自動リフレッシュ
 
 # ============================================================
 # 必須パトロール先一覧（プログラム自動取得・AI推論なし・毎日06:00巡回）
@@ -56,10 +57,85 @@ PATROL_TARGETS = [
     {"area": "kanto", "source": "CARJAM山形", "url": "https://carjam.jp/event/yamagata/", "defaultCat": "車・バイク・レース"},
 ]
 
-# ドローン関連の日本語検索パトロール（会場非限定イベント用）
+PATROL_LISTING_URLS = {t["url"].rstrip("/") for t in PATROL_TARGETS}
+
 RSS_TARGETS = [
     {"area": "miyagi", "source": "ドローン検索パトロール（宮城）", "query": "ドローン イベント OR ドローンショー 宮城 OR 仙台", "defaultCat": "ドローン"},
     {"area": "kanto", "source": "ドローンショー検索パトロール（東北・関東）", "query": "ドローンショー 東北 OR 福島 OR 横浜 OR お台場 OR 幕張", "defaultCat": "ドローン"},
+]
+
+SYNONYM_MAP = [
+    (r"tokyo\s*auto\s*salon", "東京オートサロン"),
+    (r"japan\s*drone", "ジャパンドローン"),
+    (r"super\s*gt", "スーパーgt"),
+    (r"super\s*formula", "スーパーフォーミュラ"),
+    (r"enjoy\s*honda", "エンジョイホンダ"),
+    (r"honda\s*racing\s*thanks\s*day", "ホンダサンクスデー"),
+    (r"cp\s*\+|cpplus|シーピープラス", "cp+"),
+    (r"sendai\s*光のページェント|仙台光のページェント", "sendai光のページェント"),
+    (r"drone\s*show", "ドローンショー"),
+    (r"motogp|モトgp", "motogp"),
+]
+
+KEY_TOPICS = [
+    "東京オートサロン", "ドローンショー", "ジャパンドローン", "cp+", "ceatec",
+    "松島基地", "三沢基地", "入間基地", "霞目駐屯地", "仙台空港祭", "仙台七夕",
+    "青葉まつり", "どんと祭", "松焚祭", "光のページェント", "東北カスタムカー",
+    "スーパーgt", "スーパーフォーミュラ", "ロボテスフェスタ", "エンジョイホンダ",
+    "東京モーターサイクルショー", "高畠クラシックカー",
+]
+PLACE_TOKENS = [
+    "お台場", "幕張", "横浜", "仙台", "松島", "名取", "村田", "sugo",
+    "もてぎ", "富士", "木更津", "ドイツ村", "ビッグサイト", "夢メッセ",
+    "南相馬", "高畠", "二本松", "エビス", "三沢", "入間", "大崎八幡宮", "塩竈",
+]
+
+VENUE_PLACEHOLDERS = {"", "会場は公式ページ参照", "会場は出典記事参照", "宮城県内"}
+
+SOURCE_DEFAULT_VENUES = {
+    "夢メッセみやぎ公式": "夢メッセみやぎ（仙台市宮城野区）",
+    "スポーツランドSUGO公式": "スポーツランドSUGO（宮城県村田町）",
+    "仙台空港公式": "仙台空港（宮城県名取市）",
+    "仙台市天文台公式": "仙台市天文台（仙台市青葉区錦ケ丘）",
+    "幕張メッセ公式": "幕張メッセ（千葉市美浜区）",
+    "東京ビッグサイト公式": "東京ビッグサイト（東京都江東区）",
+    "モビリティリゾートもてぎ公式": "モビリティリゾートもてぎ（栃木県茂木町）",
+    "富士スピードウェイ公式": "富士スピードウェイ（静岡県小山町）",
+}
+
+KNOWN_VENUES = [
+    (r"幕張メッセ", "幕張メッセ（千葉市美浜区）"),
+    (r"東京ビッグサイト|ビッグサイト", "東京ビッグサイト（東京都江東区）"),
+    (r"パシフィコ横浜", "パシフィコ横浜（横浜市西区）"),
+    (r"お台場海浜公園|お台場", "お台場海浜公園周辺（東京都港区）"),
+    (r"みなとみらい|横浜臨港パーク", "横浜みなとみらい周辺（横浜市西区）"),
+    (r"東京ドイツ村", "東京ドイツ村（千葉県袖ケ浦市）"),
+    (r"夢メッセみやぎ|夢メッセ", "夢メッセみやぎ（仙台市宮城野区）"),
+    (r"スポーツランド\s*SUGO|SUGO", "スポーツランドSUGO（宮城県村田町）"),
+    (r"モビリティリゾートもてぎ|ツインリンクもてぎ|もてぎ", "モビリティリゾートもてぎ（栃木県茂木町）"),
+    (r"富士スピードウェイ", "富士スピードウェイ（静岡県小山町）"),
+    (r"エビスサーキット", "エビスサーキット（福島県二本松市）"),
+    (r"福島ロボットテストフィールド|ロボテス", "福島ロボットテストフィールド（福島県南相馬市）"),
+    (r"仙台空港", "仙台空港（宮城県名取市）"),
+    (r"松島基地", "航空自衛隊 松島基地（宮城県東松島市）"),
+    (r"霞目駐屯地", "陸上自衛隊 霞目駐屯地（仙台市若林区）"),
+    (r"三沢基地", "航空自衛隊 三沢基地（青森県三沢市）"),
+    (r"入間基地", "航空自衛隊 入間基地（埼玉県狭山市）"),
+    (r"百里基地", "航空自衛隊 百里基地（茨城県小美玉市）"),
+    (r"厚木基地|厚木航空施設", "厚木航空施設（神奈川県綾瀬市）"),
+    (r"定禅寺通|光のページェント", "定禅寺通（仙台市青葉区）"),
+    (r"勾当台公園|市民広場", "勾当台公園・市民広場（仙台市青葉区）"),
+    (r"大崎八幡宮", "大崎八幡宮（仙台市青葉区）"),
+    (r"せんだいメディアテーク|メディアテーク", "せんだいメディアテーク（仙台市青葉区）"),
+    (r"仙台市天文台", "仙台市天文台（仙台市青葉区錦ケ丘）"),
+    (r"仙台国際センター", "仙台国際センター（仙台市青葉区）"),
+    (r"ゼビオアリーナ仙台", "ゼビオアリーナ仙台（仙台市太白区）"),
+    (r"七北田公園", "七北田公園（仙台市泉区）"),
+    (r"塩竈港|マリンゲート塩釜|塩竈みなと祭", "塩竈港周辺・マリンゲート塩釜（宮城県塩竈市）"),
+    (r"松島海岸|松島ハーバーライト|瑞巌寺", "松島海岸周辺（宮城県松島町）"),
+    (r"高畠町|高畠クラシックカー", "山形県高畠町（昭和縁結び通り周辺）"),
+    (r"仙台駅|アエル|AER", "仙台駅周辺（仙台市青葉区）"),
+    (r"秋保", "秋保温泉周辺（仙台市太白区）"),
 ]
 
 FOREIGN_DOMAIN_RE = re.compile(
@@ -72,7 +148,8 @@ EXCLUDE_EVENT_RE = re.compile(
     r"合同説明会|就活|就職|看護セミナー|ポケモン|脱出ゲーム|謎解き|かき小屋|牡蠣小屋|"
     r"アザラシ|ペンギン|水族館.*企画|スイーツ|物産展|婚活|フリーマーケット|フリマ|"
     r"日常試乗|試乗会|展示即売会|決算セール|初売りセール|音楽フェス|アイドル|ライブハウス|"
-    r"ミュージカル|落語|フィギュア展|アニメ展|コスプレ|マルシェ|骨董市|いちご狩り)",
+    r"ミュージカル|落語|フィギュア展|アニメ展|コスプレ|マルシェ|骨董市|いちご狩り|"
+    r"化粧品|コスメ|cosme|美容展|ビューティーワールド|ファッションワールド)",
     re.IGNORECASE,
 )
 
@@ -89,7 +166,8 @@ NEIGHBOR_KANTO_RE = re.compile(
 )
 BAD_IMG_RE = re.compile(
     r"(logo|icon|favicon|sprite|spacer|blank|no[_-]?image|noimg|dummy|arrow|"
-    r"btn_|button|loading|1x1|pixel|facebook\.com/tr|doubleclick|banner_ad|"
+    r"btn_|button|loading|1x1|pixel|facebook\.com/tr|doubleclick|banner|sponsor|"
+    r"/ad/|/ads/|ad_|pr_|cosme|beauty|fashion|rakuten|amazon|yahoo|"
     r"\.svg(\?|$)|\.ico(\?|$)|googleusercontent\.com/proxy)",
     re.IGNORECASE,
 )
@@ -131,10 +209,60 @@ def truncate_ja(text, max_len=82):
 def norm_title_for_dedup(title):
     s = unicodedata.normalize("NFKC", clean_text(title)).lower()
     s = re.sub(r"[\(（【\[].*?[\)）】\]]", "", s)
+    for pat, rep in SYNONYM_MAP:
+        s = re.sub(pat, rep, s, flags=re.I)
     s = re.sub(r"20[2-3]\d年?", "", s)
     s = re.sub(r"令和\d+年?", "", s)
     s = re.sub(r"[\s\-_‐―〜~・,，.。!！?？:：/／]+", "", s)
     return s
+
+
+def extract_signature_tokens(ev):
+    raw = unicodedata.normalize(
+        "NFKC", f"{ev.get('title', '')} {ev.get('venue', '')} {ev.get('desc', '')}"
+    ).lower()
+    for pat, rep in SYNONYM_MAP:
+        raw = re.sub(pat, rep, raw, flags=re.I)
+    topics = {t for t in KEY_TOPICS if t in raw}
+    places = {p for p in PLACE_TOKENS if p in raw}
+    return topics, places
+
+
+def is_listing_url(url):
+    if not url:
+        return True
+    u = url.split("?")[0].split("#")[0].rstrip("/")
+    if u in PATROL_LISTING_URLS:
+        return True
+    if re.search(r"/(event|events|calendar|schedule|event_list|freeinfo|news|exhibition)$", u, re.I):
+        return True
+    return False
+
+
+def infer_venue(title, desc, current_venue, source, area):
+    cur = clean_text(current_venue)
+    if cur and cur not in VENUE_PLACEHOLDERS:
+        return cur
+    blob = f"{clean_text(title)} {clean_text(desc)}"
+    m = re.search(r"(?:開催会場|開催場所|会場|場所)[：:\s]+([^\n。・]{3,38})", blob)
+    if m:
+        cand = re.sub(r"(?:にて開催|で開催|ほか|など).*$", "", m.group(1)).strip("  「」【】()")
+        if len(cand) >= 2 and cand not in VENUE_PLACEHOLDERS:
+            return cand
+    for pat, label in KNOWN_VENUES:
+        if re.search(pat, blob, re.IGNORECASE):
+            return label
+    if source in SOURCE_DEFAULT_VENUES:
+        return SOURCE_DEFAULT_VENUES[source]
+    m_pref = re.search(
+        r"(宮城県|仙台市|名取市|東松島市|松島町|塩竈市|村田町|福島県|山形県|岩手県|青森県|栃木県|茨城県|千葉県|東京都|神奈川県|埼玉県|静岡県)[^\s、。・]{0,8}",
+        blob,
+    )
+    if m_pref:
+        loc = re.sub(r"(?:にて開催|で開催|に開催|での|で).*$", "", m_pref.group(0)).strip()
+        if loc:
+            return f"{loc}（詳細会場は公式確認）"
+    return "宮城県内（詳細会場は公式確認）" if area == "miyagi" else "会場は公式ページ参照"
 
 
 def decode_bytes(raw, header_charset=None):
@@ -162,13 +290,15 @@ def fetch_html(url, max_bytes=None, timeout=8):
         return decode_bytes(raw, res.headers.get_content_charset())
 
 
-def is_good_image_url(url):
+def is_good_image_url(url, alt_text=""):
     if not url:
         return False
     u = str(url).strip()
     if not re.match(r"^https?://", u, re.IGNORECASE):
         return False
     if BAD_IMG_RE.search(u):
+        return False
+    if alt_text and re.search(r"(広告|スポンサー|バナー|コスメ|化粧|美容|ファッション|ロゴ|logo)", alt_text, re.I):
         return False
     return True
 
@@ -194,9 +324,10 @@ def normalize_image_url(url):
 def pick_img_src(img_tag, base_url):
     if not img_tag:
         return ""
+    alt_text = clean_text(img_tag.get("alt", ""))
     for attr in ("width", "height"):
         val = img_tag.get(attr)
-        if val and str(val).isdigit() and int(val) < 75:
+        if val and str(val).isdigit() and int(val) < 85:
             return ""
     for attr in ("data-src", "data-lazy-src", "data-original", "data-srcset", "srcset", "src"):
         val = img_tag.get(attr)
@@ -208,81 +339,115 @@ def pick_img_src(img_tag, base_url):
         if not raw_url or raw_url.startswith("data:"):
             continue
         full = urllib.parse.urljoin(base_url, raw_url)
-        if is_good_image_url(full):
+        if is_good_image_url(full, alt_text):
             return full
     return ""
 
 
-def fetch_best_image(page_url, card_img=""):
-    if is_good_image_url(card_img):
-        return normalize_image_url(card_img)
-    if not page_url or FOREIGN_DOMAIN_RE.search(page_url):
+def extract_venue_from_soup(soup):
+    if soup is None:
         return ""
+    for tr in soup.find_all("tr"):
+        th = tr.find("th")
+        td = tr.find("td")
+        if th and td:
+            k = clean_text(th.get_text(" ", strip=True))
+            if re.match(r"^(会場|開催会場|開催場所|場所|開催地)$", k):
+                v = clean_text(td.get_text(" ", strip=True))
+                if 2 <= len(v) <= 55:
+                    return v
+    for dt in soup.find_all("dt"):
+        k = clean_text(dt.get_text(" ", strip=True))
+        if re.match(r"^(会場|開催会場|開催場所|場所|開催地)$", k):
+            dd = dt.find_next_sibling("dd")
+            if dd:
+                v = clean_text(dd.get_text(" ", strip=True))
+                if 2 <= len(v) <= 55:
+                    return v
+    return ""
+
+
+def fetch_detail_info(page_url, need_img=True, need_venue=False):
+    result = {"img": "", "venue": ""}
+    if not page_url or FOREIGN_DOMAIN_RE.search(page_url):
+        return result
+    if is_listing_url(page_url):
+        return result
+
     try:
         page_html = fetch_html(page_url, max_bytes=160000, timeout=6)
     except Exception:
-        return ""
+        return result
 
     if BeautifulSoup is None:
-        for pat in (
-            r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
-            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
-            r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)["\']',
-        ):
-            m = re.search(pat, page_html, re.IGNORECASE)
-            if m:
-                full = urllib.parse.urljoin(page_url, html.unescape(m.group(1).strip()))
-                if is_good_image_url(full):
-                    return normalize_image_url(full)
-        return ""
+        if need_img:
+            for pat in (
+                r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
+                r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
+                r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)["\']',
+            ):
+                m = re.search(pat, page_html, re.IGNORECASE)
+                if m:
+                    full = urllib.parse.urljoin(page_url, html.unescape(m.group(1).strip()))
+                    if is_good_image_url(full):
+                        result["img"] = normalize_image_url(full)
+                        break
+        return result
 
     soup = BeautifulSoup(page_html, "html.parser")
-    fallback_og = ""
 
-    meta_candidates = []
-    for prop in ("og:image", "og:image:secure_url"):
-        tag = soup.find("meta", attrs={"property": re.compile(f"^{prop}$", re.I)})
-        if tag and tag.get("content"):
-            meta_candidates.append(tag["content"])
-    for name in ("twitter:image", "twitter:image:src"):
-        tag = soup.find("meta", attrs={"name": re.compile(f"^{name}$", re.I)})
-        if tag and tag.get("content"):
-            meta_candidates.append(tag["content"])
-    link_img = soup.find("link", attrs={"rel": re.compile("image_src", re.I)})
-    if link_img and link_img.get("href"):
-        meta_candidates.append(link_img["href"])
+    if need_venue:
+        v = extract_venue_from_soup(soup)
+        if v:
+            result["venue"] = v
 
-    for cand in meta_candidates:
-        full = urllib.parse.urljoin(page_url, html.unescape(str(cand).strip()))
-        if not full or full.startswith("data:"):
-            continue
-        if is_good_image_url(full):
-            if re.search(r"(ogp|common|default|share|site[-_]?img)", full, re.I):
-                if not fallback_og:
-                    fallback_og = full
-            else:
-                return normalize_image_url(full)
-        elif re.match(r"^https?://", full, re.I) and not fallback_og:
-            fallback_og = full
+    if need_img:
+        fallback_og = ""
+        meta_candidates = []
+        for prop in ("og:image", "og:image:secure_url"):
+            tag = soup.find("meta", attrs={"property": re.compile(f"^{prop}$", re.I)})
+            if tag and tag.get("content"):
+                meta_candidates.append(tag["content"])
+        for name in ("twitter:image", "twitter:image:src"):
+            tag = soup.find("meta", attrs={"name": re.compile(f"^{name}$", re.I)})
+            if tag and tag.get("content"):
+                meta_candidates.append(tag["content"])
 
-    containers = soup.select(
-        "main, article, .main, #main, .content, #content, #contents, "
-        ".entry-content, .post-content, .event-detail, .mv, .hero, .visual"
-    )
-    if not containers:
-        containers = [soup.body] if soup.body else [soup]
-
-    for box in containers:
-        for img in box.find_all("img"):
-            if img.find_parent(["header", "footer", "nav"]):
+        for cand in meta_candidates:
+            full = urllib.parse.urljoin(page_url, html.unescape(str(cand).strip()))
+            if not full or full.startswith("data:"):
                 continue
-            src = pick_img_src(img, page_url)
-            if src:
-                return normalize_image_url(src)
+            if is_good_image_url(full):
+                if re.search(r"(ogp|common|default|share|site[-_]?img)", full, re.I):
+                    if not fallback_og:
+                        fallback_og = full
+                else:
+                    result["img"] = normalize_image_url(full)
+                    return result
 
-    if fallback_og and not BAD_IMG_RE.search(fallback_og):
-        return normalize_image_url(fallback_og)
-    return ""
+        containers = soup.select(
+            "article, .event-detail, .entry-content, .post-content, .mv, .hero, .mainVisual, main"
+        )
+        for box in containers:
+            for img in box.find_all("img"):
+                if img.find_parent(["header", "footer", "nav", "aside"]):
+                    continue
+                parent_cls = " ".join(
+                    " ".join(p.get("class", [])) + " " + (p.get("id") or "")
+                    for p in img.parents
+                    if getattr(p, "get", None)
+                )
+                if re.search(r"(sidebar|related|recommend|ranking|banner|sponsor|pickup|ad-|ads|_ad|widget|footer)", parent_cls, re.I):
+                    continue
+                src = pick_img_src(img, page_url)
+                if src:
+                    result["img"] = normalize_image_url(src)
+                    return result
+
+        if fallback_og and is_good_image_url(fallback_og):
+            result["img"] = normalize_image_url(fallback_og)
+
+    return result
 
 
 def extract_ymd(val):
@@ -427,7 +592,7 @@ def parse_json_ld_blocks(raw_blocks, target):
                 "endDate": end,
                 "time": extract_time(node.get("startDate"), node.get("endDate")),
                 "deadline": "",
-                "venue": venue or "会場は公式ページ参照",
+                "venue": venue,
                 "desc": truncate_ja(node.get("description", ""), 82),
                 "img": img_url,
                 "isTentative": False,
@@ -490,17 +655,19 @@ def extract_html_events(soup, target, today_dt):
         seen.add(dedup_key)
 
         card_img = ""
-        for img in block.find_all("img"):
-            cand = pick_img_src(img, target["url"])
-            if cand:
-                card_img = cand
-                break
+        imgs = block.find_all("img")
+        if len(imgs) <= 2:
+            for img in imgs:
+                cand = pick_img_src(img, target["url"])
+                if cand:
+                    card_img = cand
+                    break
 
         venue = ""
         tds = block.find_all("td")
         if len(tds) >= 3:
             v_cand = clean_text(tds[2].get_text(" ", strip=True))
-            if 2 <= len(v_cand) <= 50:
+            if 2 <= len(v_cand) <= 50 and not re.match(r"^(詳細|公式|無料|有料|開催|未定)$", v_cand):
                 venue = v_cand
 
         raw_desc = text.replace(title, "").strip()
@@ -516,7 +683,7 @@ def extract_html_events(soup, target, today_dt):
             "endDate": end or start,
             "time": "時間は公式参照",
             "deadline": "",
-            "venue": venue or "会場は公式ページ参照",
+            "venue": venue,
             "desc": desc,
             "img": card_img,
             "isTentative": False,
@@ -575,7 +742,7 @@ def fetch_events_from_rss(rss_target, today_dt):
             "endDate": end or start,
             "time": "時間は公式参照",
             "deadline": "",
-            "venue": "会場は出典記事参照",
+            "venue": "",
             "desc": truncate_ja(desc, 82),
             "img": "",
             "isTentative": False,
@@ -667,11 +834,15 @@ def normalize_event(raw):
     if not area:
         return None
 
-    cat = classify_category(title, raw.get("desc", ""), raw.get("venue", ""), raw.get("category", ""))
+    source = clean_text(raw.get("source") or "公式サイト")
+    desc = truncate_ja(raw.get("desc", ""), 82)
+    venue = infer_venue(title, desc, raw.get("venue", ""), source, area)
+
+    cat = classify_category(title, desc, venue, raw.get("category", ""))
     if not cat:
         return None
 
-    text_low = f"{title} {raw.get('desc', '')} {raw.get('venue', '')}".lower()
+    text_low = f"{title} {desc} {venue}".lower()
     is_illum_only = bool(re.search(r"(イルミネーション|光のページェント|ライトアップ|ハーバーライト)", text_low)) and not bool(
         re.search(r"(ドローン|航空|レース|モーター|初詣|花火)", text_low)
     )
@@ -680,25 +851,32 @@ def normalize_event(raw):
     norm_t = norm_title_for_dedup(title)
     ev_id = raw.get("id") or ("ev_" + hashlib.md5(f"{area}|{norm_t[:24]}|{start[:7]}".encode("utf-8")).hexdigest()[:10])
 
+    raw_img = raw.get("img") or ""
+    if raw.get("imgVer", 0) < IMG_CACHE_VER:
+        raw_img = ""
+    if not is_good_image_url(raw_img):
+        raw_img = ""
+
     ev = {
         "id": ev_id,
         "area": area,
         "title": title,
         "url": url,
-        "source": clean_text(raw.get("source") or "公式サイト"),
+        "source": source,
         "category": cat,
         "startDate": start,
         "endDate": raw.get("endDate") or start,
         "time": clean_text(raw.get("time") or "時間は公式参照"),
         "deadline": clean_text(raw.get("deadline") or ""),
-        "venue": clean_text(raw.get("venue") or ("宮城県内" if area == "miyagi" else "会場は公式ページ参照")),
-        "desc": truncate_ja(raw.get("desc", ""), 82),
-        "img": raw.get("img") or "",
+        "venue": venue,
+        "desc": desc,
+        "img": raw_img,
+        "imgVer": raw.get("imgVer", 0),
         "isRec": False,
         "recReason": clean_text(raw.get("recReason") or ""),
         "isIllumOnly": is_illum_only,
         "isTentative": is_tentative,
-        "isOfficial": bool(raw.get("isOfficial")) or ("公式" in (raw.get("source") or "")),
+        "isOfficial": bool(raw.get("isOfficial")) or ("公式" in source),
     }
     if area == "kanto" and not is_kanto_hobby_match(ev):
         return None
@@ -759,36 +937,74 @@ def parse_ymd_safe(s):
 def is_same_event(a, b):
     if a["area"] != b["area"]:
         return False
+    da, db = parse_ymd_safe(a["startDate"]), parse_ymd_safe(b["startDate"])
+    if not da or not db:
+        return a["startDate"] == b["startDate"] and norm_title_for_dedup(a["title"]) == norm_title_for_dedup(b["title"])
+
+    day_diff = abs((da - db).days)
     na = norm_title_for_dedup(a["title"])
     nb = norm_title_for_dedup(b["title"])
-    if not na or not nb:
-        return False
-    title_match = (na == nb) or (len(na) >= 6 and na in nb) or (len(nb) >= 6 and nb in na)
-    if not title_match:
-        return False
-    da = parse_ymd_safe(a["startDate"])
-    db = parse_ymd_safe(b["startDate"])
-    if da and db:
-        limit = 35 if (a.get("isTentative") != b.get("isTentative")) else 3
-        return abs((da - db).days) <= limit
-    return a["startDate"] == b["startDate"]
+
+    # 1) 正規化タイトル一致（英日表記ゆれ統一済み）
+    title_match = bool(na and nb and ((na == nb) or (len(na) >= 5 and na in nb) or (len(nb) >= 5 and nb in na)))
+    if title_match:
+        limit = 35 if (a.get("isTentative") != b.get("isTentative")) else 4
+        if day_diff <= limit:
+            return True
+
+    # 2) トピック＆場所シグネチャ一致（オートサロンや8/29お台場ドローンショーの重複を確実に統合）
+    ta, pa = extract_signature_tokens(a)
+    tb, pb = extract_signature_tokens(b)
+    shared_topics = ta & tb
+    shared_places = pa & pb
+    if shared_topics:
+        unique_topics = shared_topics - {"ドローンショー", "スーパーgt", "スーパーフォーミュラ"}
+        if unique_topics:
+            limit = 35 if (a.get("isTentative") != b.get("isTentative")) else 5
+            if day_diff <= limit:
+                return True
+        if shared_places:
+            limit = 35 if (a.get("isTentative") != b.get("isTentative")) else 3
+            if day_diff <= limit:
+                return True
+        if "ドローンショー" in shared_topics and day_diff <= 1:
+            return True
+
+    # 3) 同日・同カテゴリの文字2-gram類似度判定
+    if day_diff <= 1 and a.get("category") == b.get("category") and len(na) >= 6 and len(nb) >= 6:
+        ba = {na[i:i + 2] for i in range(len(na) - 1)}
+        bb = {nb[i:i + 2] for i in range(len(nb) - 1)}
+        jacc = len(ba & bb) / max(1, len(ba | bb))
+        if jacc >= 0.45:
+            return True
+
+    return False
+
+
+def venue_quality(v):
+    if not v or v in VENUE_PLACEHOLDERS:
+        return 0
+    if "詳細会場は公式確認" in v or "未確定" in v:
+        return 1
+    return 2
 
 
 def merge_two_events(existing, incoming):
-    ex_rank = (0 if existing.get("isTentative") else 2) + (1 if existing.get("isOfficial") else 0)
-    in_rank = (0 if incoming.get("isTentative") else 2) + (1 if incoming.get("isOfficial") else 0)
+    ex_rank = (0 if existing.get("isTentative") else 2) + (1 if existing.get("isOfficial") else 0) + (0 if is_listing_url(existing.get("url")) else 1)
+    in_rank = (0 if incoming.get("isTentative") else 2) + (1 if incoming.get("isOfficial") else 0) + (0 if is_listing_url(incoming.get("url")) else 1)
     primary, secondary = (incoming, existing) if in_rank > ex_rank else (existing, incoming)
 
     merged = dict(primary)
     if not is_good_image_url(merged.get("img")) and is_good_image_url(secondary.get("img")):
         merged["img"] = secondary["img"]
+        merged["imgVer"] = secondary.get("imgVer", 0)
     if (not merged.get("desc") or len(merged["desc"]) < 15) and secondary.get("desc"):
         merged["desc"] = secondary["desc"]
     if merged.get("time") == "時間は公式参照" and secondary.get("time") and secondary["time"] != "時間は公式参照":
         merged["time"] = secondary["time"]
     if not merged.get("deadline") and secondary.get("deadline"):
         merged["deadline"] = secondary["deadline"]
-    if merged.get("venue") in ("会場は公式ページ参照", "宮城県内") and secondary.get("venue") not in ("会場は公式ページ参照", "宮城県内", ""):
+    if venue_quality(secondary.get("venue")) > venue_quality(merged.get("venue")):
         merged["venue"] = secondary["venue"]
     return merged
 
@@ -1251,7 +1467,7 @@ def main():
             illum_count[ev["area"]] = illum_count.get(ev["area"], 0) + 1
         final_list.append(ev)
 
-    # 主要カテゴリ空防止（前回データからの自動救済引き継ぎ）
+    # 主要カテゴリ空防止
     for area in ("miyagi", "kanto"):
         for must_cat in ("車・バイク・レース", "ドローン", "撮影・写真"):
             has_any = any(e["area"] == area and e["category"] == must_cat and e["endDate"] >= today_str for e in final_list)
@@ -1281,28 +1497,37 @@ def main():
         for e in cands[:cap]:
             e["isRec"] = True
 
-    # 出典サイトから実画像を自動取得（最大80件）
-    img_fetch = 0
+    # 詳細ページから実画像＆会場名を同時補完（最大80件・一覧ページURLは除外して誤画像防止）
+    detail_fetch = 0
     img_ok = 0
-    img_fail = 0
+    venue_filled = 0
     for ev in final_list:
         ev.pop("_recScore", None)
+        has_valid_img = is_good_image_url(ev.get("img")) and ev.get("imgVer", 0) >= IMG_CACHE_VER
+        need_img = not has_valid_img
+        need_venue = venue_quality(ev.get("venue")) < 2
+
+        if (need_img or need_venue) and ev.get("url") and not is_listing_url(ev["url"]) and detail_fetch < 80:
+            info = fetch_detail_info(ev["url"], need_img=need_img, need_venue=need_venue)
+            if need_img:
+                ev["img"] = info["img"]
+                ev["imgVer"] = IMG_CACHE_VER
+            if need_venue and info["venue"]:
+                ev["venue"] = info["venue"]
+                venue_filled += 1
+            detail_fetch += 1
+        elif need_img:
+            ev["img"] = ""
+            ev["imgVer"] = IMG_CACHE_VER
+
         if is_good_image_url(ev.get("img")):
             ev["img"] = normalize_image_url(ev["img"])
             img_ok += 1
-            continue
-        if ev.get("url") and img_fetch < 80:
-            best = fetch_best_image(ev["url"], ev.get("img", ""))
-            if best:
-                ev["img"] = best
-                img_ok += 1
-            else:
-                img_fail += 1
-            img_fetch += 1
 
     final_list.sort(key=lambda x: (x.get("startDate", ""), x.get("title", "")))
 
     rec_total = sum(1 for e in final_list if e["isRec"])
+    ref_only_venues = sum(1 for e in final_list if e.get("venue") in VENUE_PLACEHOLDERS)
     output = {
         "lastUpdated": now_jst().strftime("%Y/%m/%d %H:%M"),
         "count": len(final_list),
@@ -1313,7 +1538,7 @@ def main():
 
     print(
         f"保存完了: 全{len(final_list)}件 / 超おすすめ:{rec_total}件({rec_total / max(1, len(final_list)) * 100:.1f}%) "
-        f"/ 実画像あり:{img_ok}件 / 取得なし:{img_fail}件"
+        f"/ 実画像あり:{img_ok}件 / 詳細会場補完:{venue_filled}件 / 未補完会場:{ref_only_venues}件"
     )
 
 
