@@ -168,12 +168,19 @@ BAD_IMG_RE = re.compile(
     re.IGNORECASE,
 )
 COMMON_IMG_RE = re.compile(
-    BLOCKED_IMG_SOURCES = {
+    r"(cocoon|wp-content/themes/|default[-_]?img|no[-_]?image|noimg|"
+    r"ogp[-_]?default|site[-_]?ogp|share[-_]?img|site[-_]?img|avatar|author|"
+    r"placeholder|screenshot|images\.unsplash\.com)",
+    re.IGNORECASE,
+)
+
+BLOCKED_IMG_SOURCES = {
     "Car Event NAVI宮城",
     "Car Event NAVI福島",
     "Car Event NAVI山形",
     "Car Event NAVI岩手",
 }
+
 
 def is_blocked_img_source(source, url=""):
     src = (source or "").strip()
