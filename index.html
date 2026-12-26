@@ -11,31 +11,33 @@
 <style>
   :root {
     --base-font: 15px;
+    --ui-font: 12px;
+    --left-w: 114px;
     --bg: #f3f5f8;
     --card-bg: #ffffff;
     --text: #111827;
-    --muted: #6b7280;
+    --muted: #64748b;
     --border: #dfe3ea;
     --primary: #1d4ed8;
     --rec-bg: #fff5f5;
     --rec-border: #fca5a5;
     --rec-badge: #dc2626;
-    /* シフトカラー */
     --shift-nikkin: #2563eb; /* 青 */
     --shift-yakin:  #16a34a; /* 緑 */
     --shift-akekin: #ca8a04; /* 黄 */
     --shift-yasumi: #dc2626; /* 赤 */
     --shift-yukyu:  #c026d3; /* マゼンタ */
   }
-  body.font-sm { --base-font: 13px; }
-  body.font-md { --base-font: 15px; }
-  body.font-lg { --base-font: 18px; }
+  body.font-sm { --base-font: 13px; --ui-font: 11.5px; --left-w: 102px; }
+  body.font-md { --base-font: 15px; --ui-font: 12.5px; --left-w: 116px; }
+  body.font-lg { --base-font: 18px; --ui-font: 13.5px; --left-w: 134px; }
 
   * { box-sizing: border-box; }
   html, body {
     margin: 0;
     padding: 0;
     width: 100%;
+    max-width: 100vw;
     overflow-x: hidden;
     font-family: "Hiragino Kaku Gothic ProN", "Meiryo", system-ui, sans-serif;
     font-size: var(--base-font);
@@ -44,6 +46,7 @@
     line-height: 1.42;
   }
 
+  /* 上部固定コントロールバー */
   .top-bar {
     position: sticky;
     top: 0;
@@ -71,11 +74,11 @@
     background: #fff;
     color: var(--text);
     border-radius: 5px;
-    padding: 2px 7px;
-    font-size: 12px;
+    padding: 3px 8px;
+    font-size: var(--ui-font);
     cursor: pointer;
     white-space: nowrap;
-    line-height: 1.35;
+    line-height: 1.3;
   }
   .btn:hover { background: #f1f5f9; }
   .btn.active {
@@ -88,7 +91,7 @@
     background: var(--rec-badge);
     border-color: var(--rec-badge);
   }
-  .btn-xs { padding: 2px 5px; font-size: 11px; }
+  .btn-xs { padding: 2px 6px; font-size: calc(var(--ui-font) - 0.5px); }
 
   .mobile-bar {
     display: none;
@@ -119,9 +122,9 @@
   .search-box {
     border: 1px solid #cbd5e1;
     border-radius: 5px;
-    padding: 2px 7px;
-    font-size: 12px;
-    width: 150px;
+    padding: 3px 7px;
+    font-size: var(--ui-font);
+    width: 160px;
   }
 
   .container {
@@ -137,7 +140,7 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 6px;
-    font-size: 11px;
+    font-size: 11.5px;
     color: #334155;
     background: #eaf1fb;
     border: 1px solid #cbdcf7;
@@ -155,16 +158,27 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
   }
   .month-head {
-    font-size: 0.96em;
+    font-size: 0.95em;
     font-weight: bold;
     margin: 12px 0 5px;
     padding: 3px 8px;
     background: #e2e8f0;
     border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .month-sub {
+    font-size: 0.78em;
+    font-weight: normal;
+    color: #475569;
   }
 
+  /* PC: 直近30日=3列 / 月別=2列 */
   .grid-30d {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -175,7 +189,12 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
+  /* 絞り込み結果などで1件のみの月は全幅表示で無駄な空白を防ぐ */
+  .grid-monthly.is-single {
+    grid-template-columns: 1fr;
+  }
 
+  /* カード本体（縦詰め＋はみ出し防止） */
   .card {
     background: var(--card-bg);
     border: 1px solid var(--border);
@@ -185,44 +204,71 @@
     flex-direction: column;
     justify-content: space-between;
     gap: 4px;
+    overflow: hidden;
+    min-width: 0;
   }
   .card.is-rec {
     background: var(--rec-bg);
     border-color: var(--rec-border);
   }
-  .card.is-past { opacity: 0.52; }
+  .card.is-tentative {
+    border-style: dashed;
+    border-color: #94a3b8;
+    background: #fbfcfe;
+  }
+  .card.is-rec.is-tentative {
+    border-style: dashed;
+    border-color: #f87171;
+    background: #fff8f8;
+  }
+  .card.is-illum {
+    background: #fafaf9;
+    border-color: #e5e7eb;
+  }
+  .card.is-past { opacity: 0.54; }
   .card.is-skip { opacity: 0.42; background: #f8fafc; }
 
   .card-top {
     display: flex;
     gap: 9px;
     align-items: flex-start;
+    min-width: 0;
   }
 
+  /* 左列：大フォントでも収まる幅を固定確保（はみ出し完全防止） */
   .left-col {
-    width: 86px;
+    width: var(--left-w);
+    min-width: var(--left-w);
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
+    overflow: hidden;
   }
   .date-big {
-    font-size: 1.2em;
+    width: 100%;
+    font-size: 1.12em;
     font-weight: bold;
-    line-height: 1.15;
+    line-height: 1.16;
     color: #0f172a;
-    word-break: keep-all;
+    white-space: nowrap;
+  }
+  .date-line {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: clip;
   }
   .date-dow {
     font-size: 0.76em;
     font-weight: normal;
   }
 
+  /* 実画像サムネイル（高さ固定・縦を伸ばさない） */
   .thumb-wrap {
     position: relative;
-    width: 82px;
-    height: 50px;
+    width: 100%;
+    height: 54px;
     margin-top: 3px;
     border-radius: 5px;
     background: #eef2ff;
@@ -231,12 +277,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 22px;
+    font-size: 24px;
   }
   .thumb-wrap img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
     display: block;
   }
   .thumb-fallback {
@@ -248,9 +295,9 @@
   }
   .st-badge {
     position: absolute;
-    top: 1px;
-    left: 1px;
-    font-size: 9px;
+    top: 2px;
+    left: 2px;
+    font-size: 9.5px;
     font-weight: bold;
     padding: 1px 4px;
     border-radius: 3px;
@@ -261,11 +308,12 @@
   .st-end  { background: #475569; }
 
   .left-meta {
-    margin-top: 2px;
+    margin-top: 3px;
     font-size: 10.5px;
     color: var(--muted);
-    line-height: 1.22;
+    line-height: 1.24;
     width: 100%;
+    word-break: break-word;
   }
   .deadline-txt {
     color: #b91c1c;
@@ -281,14 +329,15 @@
     flex-wrap: wrap;
     gap: 4px;
     align-items: center;
-    margin-bottom: 2px;
+    margin-bottom: 3px;
   }
   .cat-pill {
     font-size: 10.5px;
-    padding: 1px 5px;
+    padding: 1px 6px;
     border-radius: 4px;
     background: #e2e8f0;
     color: #334155;
+    white-space: nowrap;
   }
   .rec-badge {
     font-size: 10.5px;
@@ -297,63 +346,84 @@
     border-radius: 4px;
     background: var(--rec-badge);
     color: #fff;
+    white-space: nowrap;
+  }
+  .tent-badge {
+    font-size: 10px;
+    font-weight: bold;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: #f1f5f9;
+    border: 1px dashed #64748b;
+    color: #475569;
+    white-space: nowrap;
   }
   .illum-note {
-    font-size: 10.5px;
+    font-size: 10px;
     padding: 1px 5px;
     border-radius: 4px;
     background: #fef3c7;
     color: #92400e;
+    white-space: nowrap;
   }
   .rec-reason {
-    font-size: 11.5px;
+    font-size: 0.8em;
     color: #991b1b;
     font-weight: bold;
     margin: 1px 0 2px;
   }
   .ev-title {
-    font-size: 1.03em;
+    display: inline-block;
+    font-size: 1.02em;
     font-weight: bold;
     color: #0f172a;
     text-decoration: none;
     word-break: break-word;
+    line-height: 1.32;
   }
   .ev-title:hover {
     color: var(--primary);
     text-decoration: underline;
   }
 
+  /* 会場行（会場名は途中で切らない）＋右端に目立たないシフト確認ボタン */
   .venue-row {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 6px;
-    margin-top: 3px;
-    font-size: 0.86em;
+    margin-top: 4px;
+    font-size: 0.85em;
     color: #334155;
   }
   .venue-txt {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    flex: 1;
+    min-width: 0;
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.32;
   }
   .btn-shift {
     width: 82px;
-    height: 26px;
-    font-size: 11px;
+    height: 28px;
+    font-size: 12px;
     padding: 0 3px;
     flex-shrink: 0;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #d1d5db;
     background: #f8fafc;
-    color: #334155;
+    color: #475569;
     border-radius: 4px;
     cursor: pointer;
+    line-height: 1;
+    white-space: nowrap;
   }
-  .btn-shift:hover { background: #e2e8f0; }
+  .btn-shift:hover { background: #e2e8f0; color: #0f172a; }
 
   .desc-txt {
-    font-size: 0.88em;
+    font-size: 0.86em;
     color: #475569;
+    line-height: 1.38;
+    word-break: break-word;
   }
   .shift-box {
     background: #f8fafc;
@@ -381,6 +451,7 @@
     border-radius: 4px;
     color: #fff;
     font-weight: bold;
+    white-space: nowrap;
   }
   .sc-nikkin  { background: var(--shift-nikkin); }
   .sc-yakin   { background: var(--shift-yakin); }
@@ -402,9 +473,8 @@
   .src-name {
     font-size: 11px;
     color: var(--muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    text-align: right;
+    word-break: break-word;
   }
 
   .modal-bg {
@@ -433,7 +503,14 @@
     color: var(--muted);
   }
 
+  /* スマホ表示（375pxでも横はみ出しゼロ＆1行バー固定） */
   @media (max-width: 768px) {
+    body.font-sm { --left-w: 94px; }
+    body.font-md { --left-w: 104px; }
+    body.font-lg { --left-w: 118px; }
+    .container { padding: 6px; }
+    .top-bar { padding: 4px 6px; }
+    .bar-main .btn { font-size: 11px; padding: 2px 5px; }
     .grid-30d, .grid-monthly { grid-template-columns: 1fr; }
     .mobile-bar { display: flex; }
     .filter-panel { display: none; }
@@ -452,12 +529,12 @@
     </div>
 
     <div class="btn-group">
-      <button class="btn btn-xs" onclick="setFontSize('sm')">小</button>
-      <button class="btn btn-xs" onclick="setFontSize('md')">中</button>
-      <button class="btn btn-xs" onclick="setFontSize('lg')">大</button>
+      <button class="btn btn-xs" id="fs-sm" onclick="setFontSize('sm')">小</button>
+      <button class="btn btn-xs" id="fs-md" onclick="setFontSize('md')">中</button>
+      <button class="btn btn-xs" id="fs-lg" onclick="setFontSize('lg')">大</button>
       <button class="btn btn-xs" onclick="toggleFullscreen()" title="全画面表示切替">⛶ 全画面</button>
-      <button class="btn btn-xs" onclick="openShiftModal()">シフト設定</button>
-      <button class="btn btn-xs" id="btn-reload" onclick="loadEvents(true)">再読み込み</button>
+      <button class="btn btn-xs" id="btn-shift-cfg" onclick="openShiftModal()">シフト設定</button>
+      <button class="btn btn-xs" id="btn-reload" onclick="loadEvents(true)">今すぐ更新</button>
     </div>
   </div>
 
@@ -493,12 +570,12 @@
     <div style="font-weight:bold;margin-bottom:8px;">勤務シフト照合設定（4日周期＋有休）</div>
     <div style="font-size:11.5px;color:#475569;margin-bottom:8px;">
       基本ルーティン：2026-12-25＝休み（休み → 日勤 → 夜勤 → 明勤 の4日周期）<br>
-      判定：休み・有休＝◎ ／ 明勤・日勤＝○ ／ 夜勤＝×
+      判定：休み・有休＝◎ ／ 明勤・日勤＝○ ／ 夜勤＝× ／ 未登録＝？
     </div>
     <div style="margin-bottom:8px;">
       <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
         <input type="checkbox" id="chk-use-cycle" onchange="saveShiftSettings()">
-        <span>4日基本ルーティンで自動計算する</span>
+        <span>4日基本ルーティンで自動計算する（OFF時は未登録日を「？」表示）</span>
       </label>
     </div>
     <div style="margin-bottom:8px;">
@@ -509,7 +586,7 @@
       </div>
       <div id="yukyu-list" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;"></div>
     </div>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:6px;flex-wrap:wrap;">
       <button class="btn btn-xs" onclick="checkAllVisibleShifts()">表示中を一括シフト照合</button>
       <button class="btn" onclick="closeShiftModal()">閉じる</button>
     </div>
@@ -517,6 +594,10 @@
 </div>
 
 <script>
+// URL末尾に ?share=1 がある場合だけシフト関連を隠す（通常URLではそのままシフト確認可能）
+const IS_SHARE = new URLSearchParams(location.search).get('share') === '1';
+
+// カテゴリ順：車・バイク・レース／ドローン／撮影・写真／祭り・伝統を先頭に固定
 const CATEGORIES = [
   'すべて', '車・バイク・レース', 'ドローン', '撮影・写真',
   '祭り・伝統', '航空・空港', '建築・見学会', '天文・季節'
@@ -531,7 +612,6 @@ const CAT_ICONS = {
   '天文・季節': '🔭'
 };
 
-// 基本シフト設定（2026-12-25 = 休み、休み→日勤→夜勤→明勤の4日周期）
 const SHIFT_ANCHOR_DATE = '2026-12-25';
 const SHIFT_CYCLE = ['休み', '日勤', '夜勤', '明勤'];
 const DEFAULT_PAID_LEAVES = [
@@ -558,7 +638,7 @@ let appState = {
   stars: JSON.parse(localStorage.getItem('ev_stars_gh') || '{}'),
   skips: JSON.parse(localStorage.getItem('ev_skips_gh') || '{}'),
   shiftResults: JSON.parse(localStorage.getItem('ev_shift_res_gh') || '{}'),
-  shiftOpen: {},
+  shiftOpen: {}, // ページを開き直したときは折りたたみ状態
   useCycle: localStorage.getItem('ev_use_cycle_gh') !== '0',
   customPaidLeaves: JSON.parse(localStorage.getItem('ev_custom_yukyu_gh') || '[]')
 };
@@ -581,6 +661,10 @@ function saveLocal() {
 function setFontSize(sz) {
   document.body.className = 'font-' + sz;
   localStorage.setItem('ev_font_gh', sz);
+  ['sm', 'md', 'lg'].forEach(k => {
+    const el = document.getElementById('fs-' + k);
+    if (el) el.classList.toggle('active', k === sz);
+  });
 }
 
 function toggleFullscreen() {
@@ -644,6 +728,19 @@ function toggleSkip(id) {
   render();
 }
 
+/* 画像エラー時：1回だけreferrer設定を外して再試行し、失敗時はジャンルアイコン表示 */
+function handleImgError(imgEl) {
+  if (!imgEl.dataset.retried) {
+    imgEl.dataset.retried = '1';
+    imgEl.referrerPolicy = 'strict-origin-when-cross-origin';
+    const baseSrc = imgEl.getAttribute('src');
+    imgEl.src = baseSrc + (baseSrc.indexOf('?') === -1 ? '?_r=1' : '&_r=1');
+    return;
+  }
+  imgEl.style.display = 'none';
+  if (imgEl.nextElementSibling) imgEl.nextElementSibling.style.display = 'flex';
+}
+
 /* ====== 日付・シフト判定 ====== */
 function parseDate(s) {
   const p = s.split('-').map(Number);
@@ -672,6 +769,7 @@ function dateRange(s, e) {
 }
 
 function getShiftForDate(ymd) {
+  if (IS_SHARE) return '未登録';
   if (appState.customPaidLeaves.indexOf(ymd) !== -1) return '有休';
   if (DEFAULT_PAID_LEAVES.indexOf(ymd) !== -1) return '有休';
   if (appState.useCycle) {
@@ -683,6 +781,7 @@ function getShiftForDate(ymd) {
 }
 
 function checkShift(evId, keepOpen) {
+  if (IS_SHARE) return;
   const ev = appState.events.find(x => x.id === evId);
   if (!ev) return;
 
@@ -704,14 +803,16 @@ function checkShift(evId, keepOpen) {
 }
 
 function recalcAllSavedShifts() {
+  if (IS_SHARE) return;
   Object.keys(appState.shiftResults).forEach(id => checkShift(id, false));
   updateTodayShiftBadge();
 }
 
 function checkAllVisibleShifts() {
+  if (IS_SHARE) return;
   appState.events.forEach(ev => {
     if (ev.area === appState.area && ev.endDate >= appState.today) {
-      checkShift(ev.id, true);
+      checkShift(ev.id, false);
     }
   });
   closeShiftModal();
@@ -732,14 +833,19 @@ function shiftClass(s) {
 }
 
 function updateTodayShiftBadge() {
+  const el = document.getElementById('today-shift-info');
+  if (IS_SHARE) {
+    el.textContent = '共有表示モード';
+    return;
+  }
   const s = getShiftForDate(appState.today);
   const m = fmtMD(appState.today);
-  document.getElementById('today-shift-info').innerHTML =
-    `今日 ${m.md}${m.dow}：<span class="s-chip ${shiftClass(s)}">${s}</span>`;
+  el.innerHTML = `今日 ${m.md}${m.dow}：<span class="s-chip ${shiftClass(s)}">${s}</span>`;
 }
 
 /* ====== モーダル ====== */
 function openShiftModal() {
+  if (IS_SHARE) return;
   document.getElementById('chk-use-cycle').checked = appState.useCycle;
   renderPaidLeaveList();
   document.getElementById('shift-modal').classList.add('open');
@@ -772,7 +878,7 @@ function removePaidLeave(v) {
 function renderPaidLeaveList() {
   const el = document.getElementById('yukyu-list');
   const defaults = DEFAULT_PAID_LEAVES.map(d =>
-    `<span class="s-chip sc-yukyu" style="opacity:0.75;">${d}（確定）</span>`
+    `<span class="s-chip sc-yukyu" style="opacity:0.78;">${d}（確定）</span>`
   ).join('');
   const customs = appState.customPaidLeaves.map(d =>
     `<span class="s-chip sc-yukyu" style="cursor:pointer;" onclick="removePaidLeave('${d}')">${d} ×</span>`
@@ -785,7 +891,7 @@ async function loadEvents(isManual) {
   const btn = document.getElementById('btn-reload');
   if (isManual) {
     btn.disabled = true;
-    btn.textContent = '読込中...';
+    btn.textContent = '更新中...';
   }
   try {
     const res = await fetch('./events.json?t=' + Date.now(), { cache: 'no-store' });
@@ -793,20 +899,22 @@ async function loadEvents(isManual) {
     const data = await res.json();
     appState.today = getTodayYMD();
     appState.events = data.events || [];
+    const miyagiCnt = appState.events.filter(e => e.area === 'miyagi').length;
+    const kantoCnt  = appState.events.filter(e => e.area === 'kanto').length;
     document.getElementById('meta-info').textContent =
-      `最終自動更新: ${data.lastUpdated || '不明'}（毎朝06:00巡回・全${appState.events.length}件）`;
+      `最終自動更新: ${data.lastUpdated || '不明'}（毎朝06:00巡回・全${appState.events.length}件：宮城${miyagiCnt} / 近隣・首都圏${kantoCnt}）`;
     updateTodayShiftBadge();
     render();
   } catch (err) {
-    document.getElementById('meta-info').textContent = 'イベントデータ（events.json）が未生成です';
+    document.getElementById('meta-info').textContent = 'イベントデータ（events.json）の読み込み待ち';
     document.getElementById('app-root').innerHTML = `
       <div class="loading-box">
-        <div style="font-weight:bold;color:#1e293b;margin-bottom:8px;">初回データ取得がまだ完了していません</div>
-        <div>GitHubの「アクション」タブ →「毎日イベント自動更新」→「ワークフローを実行」を押して初回データを作成してください。<br>完了から1〜2分後に右上の「再読み込み」を押すと一覧が表示されます。</div>
+        <div style="font-weight:bold;color:#1e293b;margin-bottom:8px;">データを取得できませんでした</div>
+        <div>GitHubの「アクション」タブから「毎日イベント自動更新」を実行したあと、1〜2分待って右上の「今すぐ更新」を押してください。</div>
       </div>`;
   } finally {
     btn.disabled = false;
-    btn.textContent = '再読み込み';
+    btn.textContent = '今すぐ更新';
   }
 }
 
@@ -822,22 +930,24 @@ function buildCard(ev) {
   const isLive = ev.startDate <= appState.today && ev.endDate >= appState.today;
   const isStar = !!appState.stars[ev.id];
   const isSkip = !!appState.skips[ev.id];
-  const showRec = ev.isRec && !isPast && !isSkip;
+  const showRec = ev.isRec && !isPast && !isSkip && !ev.isIllumOnly;
+  const isTent = !!ev.isTentative;
 
   const s = fmtMD(ev.startDate);
   const e = fmtMD(ev.endDate);
+  // 期間は2段にして、文字サイズ「大」でも絶対に左枠へはみ出さない
   const dateHtml = ev.startDate === ev.endDate
-    ? `${s.md}<span class="date-dow">${s.dow}</span>`
-    : `${s.md}<span class="date-dow">${s.dow}</span>〜${e.md}<span class="date-dow">${e.dow}</span>`;
+    ? `<div class="date-line">${s.md}<span class="date-dow">${s.dow}</span></div>`
+    : `<div class="date-line">${s.md}<span class="date-dow">${s.dow}</span>〜</div><div class="date-line">${e.md}<span class="date-dow">${e.dow}</span></div>`;
   const yearTxt = s.year === e.year ? `${s.year}年` : `${s.year}〜${e.year}年`;
   const icon = CAT_ICONS[ev.category] || '📅';
 
   const imgInner = ev.img
-    ? `<img src="${esc(ev.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="thumb-fallback" style="display:none;">${icon}</div>`
+    ? `<img src="${esc(ev.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="handleImgError(this)"><div class="thumb-fallback" style="display:none;">${icon}</div>`
     : `<div class="thumb-fallback">${icon}</div>`;
 
   let shiftHtml = '';
-  const sRes = appState.shiftResults[ev.id];
+  const sRes = !IS_SHARE ? appState.shiftResults[ev.id] : null;
   if (sRes) {
     const isOpen = !!appState.shiftOpen[ev.id];
     const chips = sRes.details.map(item => {
@@ -855,8 +965,17 @@ function buildCard(ev) {
     `;
   }
 
+  const cardClasses = [
+    'card',
+    showRec ? 'is-rec' : '',
+    isTent ? 'is-tentative' : '',
+    ev.isIllumOnly ? 'is-illum' : '',
+    isPast ? 'is-past' : '',
+    isSkip ? 'is-skip' : ''
+  ].filter(Boolean).join(' ');
+
   return `
-    <div class="card ${showRec ? 'is-rec' : ''} ${isPast ? 'is-past' : ''} ${isSkip ? 'is-skip' : ''}">
+    <div class="${cardClasses}">
       <div class="card-top">
         <div class="left-col">
           <div class="date-big">${dateHtml}</div>
@@ -876,13 +995,14 @@ function buildCard(ev) {
           <div class="tag-row">
             <span class="cat-pill">${esc(ev.category)}</span>
             ${showRec ? '<span class="rec-badge">◎ やまっち超おすすめ</span>' : ''}
+            ${isTent ? '<span class="tent-badge">日程未確定・例年想定</span>' : ''}
             ${ev.isIllumOnly ? '<span class="illum-note">撮影のついでにどうぞ</span>' : ''}
           </div>
           ${showRec && ev.recReason ? `<div class="rec-reason">★ ${esc(ev.recReason)}</div>` : ''}
           <a class="ev-title" href="${esc(ev.url)}" target="_blank" rel="noopener">${esc(ev.title)} ↗</a>
           <div class="venue-row">
-            <span class="venue-txt" title="${esc(ev.venue)}">📍 ${esc(ev.venue)}</span>
-            <button class="btn-shift" onclick="checkShift('${ev.id}')">${sRes ? 'シフト再確認' : 'シフト確認'}</button>
+            <span class="venue-txt">📍 ${esc(ev.venue)}</span>
+            ${!IS_SHARE ? `<button class="btn-shift" onclick="checkShift('${ev.id}')">${sRes ? '再確認' : 'シフト確認'}</button>` : ''}
           </div>
         </div>
       </div>
@@ -906,7 +1026,7 @@ function render() {
   const areaList = appState.events.filter(e => e.area === appState.area);
 
   document.getElementById('past-cnt').textContent = areaList.filter(e => e.endDate < appState.today).length;
-  document.getElementById('rec-cnt').textContent = areaList.filter(e => e.isRec && e.endDate >= appState.today && !appState.skips[e.id]).length;
+  document.getElementById('rec-cnt').textContent = areaList.filter(e => e.isRec && !e.isIllumOnly && e.endDate >= appState.today && !appState.skips[e.id]).length;
 
   const sumTags = [];
   if (appState.category !== 'すべて') sumTags.push(appState.category);
@@ -919,22 +1039,31 @@ function render() {
     const isPast = ev.endDate < appState.today;
     if (!appState.showPast && isPast) return false;
     if (appState.category !== 'すべて' && ev.category !== appState.category) return false;
-    if (appState.recOnly && (!ev.isRec || isPast || appState.skips[ev.id])) return false;
+    if (appState.recOnly && (!ev.isRec || ev.isIllumOnly || isPast || appState.skips[ev.id])) return false;
     if (appState.starOnly && !appState.stars[ev.id]) return false;
-    if (kw && (ev.title + ev.venue + ev.desc + ev.category).toLowerCase().indexOf(kw) === -1) return false;
+    if (kw && (ev.title + ev.venue + ev.desc + ev.category + ev.source).toLowerCase().indexOf(kw) === -1) return false;
     return true;
   });
 
+  // 直近30日：超おすすめ優先、イルミネーション単独は最後尾に回す
   const next30 = filtered
     .filter(ev => ev.endDate >= appState.today && diffDays(appState.today, ev.startDate) <= 30)
     .sort((a, b) => {
+      const ai = a.isIllumOnly ? 1 : 0;
+      const bi = b.isIllumOnly ? 1 : 0;
+      if (ai !== bi) return ai - bi;
       const ar = (a.isRec && !appState.skips[a.id]) ? 1 : 0;
       const br = (b.isRec && !appState.skips[b.id]) ? 1 : 0;
       if (ar !== br) return br - ar;
       return a.startDate.localeCompare(b.startDate);
     });
 
-  const sorted = filtered.slice().sort((a, b) => a.startDate.localeCompare(b.startDate));
+  const sorted = filtered.slice().sort((a, b) => {
+    const dCmp = a.startDate.localeCompare(b.startDate);
+    if (dCmp !== 0) return dCmp;
+    return (a.isTentative ? 1 : 0) - (b.isTentative ? 1 : 0);
+  });
+
   const byMonth = {};
   sorted.forEach(ev => {
     const ym = ev.startDate.slice(0, 7).replace('-', '年') + '月';
@@ -945,25 +1074,37 @@ function render() {
   let html = `
     <div class="sec-head">
       <span>直近30日のイベント（${next30.length}件）</span>
-      <span style="font-size:11px;font-weight:normal;color:#64748b;">※超おすすめ優先表示</span>
+      <span style="font-size:11px;font-weight:normal;color:#64748b;">※超おすすめ優先・イルミ単独は控えめ表示</span>
     </div>
     <div class="grid-30d">
       ${next30.length ? next30.map(buildCard).join('') : '<div style="color:#64748b;font-size:13px;">該当するイベントはありません</div>'}
     </div>
     <div class="sec-head" style="margin-top:16px;">
       <span>月別一覧（約1年先まで・全${sorted.length}件）</span>
+      <span style="font-size:11px;font-weight:normal;color:#64748b;">※破線カードは日程未確定（例年想定）</span>
     </div>
   `;
 
   Object.keys(byMonth).forEach(ym => {
-    html += `<div class="month-head">${ym}（${byMonth[ym].length}件）</div>
-      <div class="grid-monthly">${byMonth[ym].map(buildCard).join('')}</div>`;
+    const list = byMonth[ym];
+    const tentCnt = list.filter(e => e.isTentative).length;
+    const subTxt = tentCnt > 0 ? `確定 ${list.length - tentCnt}件 / 未確定・例年想定 ${tentCnt}件` : `確定 ${list.length}件`;
+    const gridCls = list.length === 1 ? 'grid-monthly is-single' : 'grid-monthly';
+    html += `
+      <div class="month-head">
+        <span>${ym}（${list.length}件）</span>
+        <span class="month-sub">${subTxt}</span>
+      </div>
+      <div class="${gridCls}">${list.map(buildCard).join('')}</div>`;
   });
 
   document.getElementById('app-root').innerHTML = html;
 }
 
 /* ====== 起動 ====== */
+if (IS_SHARE) {
+  document.getElementById('btn-shift-cfg').style.display = 'none';
+}
 setFontSize(localStorage.getItem('ev_font_gh') || 'md');
 renderCatButtons();
 updateTodayShiftBadge();
