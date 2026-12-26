@@ -1438,7 +1438,7 @@ def main():
             has_any = any(e["area"] == area and e["category"] == must_cat and e["endDate"] >= today_str for e in final_list)
             if not has_any:
                 for old in prev_events:
-                    if old.get("area"] == area and old.get("category") == must_cat and old.get("endDate", "") >= today_str:
+                    if old.get("area") == area and old.get("category") == must_cat and old.get("endDate", "") >= today_str:
                         ev = normalize_event(old)
                         if ev:
                             final_list.append(ev)
