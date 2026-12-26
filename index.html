@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <script>
-// ★ここを好きな合言葉に書き換えてください（空文字 '' にするとロック解除）
-const PASSCODE = 'Yamachi3';
+// ★ここを先ほど設定した合言葉に書き換えてください（空文字 '' にするとロック解除）
+const PASSCODE = 'Yamachi0103';
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
@@ -191,7 +191,7 @@ const PASSCODE = 'Yamachi3';
     border-radius: 5px;
     padding: 3px 7px;
     font-size: var(--ui-font);
-    width: 160px;
+    width: 170px;
   }
 
   .container {
@@ -245,21 +245,27 @@ const PASSCODE = 'Yamachi3';
     color: #475569;
   }
 
+  /* PC: 直近30日=最大3列 / 月別=2列（1〜2件・奇数件でも右側空白なし） */
   .grid-30d {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
+    width: 100%;
   }
+  .grid-30d.cnt-1 { grid-template-columns: 1fr; }
+  .grid-30d.cnt-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
   .grid-monthly {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
+    width: 100%;
   }
-  .grid-monthly.is-single {
-    grid-template-columns: 1fr;
-  }
+  .grid-monthly.cnt-1 { grid-template-columns: 1fr; }
+  .grid-monthly.is-odd > .card:last-child { grid-column: 1 / -1; }
 
   .card {
+    width: 100%;
     background: var(--card-bg);
     border: 1px solid var(--border);
     border-radius: 7px;
@@ -571,7 +577,8 @@ const PASSCODE = 'Yamachi3';
     .container { padding: 6px; }
     .top-bar { padding: 4px 6px; }
     .bar-main .btn { font-size: 11px; padding: 2px 5px; }
-    .grid-30d, .grid-monthly { grid-template-columns: 1fr; }
+    .grid-30d, .grid-30d.cnt-2, .grid-monthly { grid-template-columns: 1fr; }
+    .grid-monthly.is-odd > .card:last-child { grid-column: auto; }
     .mobile-bar { display: flex; }
     .filter-panel { display: none; }
     .filter-panel.open { display: flex; }
@@ -623,7 +630,7 @@ const PASSCODE = 'Yamachi3';
         <button class="btn btn-xs rec-btn" id="btn-rec" onclick="toggleRec()">◎ やまっち超おすすめだけ (<span id="rec-cnt">0</span>)</button>
         <button class="btn btn-xs" id="btn-star" onclick="toggleStarOnly()">★ 気になるのみ</button>
         <button class="btn btn-xs" id="btn-past" onclick="togglePast()">過去日も表示 (<span id="past-cnt">0</span>)</button>
-        <input type="text" class="search-box" id="kw-input" placeholder="キーワード検索..." oninput="render()">
+        <input type="text" class="search-box" id="kw-input" placeholder="検索（例: イルミ / バイク）" oninput="render()">
         <button class="btn btn-xs" onclick="clearFilters()">クリア</button>
       </div>
     </div>
@@ -684,6 +691,19 @@ const CAT_ICONS = {
   '天文・季節': '🔭'
 };
 
+// 類語検索マップ（ひらがな正規化後のキーワードで展開）
+const SEARCH_SYNONYM_GROUPS = [
+  ['いるみ', 'いるみねーしょん', 'らいとあっぷ', 'ぺーじぇんと', 'はーばーらいと', 'やけい'],
+  ['おーとさろん', 'autosalon', 'tokyo auto salon'],
+  ['ばいく', 'にりん', 'もーたーさいくる', 'もとくろす', 'ろーどれーす', 'motogp'],
+  ['くるま', 'かー', 'じどうしゃ', 'かすたむかー', 'もーたーしょー', 'れーす', 'さーきっと', 'どりふと'],
+  ['どろーん', 'drone', 'uav', 'ろぼてす'],
+  ['ひこうき', 'こうくう', 'くうこう', 'きち', 'ちゅうとんち', 'ぶるーいんぱるす', 'へり'],
+  ['かめら', 'しゃしん', 'さつえい', 'れんず', 'cp+', 'ふぉと'],
+  ['ほし', 'ほしぞら', 'てんもん', 'かんぼうかい', 'ぼうえんきょう'],
+  ['まつり', 'でんとう', 'はつもうで', 'じょやのかね', 'どんとさい', 'たなばた', 'はなび']
+];
+
 const SHIFT_ANCHOR_DATE = '2026-12-25';
 const SHIFT_CYCLE = ['休み', '日勤', '夜勤', '明勤'];
 const DEFAULT_PAID_LEAVES = [
@@ -715,6 +735,40 @@ let appState = {
   useCycle: localStorage.getItem('ev_use_cycle_gh') !== '0',
   customPaidLeaves: JSON.parse(localStorage.getItem('ev_custom_yukyu_gh') || '[]')
 };
+
+/* ====== 検索用正規化・類語マッチ ====== */
+function normSearch(s) {
+  return String(s || '')
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[\u30a1-\u30f6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+}
+
+function buildSearchBlob(ev) {
+  const extra = [];
+  if (ev.isIllumOnly) extra.push('イルミネーション イルミ ライトアップ 夜景');
+  if (ev.isTentative) extra.push('未確定 例年想定 予定');
+  if (ev.isRec) extra.push('超おすすめ おすすめ');
+  return normSearch([
+    ev.title, ev.venue, ev.desc, ev.category, ev.source,
+    ev.recReason, ev.deadline, ev.time, ev.startDate, extra.join(' ')
+  ].join(' '));
+}
+
+function matchKeyword(ev, rawKw) {
+  const tokens = normSearch(rawKw).split(/\s+/).filter(Boolean);
+  if (!tokens.length) return true;
+  const blob = buildSearchBlob(ev);
+  return tokens.every(tok => {
+    if (blob.indexOf(tok) !== -1) return true;
+    for (const grp of SEARCH_SYNONYM_GROUPS) {
+      if (grp.some(w => w === tok || (tok.length >= 2 && w.indexOf(tok) !== -1))) {
+        if (grp.some(w => blob.indexOf(w) !== -1)) return true;
+      }
+    }
+    return false;
+  });
+}
 
 /* ====== 簡易パスコード制御 ====== */
 function startApp() {
@@ -1129,7 +1183,7 @@ function buildCard(ev) {
 }
 
 function render() {
-  const kw = document.getElementById('kw-input').value.trim().toLowerCase();
+  const kw = document.getElementById('kw-input').value.trim();
   const areaList = appState.events.filter(e => e.area === appState.area);
 
   document.getElementById('past-cnt').textContent = areaList.filter(e => e.endDate < appState.today).length;
@@ -1148,7 +1202,7 @@ function render() {
     if (appState.category !== 'すべて' && ev.category !== appState.category) return false;
     if (appState.recOnly && (!ev.isRec || ev.isIllumOnly || isPast || appState.skips[ev.id])) return false;
     if (appState.starOnly && !appState.stars[ev.id]) return false;
-    if (kw && (ev.title + ev.venue + ev.desc + ev.category + ev.source).toLowerCase().indexOf(kw) === -1) return false;
+    if (kw && !matchKeyword(ev, kw)) return false;
     return true;
   });
 
@@ -1177,12 +1231,14 @@ function render() {
     byMonth[ym].push(ev);
   });
 
+  const grid30Cls = next30.length === 1 ? 'grid-30d cnt-1' : (next30.length === 2 ? 'grid-30d cnt-2' : 'grid-30d');
+
   let html = `
     <div class="sec-head">
       <span>直近30日のイベント（${next30.length}件）</span>
       <span style="font-size:11px;font-weight:normal;color:#64748b;">※超おすすめ優先・イルミ単独は控えめ表示</span>
     </div>
-    <div class="grid-30d">
+    <div class="${grid30Cls}">
       ${next30.length ? next30.map(buildCard).join('') : '<div style="color:#64748b;font-size:13px;">該当するイベントはありません</div>'}
     </div>
     <div class="sec-head" style="margin-top:16px;">
@@ -1195,7 +1251,9 @@ function render() {
     const list = byMonth[ym];
     const tentCnt = list.filter(e => e.isTentative).length;
     const subTxt = tentCnt > 0 ? `確定 ${list.length - tentCnt}件 / 未確定・例年想定 ${tentCnt}件` : `確定 ${list.length}件`;
-    const gridCls = list.length === 1 ? 'grid-monthly is-single' : 'grid-monthly';
+    let gridCls = 'grid-monthly';
+    if (list.length === 1) gridCls += ' cnt-1';
+    else if (list.length % 2 === 1) gridCls += ' is-odd';
     html += `
       <div class="month-head">
         <span>${ym}（${list.length}件）</span>
