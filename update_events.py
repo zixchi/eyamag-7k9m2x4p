@@ -933,6 +933,7 @@ def fetch_events_from_rss(rss_target, today_dt):
             "isTentative": False,
             "isOfficial": False,
             "fromSearch": True,
+            "pubDate": pub_dt.isoformat() if pub_dt else "",
         })
     return results
 
@@ -1090,6 +1091,7 @@ def normalize_event(raw):
         "isIllumOnly": is_illum_only,
         "isTentative": is_tentative,
         "isOfficial": bool(raw.get("isOfficial")) or ("公式" in source),
+        "pubDate": clean_text(raw.get("pubDate") or ""),
     }
     if area == "kanto" and not is_kanto_hobby_match(ev):
         return None
@@ -1776,6 +1778,90 @@ def discover_new_sources(collected, known_targets, prev_state, today_dt):
     return new_items, discovered[:DISCOVERY_MAX_SOURCES], tried
 
 
+def validate_events(events, today_dt):
+    """出力前の自動検証。過去記事を未来日程に混ぜないための最終関門。
+    戻り値: (残すイベント, レポートdict)。疑わしいものは理由付きで落とすか修復し、
+    会場プレースホルダ等は件数だけ数える。"""
+    kept, dropped, repaired = [], [], []
+    seen_keys = set()
+    venue_placeholder = 0
+    for ev in events:
+        title = ev.get("title", "")
+        try:
+            sd = datetime.date.fromisoformat(str(ev.get("startDate", "")))
+            ed = datetime.date.fromisoformat(str(ev.get("endDate") or ev.get("startDate", "")))
+        except Exception:
+            dropped.append((title, "日付不正")); continue
+        if ed < sd:
+            dropped.append((title, "終了日<開始日")); continue
+        if ed < today_dt - datetime.timedelta(days=45):
+            dropped.append((title, "45日以上過去")); continue
+        if sd > today_dt + datetime.timedelta(days=400):
+            dropped.append((title, "400日超未来")); continue
+        # 記事そのもの（お知らせ・公開日が説明文）でイベント日程でないもの
+        if re.match(r"^お知らせ[\s　]", title):
+            dropped.append((title, "お知らせ記事")); continue
+        # 明示年 < 開催年（過去年版の翌年繰り上げ）※シーズン/年度は除外済み
+        plain = explicit_plain_years(title)
+        if plain and sd.month >= 3 and max(plain) < sd.year:
+            dropped.append((title, f"明示年{max(plain)}<開催年{sd.year}")); continue
+        # 明示年 > 開催年でタイトルに月日がある場合は記事公開日を拾った誤り→修復
+        if plain and min(plain) > sd.year:
+            md = re.search(r"(\d{1,2})月(\d{1,2})日(?:[・〜~～-](\d{1,2})日)?", title)
+            if md:
+                try:
+                    nsd = datetime.date(min(plain), int(md.group(1)), int(md.group(2)))
+                    ned = datetime.date(min(plain), int(md.group(1)), int(md.group(3))) if md.group(3) else nsd
+                    repaired.append((title, f"{sd}→{nsd}"))
+                    ev["startDate"], ev["endDate"] = nsd.isoformat(), ned.isoformat()
+                    sd, ed = nsd, ned
+                except ValueError:
+                    dropped.append((title, "明示年>開催年・修復不可")); continue
+            else:
+                dropped.append((title, f"明示年{min(plain)}>開催年{sd.year}")); continue
+        # 曜日不一致（タイトル/説明の M/D(曜)・M月D日(曜) が開始日と合わない）
+        wm = re.search(r"(\d{1,2})[/月](\d{1,2})日?\s*[（(]([月火水木金土日])[）)]", f"{title} {ev.get('desc','')}")
+        if wm and (int(wm.group(1)), int(wm.group(2))) == (sd.month, sd.day) \
+                and "月火水木金土日"[sd.weekday()] != wm.group(3):
+            dropped.append((title, "曜日不一致")); continue
+        # 過去記事: 公開日より45日以上前に始まる検索由来は過去開催
+        pub = ev.get("pubDate") or ""
+        if pub:
+            try:
+                if sd < datetime.date.fromisoformat(pub) - datetime.timedelta(days=45):
+                    dropped.append((title, "公開日より過去開催")); continue
+            except Exception:
+                pass
+        # 説明文が次行の日付断片なら混入として空に
+        if re.match(r"^\d{1,2}日\s*[月火水木金土日](?:曜|\s|$)", ev.get("desc", "")):
+            ev["desc"] = ""; repaired.append((title, "説明文混入を除去"))
+        # 重複（正規化タイトル+開始日）
+        key = f"{norm_title_for_dedup(title)}|{ev['startDate']}"
+        if key in seen_keys:
+            dropped.append((title, "重複")); continue
+        seen_keys.add(key)
+        if ev.get("venue") in VENUE_PLACEHOLDERS or "詳細会場は公式確認" in str(ev.get("venue", "")) \
+                or "公式ページ参照" in str(ev.get("venue", "")):
+            venue_placeholder += 1
+        kept.append(ev)
+    report = {
+        "checked": len(events), "kept": len(kept),
+        "dropped": [{"title": t, "reason": r} for t, r in dropped],
+        "repaired": [{"title": t, "detail": d} for t, d in repaired],
+        "venuePlaceholder": venue_placeholder,
+        "pastKept": sum(1 for e in kept if e["endDate"] < today_dt.isoformat()),
+        "futureKept": sum(1 for e in kept if e["endDate"] >= today_dt.isoformat()),
+    }
+    for t, r in dropped:
+        print(f"[VALIDATE-DROP] {r}: {t}")
+    for t, d in repaired:
+        print(f"[VALIDATE-FIX] {d}: {t}")
+    print(f"[VALIDATE] 確認{report['checked']}件 残{report['kept']}件 "
+          f"除外{len(dropped)}件 修復{len(repaired)}件 会場未確定{venue_placeholder}件 "
+          f"過去{report['pastKept']}件 未来{report['futureKept']}件")
+    return kept, report
+
+
 def main():
     prev_events = []
     prev_state = {}
@@ -1962,6 +2048,8 @@ def main():
                 e["img"] = ""
         dup_next30 = {}
 
+    final_list, validation_report = validate_events(final_list, today_dt)
+    final_list.sort(key=lambda x: (x.get("startDate", ""), x.get("title", "")))
     rec_total = sum(1 for e in final_list if e["isRec"])
     real_img_ok = sum(1 for e in final_list if e.get("img"))
     icon_fallback_cnt = len(final_list) - real_img_ok
@@ -1970,6 +2058,7 @@ def main():
         "lastUpdated": now_jst().strftime("%Y/%m/%d %H:%M"),
         "count": len(final_list),
         "events": final_list,
+        "validation": validation_report,
         "discoveredSources": discovered_sources,
         "triedDomains": tried_domains,
     }
