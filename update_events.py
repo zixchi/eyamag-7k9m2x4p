@@ -56,6 +56,35 @@ PATROL_TARGETS = [
     {"area": "kanto", "source": "CARJAM山形", "url": "https://carjam.jp/event/yamagata/", "defaultCat": "車・バイク・レース"},
 ]
 
+def build_near_term_targets(today=None):
+    """直近2か月の月別ページを自動生成（重要イベントの取りこぼし防止）。"""
+    today = today or datetime.datetime.now(JST).date()
+    months=[]
+    y,m=today.year,today.month
+    for i in range(3):
+        months.append((y,m)); m+=1
+        if m>12: y+=1; m=1
+    targets=[]
+    for (yy,mm) in months:
+        targets += [
+            {"area":"miyagi","source":f"ウォーカープラス仙台{mm}月","url":f"https://www.walkerplus.com/event_list/{mm:02d}/ar0204100/sendai/eg0000/","defaultCat":""},
+            {"area":"miyagi","source":f"ウォーカープラス宮城{mm}月","url":f"https://www.walkerplus.com/event_list/{mm:02d}/ar0204/eg0000/","defaultCat":""},
+            {"area":"miyagi","source":f"今日どこ宮城{mm}月","url":f"https://kyodoco.com/events/%E5%AE%AE%E5%9F%8E%E7%9C%8C/{mm}%E6%9C%88/","defaultCat":""},
+            {"area":"kanto","source":f"今日どこ福島{mm}月","url":f"https://kyodoco.com/events/%E7%A6%8F%E5%B3%B6%E7%9C%8C/{mm}%E6%9C%88/","defaultCat":""},
+            {"area":"kanto","source":f"今日どこ山形{mm}月","url":f"https://kyodoco.com/events/%E5%B1%B1%E5%BD%A2%E7%9C%8C/{mm}%E6%9C%88/","defaultCat":""},
+            {"area":"kanto","source":f"今日どこ岩手{mm}月","url":f"https://kyodoco.com/events/%E5%B2%A9%E6%89%8B%E7%9C%8C/{mm}%E6%9C%88/","defaultCat":""},
+        ]
+    targets += [
+        {"area":"miyagi","source":"鹽竈神社公式","url":"https://shiogamajinja.jp/","defaultCat":"祭り・伝統"},
+        {"area":"miyagi","source":"竹駒神社公式","url":"https://takekomajinja.jp/","defaultCat":"祭り・伝統"},
+        {"area":"miyagi","source":"大崎八幡宮公式","url":"https://www.oosaki-hachiman.or.jp/","defaultCat":"祭り・伝統"},
+        {"area":"miyagi","source":"仙台空港公式（初日の出）","url":"https://www.sendai-airport.co.jp/service/smile-terrace.html","defaultCat":"航空・空港"},
+        {"area":"kanto","source":"レッドクリフ公式","url":"https://redcliff-inc.co.jp/news/","defaultCat":"ドローン"},
+        {"area":"kanto","source":"東京ビッグサイト公式（直近）","url":"https://www.bigsight.jp/visitor/event/","defaultCat":""},
+        {"area":"kanto","source":"幕張メッセ公式（直近）","url":"https://www.m-messe.co.jp/event/","defaultCat":""},
+    ]
+    return targets
+
 # === 趣味プロファイルから検索巡回を自動生成（手動ドメイン許可リストなし） ===
 # 軸: 車・バイク / ドローン / カメラ撮影 / 航空 / 建築見学 / 祭り / 天文
 # エリア: 宮城・仙台（本枠）/ 近隣県 / 首都圏（趣味マッチ枠）
@@ -88,6 +117,30 @@ def build_rss_targets():
                 "query": f"({cat_query}) ({area_query}) 開催",
                 "defaultCat": cat,
             })
+    # 直近月を明示したクエリ（重要イベントは直近で拾う）
+    today = datetime.datetime.now(JST).date(); y,m = today.year, today.month; month_labels=[]
+    for i in range(3):
+        month_labels.append(f"{y}年{m}月"); m+=1
+        if m>12: y+=1; m=1
+    near_terms = [
+        ("miyagi","祭り・伝統","仙台初売り OR どんと祭 OR 松焚祭 OR 初詣 OR 除夜の鐘 OR 初日の出 OR SENDAI Bright-Nights"),
+        ("miyagi","祭り・伝統","初日の出 宮城"),
+        ("miyagi","祭り・伝統","初詣 宮城 神社"),
+        ("miyagi","祭り・伝統","どんと祭 宮城"),
+        ("miyagi","祭り・伝統","宮城 祭り OR 仙台 祭り OR 冬まつり OR 雪まつり"),
+        ("miyagi","車・バイク・レース","夢メッセ イベント OR 仙台 モーターショー OR カスタムカー 宮城"),
+        ("miyagi","撮影・写真","仙台 写真展 OR カメラ イベント 宮城 OR イルミネーション 仙台"),
+        ("miyagi","建築・見学会","仙台 建築 見学会 OR 夢メッセ 住宅 OR リフォームフェア 宮城"),
+        ("kanto","ドローン","ドローンショー 東京 OR ドローンショー 横浜 OR ドローンショー お台場 OR レッドクリフ"),
+        ("kanto","車・バイク・レース","東京オートサロン OR モーターショー 東京 OR カスタムカー 幕張"),
+        ("kanto","撮影・写真","カメラ イベント 東京 OR 写真展 東京 OR CP+"),
+        ("kanto","建築・見学会","建築 見学会 東京 OR 建物 一般公開 東京 OR オープンハウス 東京"),
+        ("kanto","航空・空港","航空祭 OR ブルーインパルス OR 空港 イベント 羽田 OR 成田"),
+        ("kanto","祭り・伝統","どんと祭 福島 OR どんと祭 山形 OR 雪まつり 東北 OR 冬まつり 東北"),
+    ]
+    for area,cat,terms in near_terms:
+        for label in month_labels:
+            targets.append({"area":area,"source":f"直近検索（{label}）","query":f"({terms}) {label} 開催","defaultCat":cat})
     return targets
 
 
@@ -173,10 +226,10 @@ FOREIGN_DOMAIN_RE = re.compile(
 )
 
 EXCLUDE_EVENT_RE = re.compile(
-    r"(商談会|業者向け|関係者限定|BtoB|会員限定練習|中古車フェア|中古車販売|大商談会|"
+    r"(商談会|業者向け|関係者限定|BtoB|会員限定練習|中古車|大商談会|"
     r"合同説明会|就活|就職|看護セミナー|ポケモン|脱出ゲーム|謎解き|かき小屋|牡蠣小屋|"
     r"アザラシ|ペンギン|水族館.*企画|スイーツ|物産展|婚活|フリーマーケット|フリマ|"
-    r"日常試乗|試乗会|試乗車|福祉まつり|障害者記念|交流イベント|展示即売会|セミナー|イベント\\d+選|おすすめイベント\\d+選|決算セール|初売りセール|音楽フェス|アイドル|ライブハウス|"
+    r"事故|脱線|運転再開|運行再開|駐車場案内|案内図|特別販売会|日常試乗|試乗会|試乗車|福祉まつり|障害者記念|交流イベント|展示即売会|セミナー|イベント\\d+選|おすすめイベント\\d+選|決算セール|音楽フェス|アイドル|ライブハウス|"
     r"ミュージカル|落語|フィギュア展|アニメ展|コスプレ|マルシェ|骨董市|いちご狩り|"
     r"化粧品|コスメ|cosme|美容展|ビューティーワールド|ファッションワールド)",
     re.IGNORECASE,
@@ -347,7 +400,12 @@ def fetch_html(url, max_bytes=None, timeout=8):
     ctx = ssl.create_default_context()
     req = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=timeout, context=ctx) as res:
-        raw = res.read(max_bytes) if max_bytes else res.read()
+        try:
+            raw = res.read(max_bytes) if max_bytes else res.read()
+        except Exception as e:
+            raw = getattr(e, "partial", b"") or b""
+            if not raw:
+                raise
         return decode_bytes(raw, res.headers.get_content_charset())
 
 
@@ -664,6 +722,13 @@ def extract_html_events(soup, target, today_dt):
             continue
 
         start, end = parse_date_range_from_text(text, today_dt)
+        if block.get("data-day"):
+            start = block["data-day"]
+            try:
+                span = int(block.get("data-span") or 1)
+            except Exception:
+                span = 1
+            end = (datetime.date.fromisoformat(start) + datetime.timedelta(days=max(span-1,0))).isoformat()
         if not start or start < min_dt or start > max_dt:
             continue
         # 終了済みニュース（過去開催）は載せない。開催中（開始が過去・終了が未来）は残す
@@ -733,7 +798,7 @@ def extract_html_events(soup, target, today_dt):
                     card_img = cand
                     break
 
-        venue = ""
+        venue = clean_text(block.get("data-city") or "")
         tds = block.find_all("td")
         if len(tds) >= 3:
             v_cand = clean_text(tds[2].get_text(" ", strip=True))
@@ -760,11 +825,19 @@ def extract_html_events(soup, target, today_dt):
             "isOfficial": "公式" in target["source"],
         })
 
-    return results[:30]
+    return results[:80]
 
 
 def fetch_events_from_page(target, today_dt):
-    page_html = fetch_html(target["url"])
+    page_html = ""
+    for attempt in range(3):
+        try:
+            page_html = fetch_html(target["url"], timeout=15)
+            if len(page_html) > 5000:
+                break
+        except Exception:
+            if attempt == 2:
+                raise
     if BeautifulSoup is None:
         raw_blocks = re.findall(
             r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
@@ -847,7 +920,7 @@ def classify_category(title, desc, venue, default_cat=""):
     t_low = clean_text(title).lower()
     full_low = f"{t_low} {clean_text(desc).lower()} {clean_text(venue).lower()}"
 
-    if re.search(r"(cp\+|カメラ|写真|フォト|レンズ|撮影会|カメラショー|ceatec|ガジェット)", t_low):
+    if re.search(r"(cp\+|カメラ|写真|フォト|レンズ|撮影会|カメラショー|ceatec|digiconx|ガジェット|bright-nights|ブライトナイツ)", t_low):
         return "撮影・写真"
     if re.search(r"(ドローン|uav|drone|ロボテス|ロボットテスト)", t_low):
         return "ドローン"
@@ -860,11 +933,11 @@ def classify_category(title, desc, venue, default_cat=""):
         t_low,
     ):
         return "車・バイク・レース"
-    if re.search(r"(建築|見学会|一般公開|バックヤード|メディアテーク|ダム|橋梁|艦艇|オープンハウス|建物公開|施設公開|工場見学)", t_low):
+    if re.search(r"(建築|見学会|一般公開|バックヤード|メディアテーク|ダム|橋梁|艦艇|オープンハウス|建物公開|施設公開|工場見学|リフォームフェア|住宅フェア|新築.*フェア)", t_low):
         return "建築・見学会"
     if re.search(r"(天文|星空|観望会|桜まつり|紅葉|花火大会)", t_low):
         return "天文・季節"
-    if re.search(r"(除夜の鐘|初詣|どんと祭|松焚祭|初日の出|七夕まつり|青葉まつり|みなと祭|絆まつり|伝統|神社|例大祭|まつり|祭り|花火)", t_low):
+    if re.search(r"(除夜の鐘|初詣|どんと祭|松焚祭|初日の出|仙台初売り|七夕まつり|青葉まつり|みなと祭|絆まつり|伝統|神社|例大祭|まつり|祭り|花火|雪まつり|冬まつり)", t_low):
         return "祭り・伝統"
     if re.search(r"(イルミネーション|光のページェント|ライトアップ|ハーバーライト)", t_low):
         return "撮影・写真"
@@ -902,7 +975,7 @@ def is_kanto_hobby_match(ev):
     if ev["category"] in ("車・バイク・レース", "ドローン", "航空・空港", "建築・見学会"):
         return True
     text = f"{ev['title']} {ev['desc']}".lower()
-    return bool(re.search(r"(cp\+|カメラ|レンズ|ceatec|ガジェット|モビリティ|ロボテス)", text))
+    return bool(re.search(r"(cp\+|カメラ|レンズ|ceatec|digiconx|ガジェット|モビリティ|ロボテス|ドローンショー|花火|どんと祭|雪まつり|冬まつり)", text))
 
 
 
@@ -926,12 +999,20 @@ def normalize_event(raw):
         return None
 
     combined = f"{title} {raw.get('desc', '')}"
+    if "出初式" in title and "仙台市" not in title:
+        return None
     if EXCLUDE_EVENT_RE.search(combined):
         return None
 
     area = resolve_area(raw)
     if not area:
         return None
+    if raw.get("fromSearch"):
+        blob = f"{title} {raw.get('desc','')} {raw.get('venue','')}"
+        if area == "miyagi" and not MIYAGI_RE.search(blob):
+            return None
+        if area == "kanto" and not NEIGHBOR_KANTO_RE.search(blob):
+            return None
 
     source = clean_text(raw.get("source") or "公式サイト")
     desc = truncate_ja(raw.get("desc", ""), 82)
@@ -1679,7 +1760,7 @@ def main():
     collected = []
 
     discovered_sources = list(prev_state.get("discoveredSources") or [])
-    for target in PATROL_TARGETS + discovered_sources:
+    for target in PATROL_TARGETS + build_near_term_targets(today_dt) + discovered_sources:
         try:
             items = fetch_events_from_page(target, today_dt)
             print(f"[OK] {target['source']}: {len(items)}件")
@@ -1701,7 +1782,7 @@ def main():
     # 趣味に合う新しい出典を自動発見して、その場で収集にも加える
     try:
         disc_items, discovered_sources, tried_domains = discover_new_sources(
-            collected, PATROL_TARGETS + discovered_sources, prev_state, today_dt
+            collected, PATROL_TARGETS + build_near_term_targets(today_dt) + discovered_sources, prev_state, today_dt
         )
         collected.extend(disc_items)
         print(f"[DISCOVER] 巡回先 自動発見分: {len(discovered_sources)}件 / 検索巡回: {len(RSS_TARGETS)}クエリ")
