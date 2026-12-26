@@ -1,4 +1,4 @@
-from collections import Counter
+from collections import Counter, defaultdict
 import datetime
 import hashlib
 import html
@@ -18,7 +18,7 @@ except ImportError:
 
 JST = datetime.timezone(datetime.timedelta(hours=9))
 EVENTS_FILE = "events.json"
-IMG_CACHE_VER = 4  # バージョン更新で過去キャッシュ・共通画像も再検証
+IMG_CACHE_VER = 5  # クエリ除去重複除外＆テーマ画像完全撤去版
 
 PATROL_TARGETS = [
     # --- 宮城・仙台 ---
@@ -173,24 +173,12 @@ COMMON_IMG_RE = re.compile(
     r"placeholder|screenshot|images\.unsplash\.com)",
     re.IGNORECASE,
 )
-
 BLOCKED_IMG_SOURCES = {
     "Car Event NAVI宮城",
     "Car Event NAVI福島",
     "Car Event NAVI山形",
     "Car Event NAVI岩手",
 }
-
-
-def is_blocked_img_source(source, url=""):
-    src = (source or "").strip()
-    if src in BLOCKED_IMG_SOURCES or "Car Event NAVI" in src:
-        return True
-    return "careventnavi.jp" in (url or "").lower()
-    r"(cocoon|wp-content/themes/|default[-_]?img|no[-_]?image|noimg|"
-    r"ogp[-_]?default|site[-_]?ogp|share[-_]?img|site[-_]?img|avatar|author|"
-    r"placeholder|screenshot|images\.unsplash\.com)",
-    re.IGNORECASE,
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -255,6 +243,22 @@ def is_listing_url(url):
     if re.search(r"/(event|events|calendar|schedule|event_list|freeinfo|news|exhibition)$", u, re.I):
         return True
     return False
+
+
+def canonical_img_key(url):
+    """クエリ文字列・フラグメント・スキームを除去して重複判定用のキーを作る"""
+    if not url:
+        return ""
+    u = html.unescape(str(url)).strip().split("#")[0].split("?")[0].rstrip("/").lower()
+    u = re.sub(r"^https?://", "", u)
+    return u
+
+
+def is_blocked_img_source(source, url=""):
+    src = (source or "").strip()
+    if src in BLOCKED_IMG_SOURCES or "Car Event NAVI" in src:
+        return True
+    return "careventnavi.jp" in (url or "").lower()
 
 
 def is_common_or_bad_image(url, alt_text=""):
@@ -562,6 +566,8 @@ def parse_json_ld_blocks(raw_blocks, target):
 
             ev_url = urllib.parse.urljoin(target["url"], str(node.get("url") or target["url"]))
             img_url = urllib.parse.urljoin(target["url"], img) if img else ""
+            if is_blocked_img_source(target["source"], ev_url) or is_common_or_bad_image(img_url):
+                img_url = ""
 
             results.append({
                 "area": target["area"],
@@ -575,7 +581,7 @@ def parse_json_ld_blocks(raw_blocks, target):
                 "deadline": "",
                 "venue": venue,
                 "desc": truncate_ja(node.get("description", ""), 82),
-                "img": "" if is_common_or_bad_image(img_url) else img_url,
+                "img": img_url,
                 "isTentative": False,
                 "isOfficial": "公式" in target["source"],
             })
@@ -636,7 +642,7 @@ def extract_html_events(soup, target, today_dt):
         seen.add(dedup_key)
 
         card_img = ""
-        if not is_listing_url(ev_url):
+        if not is_listing_url(ev_url) and not is_blocked_img_source(target["source"], ev_url):
             for img in block.find_all("img"):
                 cand = pick_img_src(img, target["url"])
                 if cand:
@@ -832,7 +838,11 @@ def normalize_event(raw):
     ev_id = raw.get("id") or ("ev_" + hashlib.md5(f"{area}|{norm_t[:24]}|{start[:7]}".encode("utf-8")).hexdigest()[:10])
 
     raw_img = raw.get("img") or ""
-    if raw.get("imgVer", 0) < IMG_CACHE_VER or is_common_or_bad_image(raw_img):
+    if (
+        raw.get("imgVer", 0) < IMG_CACHE_VER
+        or is_blocked_img_source(source, url)
+        or is_common_or_bad_image(raw_img)
+    ):
         raw_img = ""
 
     ev = {
@@ -1444,7 +1454,7 @@ def main():
             has_any = any(e["area"] == area and e["category"] == must_cat and e["endDate"] >= today_str for e in final_list)
             if not has_any:
                 for old in prev_events:
-                    if old.get("area") == area and old.get("category") == must_cat and old.get("endDate", "") >= today_str:
+                    if old.get("area"] == area and old.get("category") == must_cat and old.get("endDate", "") >= today_str:
                         ev = normalize_event(old)
                         if ev:
                             final_list.append(ev)
@@ -1471,11 +1481,16 @@ def main():
     venue_filled = 0
     for ev in final_list:
         ev.pop("_recScore", None)
+        blocked_src = is_blocked_img_source(ev.get("source"), ev.get("url"))
+        if blocked_src:
+            ev["img"] = ""
+
         has_valid_real_img = (
-            not is_common_or_bad_image(ev.get("img"))
+            not blocked_src
+            and not is_common_or_bad_image(ev.get("img"))
             and ev.get("imgVer", 0) >= IMG_CACHE_VER
         )
-        need_img = not has_valid_real_img
+        need_img = (not blocked_src) and (not has_valid_real_img)
         need_venue = venue_quality(ev.get("venue")) < 2
 
         if (need_img or need_venue) and ev.get("url") and not is_listing_url(ev["url"]) and detail_fetch < 100:
@@ -1487,24 +1502,53 @@ def main():
                 ev["venue"] = info["venue"]
                 venue_filled += 1
             detail_fetch += 1
-        elif need_img:
+        elif not has_valid_real_img:
             ev["img"] = ""
             ev["imgVer"] = IMG_CACHE_VER
 
-        if is_common_or_bad_image(ev.get("img")):
+        if blocked_src or is_common_or_bad_image(ev.get("img")):
             ev["img"] = ""
         else:
             ev["img"] = normalize_image_url(ev["img"])
         ev["imgVer"] = IMG_CACHE_VER
 
-    # 同じ画像URLが2件以上のカードに出たら共通画像として除外（ジャンル別アイコンへフォールバック）
-    img_counts = Counter(ev["img"] for ev in final_list if ev.get("img"))
-    shared_imgs = {u for u, cnt in img_counts.items() if cnt >= 2}
+    # 1) クエリ除去正規化したURLで全体カウントし、2件以上に出現する画像はすべて空にする
+    global_img_counts = Counter(canonical_img_key(ev["img"]) for ev in final_list if canonical_img_key(ev["img"]))
+    shared_global_keys = {k for k, cnt in global_img_counts.items() if cnt >= 2}
+
+    # 2) 同一出典（source）内で同じ画像が2件以上使われている場合も共通OGPとみなして全件空にする
+    by_source_counts = defaultdict(Counter)
     for ev in final_list:
-        if ev.get("img") in shared_imgs:
+        k = canonical_img_key(ev["img"])
+        if k:
+            by_source_counts[ev["source"]][k] += 1
+    shared_source_pairs = {
+        (src, k)
+        for src, cnts in by_source_counts.items()
+        for k, cnt in cnts.items()
+        if cnt >= 2
+    }
+
+    for ev in final_list:
+        k = canonical_img_key(ev["img"])
+        if not k or k in shared_global_keys or (ev["source"], k) in shared_source_pairs:
             ev["img"] = ""
 
     final_list.sort(key=lambda x: (x.get("startDate", ""), x.get("title", "")))
+
+    # 自己検証：直近30日以内のカードで同じ正規化画像が2件以上並んでいないか確認
+    next30_limit = (today_dt + datetime.timedelta(days=30)).isoformat()
+    next30_imgs = [
+        canonical_img_key(e["img"])
+        for e in final_list
+        if e.get("endDate", "") >= today_str and e.get("startDate", "") <= next30_limit and canonical_img_key(e.get("img"))
+    ]
+    dup_next30 = {k: c for k, c in Counter(next30_imgs).items() if c >= 2}
+    if dup_next30:
+        for e in final_list:
+            if canonical_img_key(e.get("img")) in dup_next30:
+                e["img"] = ""
+        dup_next30 = {}
 
     rec_total = sum(1 for e in final_list if e["isRec"])
     real_img_ok = sum(1 for e in final_list if e.get("img"))
@@ -1521,7 +1565,8 @@ def main():
     print(
         f"保存完了: 全{len(final_list)}件 / 超おすすめ:{rec_total}件 "
         f"/ 個別実写:{real_img_ok}件 / ジャンルアイコン:{icon_fallback_cnt}件 "
-        f"/ 共通除外:{len(shared_imgs)}種 / 会場補完:{venue_filled}件 / 未補完:{ref_only_venues}件"
+        f"/ 全体重複除外:{len(shared_global_keys)}種 / 出典内重複除外:{len(shared_source_pairs)}種 "
+        f"/ 直近30日重複:{len(dup_next30)}件 / 会場補完:{venue_filled}件 / 未補完:{ref_only_venues}件"
     )
 
 
