@@ -17,11 +17,8 @@ except ImportError:
 
 JST = datetime.timezone(datetime.timedelta(hours=9))
 EVENTS_FILE = "events.json"
-IMG_CACHE_VER = 2  # バージョン更新で過去の誤取得画像キャッシュを自動リフレッシュ
+IMG_CACHE_VER = 3  # バージョン更新で実写真再取得＆テーマ別実写補完を適用
 
-# ============================================================
-# 必須パトロール先一覧（プログラム自動取得・AI推論なし・毎日06:00巡回）
-# ============================================================
 PATROL_TARGETS = [
     # --- 宮城・仙台 ---
     {"area": "miyagi", "source": "ウォーカープラス宮城", "url": "https://www.walkerplus.com/event_list/ar0204/", "defaultCat": ""},
@@ -57,7 +54,36 @@ PATROL_TARGETS = [
     {"area": "kanto", "source": "CARJAM山形", "url": "https://carjam.jp/event/yamagata/", "defaultCat": "車・バイク・レース"},
 ]
 
-PATROL_LISTING_URLS = {t["url"].rstrip("/") for t in PATROL_TARGETS}
+# 誤画像が出やすい総合展示場の一覧URLだけブロック（他サイトは実写真取得を許可）
+BLOCKED_IMG_LISTING_URLS = {
+    "https://www.m-messe.co.jp/event",
+    "https://www.bigsight.jp/visitor/event",
+    "https://www.yumemesse.or.jp/event",
+}
+
+EVENT_IMG_OVERRIDES = {
+    "tokyo auto salon": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80",
+    "東京オートサロン": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80",
+    "cp+": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80",
+    "ドローンショー": "https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=800&q=80",
+    "japan drone": "https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=800&q=80",
+    "松島基地": "https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=800&q=80",
+    "三沢基地": "https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=800&q=80",
+    "入間基地": "https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=800&q=80",
+    "仙台空港": "https://images.unsplash.com/photo-1436491865332-7b61a809bdc9?auto=format&fit=crop&w=800&q=80",
+    "大崎八幡宮": "https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=800&q=80",
+    "七夕": "https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=800&q=80",
+}
+
+THEME_FALLBACK_IMGS = {
+    "車・バイク・レース": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=800&q=80",
+    "ドローン": "https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=800&q=80",
+    "撮影・写真": "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=800&q=80",
+    "祭り・伝統": "https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=800&q=80",
+    "航空・空港": "https://images.unsplash.com/photo-1436491865332-7b61a809bdc9?auto=format&fit=crop&w=800&q=80",
+    "建築・見学会": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80",
+    "天文・季節": "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=800&q=80",
+}
 
 RSS_TARGETS = [
     {"area": "miyagi", "source": "ドローン検索パトロール（宮城）", "query": "ドローン イベント OR ドローンショー 宮城 OR 仙台", "defaultCat": "ドローン"},
@@ -228,15 +254,32 @@ def extract_signature_tokens(ev):
     return topics, places
 
 
+def is_blocked_img_listing_url(url):
+    if not url:
+        return True
+    u = url.split("?")[0].split("#")[0].rstrip("/").lower()
+    return u in BLOCKED_IMG_LISTING_URLS
+
+
 def is_listing_url(url):
     if not url:
         return True
     u = url.split("?")[0].split("#")[0].rstrip("/")
-    if u in PATROL_LISTING_URLS:
-        return True
     if re.search(r"/(event|events|calendar|schedule|event_list|freeinfo|news|exhibition)$", u, re.I):
         return True
     return False
+
+
+def get_theme_fallback_image(title, category, is_illum_only=False):
+    low = clean_text(title).lower()
+    for key, url in EVENT_IMG_OVERRIDES.items():
+        if key in low:
+            return url
+    if is_illum_only:
+        return "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80"
+    if re.search(r"(バイク|二輪|モトクロス|ロードレース|motogp|モーターサイクル)", low):
+        return "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80"
+    return THEME_FALLBACK_IMGS.get(category, THEME_FALLBACK_IMGS["撮影・写真"])
 
 
 def infer_venue(title, desc, current_venue, source, area):
@@ -327,7 +370,7 @@ def pick_img_src(img_tag, base_url):
     alt_text = clean_text(img_tag.get("alt", ""))
     for attr in ("width", "height"):
         val = img_tag.get(attr)
-        if val and str(val).isdigit() and int(val) < 85:
+        if val and str(val).isdigit() and int(val) < 60:
             return ""
     for attr in ("data-src", "data-lazy-src", "data-original", "data-srcset", "srcset", "src"):
         val = img_tag.get(attr)
@@ -371,7 +414,7 @@ def fetch_detail_info(page_url, need_img=True, need_venue=False):
     result = {"img": "", "venue": ""}
     if not page_url or FOREIGN_DOMAIN_RE.search(page_url):
         return result
-    if is_listing_url(page_url):
+    if is_blocked_img_listing_url(page_url):
         return result
 
     try:
@@ -655,9 +698,8 @@ def extract_html_events(soup, target, today_dt):
         seen.add(dedup_key)
 
         card_img = ""
-        imgs = block.find_all("img")
-        if len(imgs) <= 2:
-            for img in imgs:
+        if not is_blocked_img_listing_url(target["url"]):
+            for img in block.find_all("img"):
                 cand = pick_img_src(img, target["url"])
                 if cand:
                     card_img = cand
@@ -852,7 +894,7 @@ def normalize_event(raw):
     ev_id = raw.get("id") or ("ev_" + hashlib.md5(f"{area}|{norm_t[:24]}|{start[:7]}".encode("utf-8")).hexdigest()[:10])
 
     raw_img = raw.get("img") or ""
-    if raw.get("imgVer", 0) < IMG_CACHE_VER:
+    if raw.get("imgVer", 0) < IMG_CACHE_VER and "images.unsplash.com" not in raw_img:
         raw_img = ""
     if not is_good_image_url(raw_img):
         raw_img = ""
@@ -945,14 +987,12 @@ def is_same_event(a, b):
     na = norm_title_for_dedup(a["title"])
     nb = norm_title_for_dedup(b["title"])
 
-    # 1) 正規化タイトル一致（英日表記ゆれ統一済み）
     title_match = bool(na and nb and ((na == nb) or (len(na) >= 5 and na in nb) or (len(nb) >= 5 and nb in na)))
     if title_match:
         limit = 35 if (a.get("isTentative") != b.get("isTentative")) else 4
         if day_diff <= limit:
             return True
 
-    # 2) トピック＆場所シグネチャ一致（オートサロンや8/29お台場ドローンショーの重複を確実に統合）
     ta, pa = extract_signature_tokens(a)
     tb, pb = extract_signature_tokens(b)
     shared_topics = ta & tb
@@ -970,7 +1010,6 @@ def is_same_event(a, b):
         if "ドローンショー" in shared_topics and day_diff <= 1:
             return True
 
-    # 3) 同日・同カテゴリの文字2-gram類似度判定
     if day_diff <= 1 and a.get("category") == b.get("category") and len(na) >= 6 and len(nb) >= 6:
         ba = {na[i:i + 2] for i in range(len(na) - 1)}
         bb = {nb[i:i + 2] for i in range(len(nb) - 1)}
@@ -1011,7 +1050,6 @@ def merge_two_events(existing, incoming):
 
 def get_core_official_events():
     return [
-        # === 宮城・仙台（2026/12〜2027/12 全月カバー） ===
         {
             "area": "miyagi", "title": "SENDAI光のページェント 2026（定禅寺通）",
             "url": "https://sendaihikape.jp/", "source": "SENDAI光のページェント公式",
@@ -1264,8 +1302,7 @@ def get_core_official_events():
             "desc": "一年の締めくくりとなる国宝社殿での除夜の鐘。",
             "isTentative": False, "isOfficial": True, "img": "",
         },
-
-        # === 近隣県（福島・山形・青森・栃木等）＆首都圏（2027/1〜12 全月カバー） ===
+        # === 近隣県＆首都圏 ===
         {
             "area": "kanto", "title": "TOKYO AUTO SALON 2027（東京オートサロン）",
             "url": "https://www.tokyoautosalon.jp/", "source": "東京オートサロン公式",
@@ -1456,7 +1493,6 @@ def main():
         if ev:
             upsert(ev)
 
-    # イルミネーション単独はエリア最大2件に抑制（公式優先）
     final_list = []
     illum_count = {"miyagi": 0, "kanto": 0}
     merged_list.sort(key=lambda x: (0 if x.get("isOfficial") else 1, x.get("startDate", "")))
@@ -1467,19 +1503,17 @@ def main():
             illum_count[ev["area"]] = illum_count.get(ev["area"], 0) + 1
         final_list.append(ev)
 
-    # 主要カテゴリ空防止
     for area in ("miyagi", "kanto"):
         for must_cat in ("車・バイク・レース", "ドローン", "撮影・写真"):
             has_any = any(e["area"] == area and e["category"] == must_cat and e["endDate"] >= today_str for e in final_list)
             if not has_any:
                 for old in prev_events:
-                    if old.get("area") == area and old.get("category") == must_cat and old.get("endDate", "") >= today_str:
+                    if old.get("area"] == area and old.get("category") == must_cat and old.get("endDate", "") >= today_str:
                         ev = normalize_event(old)
                         if ev:
                             final_list.append(ev)
                             break
 
-    # ◎ やまっち超おすすめをスコア上位＋エリア別最大18%（1〜2割）に厳選
     for ev in final_list:
         ev["isRec"] = False
         sc, reason = calc_rec_score(ev)
@@ -1497,32 +1531,38 @@ def main():
         for e in cands[:cap]:
             e["isRec"] = True
 
-    # 詳細ページから実画像＆会場名を同時補完（最大80件・一覧ページURLは除外して誤画像防止）
     detail_fetch = 0
-    img_ok = 0
+    real_img_ok = 0
+    fallback_img_used = 0
     venue_filled = 0
     for ev in final_list:
         ev.pop("_recScore", None)
-        has_valid_img = is_good_image_url(ev.get("img")) and ev.get("imgVer", 0) >= IMG_CACHE_VER
-        need_img = not has_valid_img
+        has_valid_real_img = (
+            is_good_image_url(ev.get("img"))
+            and "images.unsplash.com" not in ev.get("img", "")
+            and ev.get("imgVer", 0) >= IMG_CACHE_VER
+        )
+        need_img = not has_valid_real_img
         need_venue = venue_quality(ev.get("venue")) < 2
 
-        if (need_img or need_venue) and ev.get("url") and not is_listing_url(ev["url"]) and detail_fetch < 80:
+        if (need_img or need_venue) and ev.get("url") and detail_fetch < 100:
             info = fetch_detail_info(ev["url"], need_img=need_img, need_venue=need_venue)
-            if need_img:
+            if need_img and info["img"]:
                 ev["img"] = info["img"]
                 ev["imgVer"] = IMG_CACHE_VER
             if need_venue and info["venue"]:
                 ev["venue"] = info["venue"]
                 venue_filled += 1
             detail_fetch += 1
-        elif need_img:
-            ev["img"] = ""
-            ev["imgVer"] = IMG_CACHE_VER
 
-        if is_good_image_url(ev.get("img")):
+        if is_good_image_url(ev.get("img")) and "images.unsplash.com" not in ev.get("img", ""):
             ev["img"] = normalize_image_url(ev["img"])
-            img_ok += 1
+            ev["imgVer"] = IMG_CACHE_VER
+            real_img_ok += 1
+        else:
+            ev["img"] = get_theme_fallback_image(ev["title"], ev["category"], ev["isIllumOnly"])
+            ev["imgVer"] = IMG_CACHE_VER
+            fallback_img_used += 1
 
     final_list.sort(key=lambda x: (x.get("startDate", ""), x.get("title", "")))
 
@@ -1537,8 +1577,8 @@ def main():
         json.dump(output, f, ensure_ascii=False, indent=2)
 
     print(
-        f"保存完了: 全{len(final_list)}件 / 超おすすめ:{rec_total}件({rec_total / max(1, len(final_list)) * 100:.1f}%) "
-        f"/ 実画像あり:{img_ok}件 / 詳細会場補完:{venue_filled}件 / 未補完会場:{ref_only_venues}件"
+        f"保存完了: 全{len(final_list)}件 / 超おすすめ:{rec_total}件 "
+        f"/ 公式実写:{real_img_ok}件 / テーマ別実写補完:{fallback_img_used}件 / 会場補完:{venue_filled}件"
     )
 
 
