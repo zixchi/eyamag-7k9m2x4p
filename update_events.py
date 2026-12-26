@@ -18,7 +18,7 @@ except ImportError:
 
 JST = datetime.timezone(datetime.timedelta(hours=9))
 EVENTS_FILE = "events.json"
-IMG_CACHE_VER = 6  # 記事個別ページURL取得＋サイズ違い同一画像の重複除外版
+IMG_CACHE_VER = 7  # 記事個別ページURL取得＋サイズ違い同一画像の重複除外版
 
 PATROL_TARGETS = [
     # --- 宮城・仙台 ---
@@ -163,7 +163,7 @@ NEIGHBOR_KANTO_RE = re.compile(
 BAD_IMG_RE = re.compile(
     r"(logo|icon|favicon|sprite|spacer|blank|no[_-]?image|noimg|dummy|arrow|"
     r"btn_|button|loading|1x1|pixel|facebook\.com/tr|doubleclick|banner|sponsor|"
-    r"/ad/|/ads/|ad_|pr_|cosme|beauty|fashion|rakuten|amazon|yahoo|"
+    r"/ad/|/ads/|ad_|pr_|cosme|beauty|fashion|rakuten|amazon|yahoo|omiyage|gourmet|food|goods|souvenir|recommend[-_]?image|shop[-_]?image|"
     r"\.svg(\?|$)|\.ico(\?|$)|googleusercontent\.com/proxy)",
     re.IGNORECASE,
 )
@@ -361,7 +361,16 @@ def pick_img_src(img_tag, base_url):
             continue
         raw_url = str(val).strip()
         if attr.endswith("srcset"):
-            raw_url = raw_url.split(",")[0].strip().split(" ")[0]
+            cands = []
+            for part in raw_url.split(","):
+                bits = part.strip().split()
+                if not bits:
+                    continue
+                w = 0
+                if len(bits) > 1 and bits[1].endswith("w") and bits[1][:-1].isdigit():
+                    w = int(bits[1][:-1])
+                cands.append((w, bits[0]))
+            raw_url = max(cands)[1] if cands else ""
         if not raw_url or raw_url.startswith("data:"):
             continue
         full = urllib.parse.urljoin(base_url, raw_url)
@@ -419,22 +428,32 @@ def fetch_detail_info(page_url, need_img=True, need_venue=False):
             result["venue"] = v
 
     if need_img:
-        for box in soup.select("article, .event-detail, .entry-content, .post-content, .mv, .hero, main"):
-            for img in box.find_all("img"):
-                if img.find_parent(["header", "footer", "nav", "aside"]):
-                    continue
-                src = pick_img_src(img, page_url)
-                if src and not is_common_or_bad_image(src, img.get("alt", "")):
-                    result["img"] = normalize_image_url(src)
-                    return result
-
+        is_root = urllib.parse.urlparse(page_url).path in ("", "/")
+        if not is_root:
+            for box in soup.select("article, .event-detail, .entry-content, .post-content, .mv, .hero, main"):
+                for img in box.find_all("img"):
+                    if img.find_parent(["header", "footer", "nav", "aside"]):
+                        continue
+                    src = pick_img_src(img, page_url)
+                    if src and not is_common_or_bad_image(src, img.get("alt", "")):
+                        result["img"] = normalize_image_url(src)
+                        return result
+        meta_cands = []
         for prop in ("og:image", "og:image:secure_url"):
             tag = soup.find("meta", attrs={"property": re.compile(f"^{prop}$", re.I)})
             if tag and tag.get("content"):
-                full = urllib.parse.urljoin(page_url, html.unescape(str(tag["content"]).strip()))
-                if not is_common_or_bad_image(full):
-                    result["img"] = normalize_image_url(full)
-                    return result
+                meta_cands.append(tag["content"])
+        tag = soup.find("meta", attrs={"name": re.compile(r"^twitter:image(:src)?$", re.I)})
+        if tag and tag.get("content"):
+            meta_cands.append(tag["content"])
+        tag = soup.find("link", attrs={"rel": re.compile(r"image_src", re.I)})
+        if tag and tag.get("href"):
+            meta_cands.append(tag["href"])
+        for cand in meta_cands:
+            full = urllib.parse.urljoin(page_url, html.unescape(str(cand).strip()))
+            if not is_common_or_bad_image(full):
+                result["img"] = normalize_image_url(full)
+                return result
 
     return result
 
@@ -451,7 +470,7 @@ def extract_ymd(val):
         return ""
 
 
-def parse_date_range_from_text(text, today_dt):
+def parse_date_range_from_text(text, today_dt, ref_dt=None):
     if not text:
         return "", ""
     s = clean_text(text)
@@ -463,12 +482,18 @@ def parse_date_range_from_text(text, today_dt):
             return None
 
     def infer_year(m, d):
-        y = today_dt.year
-        dt = make_date(y, m, d)
+        # ニュース記事（ref_dt=公開日）では公開日を基準に年を決める。
+        # 過去記事の「7/26」を翌年開催と誤認しないため。
+        anchor = ref_dt or today_dt
+        dt = make_date(anchor.year, m, d)
         if not dt:
             return None
+        if ref_dt:
+            if (anchor - dt).days > 45:
+                dt = make_date(anchor.year + 1, m, d)
+            return dt
         if (today_dt - dt).days > 60:
-            dt = make_date(y + 1, m, d)
+            dt = make_date(today_dt.year + 1, m, d)
         return dt
 
     m = re.search(
@@ -658,7 +683,7 @@ def extract_html_events(soup, target, today_dt):
         seen.add(dedup_key)
 
         card_img = ""
-        if not is_listing_url(ev_url):
+        if True:
             for img in block.find_all("img"):
                 cand = pick_img_src(img, target["url"])
                 if cand:
@@ -708,9 +733,8 @@ def fetch_events_from_page(target, today_dt):
     soup = BeautifulSoup(page_html, "html.parser")
     raw_blocks = [(sc.string or sc.get_text() or "") for sc in soup.find_all("script", attrs={"type": re.compile("ld\\+json", re.I)})]
     items = parse_json_ld_blocks(raw_blocks, target)
-    if len(items) < 5:
-        items.extend(extract_html_events(soup, target, today_dt))
-    return items[:35]
+    items.extend(extract_html_events(soup, target, today_dt))
+    return items[:60]
 
 
 def fetch_events_from_rss(rss_target, today_dt):
@@ -731,7 +755,26 @@ def fetch_events_from_rss(rss_target, today_dt):
         parts = title.rsplit(" - ", 1)
         ev_title = parts[0].strip()
         media = parts[1].strip() if len(parts) == 2 else rss_target["source"]
-        start, end = parse_date_range_from_text(f"{ev_title} {desc}", today_dt)
+        pub_dt = None
+        pub_raw = clean_text(item.findtext("pubDate", ""))
+        if pub_raw:
+            try:
+                import email.utils
+                parsed = email.utils.parsedate_to_datetime(pub_raw)
+                if parsed:
+                    pub_dt = parsed.astimezone(JST).date()
+            except Exception:
+                pub_dt = None
+        start, end = parse_date_range_from_text(f"{ev_title} {desc}", today_dt, ref_dt=pub_dt)
+        wm = re.search(r"(\d{1,2})/(\d{1,2})\s*[（(]([月火水木金土日])[）)]", ev_title)
+        if wm and start:
+            try:
+                sd = datetime.date.fromisoformat(start)
+            except Exception:
+                sd = None
+            if sd and (int(wm.group(1)), int(wm.group(2))) == (sd.month, sd.day):
+                if "月火水木金土日"[sd.weekday()] != wm.group(3):
+                    continue
         if not start or start < min_dt or start > max_dt:
             continue
         results.append({
@@ -992,6 +1035,8 @@ def merge_two_events(existing, incoming):
     primary, secondary = (incoming, existing) if in_rank > ex_rank else (existing, incoming)
 
     merged = dict(primary)
+    if is_listing_url(merged.get("url")) and not is_listing_url(secondary.get("url")):
+        merged["url"] = secondary["url"]
     if is_common_or_bad_image(merged.get("img")) and not is_common_or_bad_image(secondary.get("img")):
         merged["img"] = secondary["img"]
         merged["imgVer"] = secondary.get("imgVer", 0)
@@ -1441,6 +1486,17 @@ def main():
         merged_list.append(ev)
 
     for raw_prev in prev_events:
+        # ニュース由来は毎回再収集で確認できたものだけ残す（過去記事の年取り違え防止）
+        if "news.google.com" in str(raw_prev.get("url", "")):
+            continue
+        wm = re.search(r"(\d{1,2})/(\d{1,2})\s*[（(]([月火水木金土日])[）)]", str(raw_prev.get("title", "")))
+        if wm:
+            try:
+                sd = datetime.date.fromisoformat(str(raw_prev.get("startDate", "")))
+            except Exception:
+                sd = None
+            if sd and (int(wm.group(1)), int(wm.group(2))) == (sd.month, sd.day) and "月火水木金土日"[sd.weekday()] != wm.group(3):
+                continue
         if raw_prev.get("endDate", "") >= cutoff:
             ev = normalize_event(raw_prev)
             if ev:
