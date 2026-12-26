@@ -18,7 +18,7 @@ except ImportError:
 
 JST = datetime.timezone(datetime.timedelta(hours=9))
 EVENTS_FILE = "events.json"
-IMG_CACHE_VER = 7  # 記事個別ページURL取得＋サイズ違い同一画像の重複除外版
+IMG_CACHE_VER = 8  # 一覧カード画像を捨てない版（imgVer無し=新規収集は保持）
 
 PATROL_TARGETS = [
     # --- 宮城・仙台 ---
@@ -161,24 +161,18 @@ NEIGHBOR_KANTO_RE = re.compile(
     re.IGNORECASE,
 )
 BAD_IMG_RE = re.compile(
-    r"(logo|icon|favicon|sprite|spacer|blank|no[_-]?image|noimg|dummy|arrow|"
+    r"(logo|ロゴ|%e3%83%ad%e3%82%b4|icon|favicon|sprite|spacer|blank|no[_-]?image|noimg|dummy|arrow|"
     r"btn_|button|loading|1x1|pixel|facebook\.com/tr|doubleclick|banner|sponsor|"
-    r"/ad/|/ads/|ad_|pr_|cosme|beauty|fashion|rakuten|amazon|yahoo|omiyage|gourmet|food|goods|souvenir|recommend[-_]?image|shop[-_]?image|"
+    r"/ad/|/ads/|ad_|pr_|cosme|beauty|fashion|omiyage|gourmet|food|goods|souvenir|recommend[-_]?image|shop[-_]?image|"
     r"\.svg(\?|$)|\.ico(\?|$)|googleusercontent\.com/proxy)",
     re.IGNORECASE,
 )
 COMMON_IMG_RE = re.compile(
     r"(cocoon|wp-content/themes/|default[-_]?img|no[-_]?image|noimg|"
     r"ogp[-_]?default|site[-_]?ogp|share[-_]?img|site[-_]?img|avatar|author|"
-    r"placeholder|screenshot|images\.unsplash\.com)",
+    r"placeholder|screenshot|stock[-_]?photo)",
     re.IGNORECASE,
 )
-BLOCKED_IMG_SOURCES = {
-    "Car Event NAVI宮城",
-    "Car Event NAVI福島",
-    "Car Event NAVI山形",
-    "Car Event NAVI岩手",
-}
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -258,11 +252,6 @@ def canonical_img_key(url):
     return u
 
 
-def is_blocked_img_source(source, url=""):
-    src = (source or "").strip()
-    if src in BLOCKED_IMG_SOURCES or "Car Event NAVI" in src:
-        return True
-    return "careventnavi.jp" in (url or "").lower()
 
 
 def is_common_or_bad_image(url, alt_text=""):
@@ -407,7 +396,7 @@ def fetch_detail_info(page_url, need_img=True, need_venue=False):
     if not page_url or FOREIGN_DOMAIN_RE.search(page_url) or is_listing_url(page_url):
         return result
     try:
-        page_html = fetch_html(page_url, max_bytes=160000, timeout=6)
+        page_html = fetch_html(page_url, max_bytes=300000, timeout=10)
     except Exception:
         return result
 
@@ -454,6 +443,16 @@ def fetch_detail_info(page_url, need_img=True, need_venue=False):
             if not is_common_or_bad_image(full):
                 result["img"] = normalize_image_url(full)
                 return result
+        if is_root:
+            # og:imageが無い公式トップはメインビジュアル系の最初の大きめ画像を使う
+            for box in soup.select(".mv, .hero, .main-visual, .mainvisual, .keyvisual, .slider, .swiper, main"):
+                for img in box.find_all("img"):
+                    if img.find_parent(["header", "footer", "nav", "aside"]):
+                        continue
+                    src = pick_img_src(img, page_url)
+                    if src and not is_common_or_bad_image(src, img.get("alt", "")):
+                        result["img"] = normalize_image_url(src)
+                        return result
 
     return result
 
@@ -636,8 +635,14 @@ def extract_html_events(soup, target, today_dt):
             continue
 
         link = None
+        # カード全体を包む親<a>（Cocoon entry-card-wrap等）が個別ページURL
+        wrap_a = block.find_parent("a", href=True)
+        if wrap_a:
+            wrap_url = urllib.parse.urljoin(target["url"], wrap_a["href"])
+            if not is_listing_url(wrap_url) and wrap_url.rstrip("/") != target["url"].rstrip("/"):
+                link = wrap_a
         heading = block.find(["h2", "h3", "h4"])
-        if heading:
+        if heading and link is None:
             ha = heading.find("a", href=True)
             if ha and not is_listing_url(urllib.parse.urljoin(target["url"], ha["href"])):
                 link = ha
@@ -657,7 +662,9 @@ def extract_html_events(soup, target, today_dt):
         title = ""
         ev_url = target["url"]
         if link:
-            title = clean_text(link.get_text(" ", strip=True))
+            # 見出しがあればタイトルは見出し優先（リンク全体だと日付・会場込みで長すぎるサイト対策）
+            h_in = block.find(["h2", "h3", "h4"])
+            title = clean_text(h_in.get_text(" ", strip=True)) if h_in else clean_text(link.get_text(" ", strip=True))
             ev_url = urllib.parse.urljoin(target["url"], link["href"])
         else:
             tds = block.find_all("td")
@@ -897,7 +904,8 @@ def normalize_event(raw):
     ev_id = raw.get("id") or ("ev_" + hashlib.md5(f"{area}|{norm_t[:24]}|{start[:7]}".encode("utf-8")).hexdigest()[:10])
 
     raw_img = raw.get("img") or ""
-    if raw.get("imgVer", 0) < IMG_CACHE_VER or is_common_or_bad_image(raw_img):
+    # imgVerキーがある旧データだけ版チェックで捨てる。新規収集（キー無し）の一覧カード画像は保持する
+    if ("imgVer" in raw and raw.get("imgVer", 0) < IMG_CACHE_VER) or is_common_or_bad_image(raw_img):
         raw_img = ""
 
     ev = {
@@ -914,7 +922,7 @@ def normalize_event(raw):
         "venue": venue,
         "desc": desc,
         "img": raw_img,
-        "imgVer": raw.get("imgVer", 0),
+        "imgVer": IMG_CACHE_VER if raw_img else raw.get("imgVer", 0),
         "isRec": False,
         "recReason": clean_text(raw.get("recReason") or ""),
         "isIllumOnly": is_illum_only,
