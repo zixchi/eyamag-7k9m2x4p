@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026/12/27 00:12",
-  "count": 75,
+  "lastUpdated": "2026/12/27 00:28",
+  "count": 76,
   "events": [
     {
       "id": "ev_3060e696cd",
@@ -21,7 +21,8 @@
       "recReason": "",
       "isIllumOnly": true,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_95827273de",
@@ -42,7 +43,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_c538a03bfa",
@@ -63,7 +65,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": true
+      "isOfficial": true,
+      "pubDate": ""
     },
     {
       "id": "ev_f9be4af924",
@@ -84,7 +87,8 @@
       "recReason": "",
       "isIllumOnly": true,
       "isTentative": false,
-      "isOfficial": true
+      "isOfficial": true,
+      "pubDate": ""
     },
     {
       "id": "ev_4f650a0984",
@@ -105,7 +109,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_afc2fa82cf",
@@ -126,7 +131,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_519760cfc2",
@@ -147,49 +153,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
-    },
-    {
-      "id": "ev_7c5aa318f5",
-      "area": "miyagi",
-      "title": "お知らせ 年末年始 混雑緩和へのご協力のお願い",
-      "url": "https://www.sendai-airport.co.jp/notice/2026congestion_relief_1.html",
-      "source": "仙台空港公式",
-      "category": "航空・空港",
-      "startDate": "2026-12-16",
-      "endDate": "2026-12-16",
-      "time": "時間は公式参照",
-      "deadline": "",
-      "venue": "仙台空港（宮城県名取市）",
-      "desc": "2026/12/16 お知らせ",
-      "img": "https://www.sendai-airport.co.jp/assets/202512_congestion_relief.png",
-      "imgVer": 8,
-      "isRec": false,
-      "recReason": "",
-      "isIllumOnly": false,
-      "isTentative": false,
-      "isOfficial": true
-    },
-    {
-      "id": "ev_ba997d0dba",
-      "area": "miyagi",
-      "title": "お知らせ ソウル線が本日から毎日運航に！",
-      "url": "https://www.sendai-airport.co.jp/notice/new_service_launch_korean_air.html",
-      "source": "仙台空港公式",
-      "category": "航空・空港",
-      "startDate": "2026-12-18",
-      "endDate": "2026-12-18",
-      "time": "時間は公式参照",
-      "deadline": "",
-      "venue": "仙台空港（宮城県名取市）",
-      "desc": "2026/12/18 お知らせ",
-      "img": "",
-      "imgVer": 8,
-      "isRec": false,
-      "recReason": "",
-      "isIllumOnly": false,
-      "isTentative": false,
-      "isOfficial": true
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_9a56fe0755",
@@ -210,7 +175,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_a1c6972733",
@@ -231,49 +197,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
-    },
-    {
-      "id": "ev_d56e4a75a9",
-      "area": "miyagi",
-      "title": "東北キャンピングカーショー2027｜3月20日・21日 仙台・夢メッセみやぎ",
-      "url": "https://careventnavi.jp/tohoku-camping-car-show-sendai-20270320/",
-      "source": "Car Event NAVI宮城",
-      "category": "車・バイク・レース",
-      "startDate": "2026-12-21",
-      "endDate": "2026-12-21",
-      "time": "時間は公式参照",
-      "deadline": "",
-      "venue": "夢メッセみやぎ（仙台市宮城野区）",
-      "desc": "大人向けイベント 3月20日〜3月21日 宮城県 📍 宮城県・仙台市 東北キャンピングカーショー2027は3月20日・21日…",
-      "img": "https://careventnavi.jp/wp-content/uploads/2026/12/tohoku-camping-car-show-2027-ai.jpg",
-      "imgVer": 8,
-      "isRec": false,
-      "recReason": "",
-      "isIllumOnly": false,
-      "isTentative": false,
-      "isOfficial": false
-    },
-    {
-      "id": "ev_9da8bfc62e",
-      "area": "miyagi",
-      "title": "お知らせ 屋上展望デッキ 2027年元日の営業開始時間について",
-      "url": "https://www.sendai-airport.co.jp/notice/2026smile-terrace.html",
-      "source": "仙台空港公式",
-      "category": "航空・空港",
-      "startDate": "2026-12-23",
-      "endDate": "2026-12-23",
-      "time": "時間は公式参照",
-      "deadline": "",
-      "venue": "仙台空港（宮城県名取市）",
-      "desc": "2026/12/23 お知らせ",
-      "img": "",
-      "imgVer": 8,
-      "isRec": false,
-      "recReason": "",
-      "isIllumOnly": false,
-      "isTentative": false,
-      "isOfficial": true
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_5157b5fda2",
@@ -294,7 +219,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": true
+      "isOfficial": true,
+      "pubDate": ""
     },
     {
       "id": "ev_2685f04374",
@@ -315,49 +241,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": true
-    },
-    {
-      "id": "ev_2cf78febca",
-      "area": "miyagi",
-      "title": "お知らせ 仙台空港ターミナルビルリニューアル 2027年春から新店舗が続々オープン！",
-      "url": "https://www.sendai-airport.co.jp/notice/renewal_newopen_news.html",
-      "source": "仙台空港公式",
-      "category": "航空・空港",
-      "startDate": "2026-12-25",
-      "endDate": "2026-12-25",
-      "time": "時間は公式参照",
-      "deadline": "",
-      "venue": "仙台空港（宮城県名取市）",
-      "desc": "2026/12/25 お知らせ",
-      "img": "https://www.sendai-airport.co.jp/assets/2f-concourse-RN.jpg",
-      "imgVer": 8,
-      "isRec": false,
-      "recReason": "",
-      "isIllumOnly": false,
-      "isTentative": false,
-      "isOfficial": true
-    },
-    {
-      "id": "ev_497e9b2c12",
-      "area": "kanto",
-      "title": "羽田空港フェアin茨城空港、第2弾を12月25日から開催",
-      "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE80WS1FclgwdU02Yi1UTlZOYW1vZDNRSXlmUHMzUHNoUTB5aTlCYkZQaFpsVno3RElpUmowZmVQZl96LTZoclVN?oc=5",
-      "source": "Dellows News",
-      "category": "航空・空港",
-      "startDate": "2026-12-25",
-      "endDate": "2026-12-25",
-      "time": "時間は公式参照",
-      "deadline": "",
-      "venue": "会場は公式ページ参照",
-      "desc": "羽田空港フェアin茨城空港、第2弾を12月25日から開催 Dellows News",
-      "img": "",
-      "imgVer": 8,
-      "isRec": false,
-      "recReason": "",
-      "isIllumOnly": false,
-      "isTentative": false,
-      "isOfficial": false
+      "isOfficial": true,
+      "pubDate": ""
     },
     {
       "id": "ev_0ac86bccf9",
@@ -378,7 +263,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_d56fb5ed52",
@@ -399,7 +285,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_7040e35730",
@@ -420,7 +307,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_8472aa74c1",
@@ -441,7 +329,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_11ebc90f00",
@@ -462,7 +351,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_53bcb8d745",
@@ -483,7 +373,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_23d5100757",
@@ -504,7 +395,8 @@
       "recReason": "注目のドローンショー開催機会",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": "2026-12-25"
     },
     {
       "id": "ev_9635c54db7",
@@ -525,7 +417,8 @@
       "recReason": "年末年始の大切な節目・伝統行事",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": true
+      "isOfficial": true,
+      "pubDate": ""
     },
     {
       "id": "ev_3887b56f0b",
@@ -546,7 +439,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_64730247e4",
@@ -567,7 +461,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_21713cf1e6",
@@ -588,7 +483,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_eca3e60131",
@@ -609,7 +505,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_916594885f",
@@ -630,7 +527,8 @@
       "recReason": "航空機・基地公開の重要撮影チャンス",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": true
+      "isOfficial": true,
+      "pubDate": ""
     },
     {
       "id": "ev_a94cd0f22a",
@@ -651,7 +549,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_42130adccd",
@@ -672,7 +571,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_6d81521795",
@@ -693,7 +593,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_10c94a7aaa",
@@ -714,7 +615,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_01b8e3e1c6",
@@ -735,7 +637,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_6d975fe04e",
@@ -756,7 +659,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_0e71211664",
@@ -777,7 +681,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_afaf1d2014",
@@ -798,7 +703,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_5b3381ac09",
@@ -819,7 +725,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": "2026-12-26"
     },
     {
       "id": "ev_f2b7fc5afa",
@@ -840,7 +747,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_109535a032",
@@ -861,7 +769,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_472041d4a4",
@@ -882,7 +791,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_a7b496e847",
@@ -903,7 +813,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_add4128996",
@@ -924,7 +835,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_3940124a3e",
@@ -945,7 +857,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_598db36122",
@@ -966,7 +879,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_ca79dc4570",
@@ -987,7 +901,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_a83a9527d5",
@@ -1008,7 +923,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_3130e09858",
@@ -1029,7 +945,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_2265edcf74",
@@ -1050,7 +967,8 @@
       "recReason": "年末年始・地元の外せない節目イベント",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": true
+      "isOfficial": true,
+      "pubDate": ""
     },
     {
       "id": "ev_abd7c26d27",
@@ -1071,7 +989,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_c823fee790",
@@ -1092,7 +1011,8 @@
       "recReason": "外せない主要モータースポーツ・車イベント",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": true
+      "isOfficial": true,
+      "pubDate": ""
     },
     {
       "id": "ev_545e617d6d",
@@ -1113,7 +1033,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_17368ddabd",
@@ -1134,7 +1055,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_8fd700a0a5",
@@ -1155,7 +1077,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_4c1df0e676",
@@ -1176,7 +1099,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_6f65cd10db",
@@ -1197,7 +1121,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_fb46ea01c8",
@@ -1218,7 +1143,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_91b54e9587",
@@ -1239,7 +1165,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_8ee821aa7c",
@@ -1260,7 +1187,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_a79ce1ca11",
@@ -1281,7 +1209,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_22f6d34c2a",
@@ -1302,7 +1231,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_bf93d17b53",
@@ -1323,7 +1253,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_12d495cf0c",
@@ -1344,7 +1275,30 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": true
+      "isOfficial": true,
+      "pubDate": ""
+    },
+    {
+      "id": "ev_ce345def8f",
+      "area": "miyagi",
+      "title": "令和8年新嘗祭 農作物奉献のお願い 2月17日に五穀豊穣を始め、あらゆる産業、国力の充足を祈る「祈年… 令和8年10月5日更新",
+      "url": "https://www.oosaki-hachiman.or.jp/event/niiname_2026.html",
+      "source": "大崎八幡宮公式",
+      "category": "祭り・伝統",
+      "startDate": "2027-02-17",
+      "endDate": "2027-02-17",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "宮城県内（詳細会場は公式確認）",
+      "desc": "",
+      "img": "https://www.oosaki-hachiman.or.jp/event/images/niiname/top-thme.jpg",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": true,
+      "pubDate": ""
     },
     {
       "id": "ev_a17e5f084b",
@@ -1365,7 +1319,8 @@
       "recReason": "趣味の軸が複数同時に集まる高マッチ催事",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": true
+      "isOfficial": true,
+      "pubDate": ""
     },
     {
       "id": "ev_9bdde45b77",
@@ -1386,7 +1341,52 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
+    },
+    {
+      "id": "ev_60f368426f",
+      "area": "miyagi",
+      "title": "祈願のご案内 受付時間内にお申し込みください、受付後随時ご案内しております。 令和8年3月6日更新",
+      "url": "https://www.oosaki-hachiman.or.jp/guidance/",
+      "source": "大崎八幡宮公式",
+      "category": "祭り・伝統",
+      "startDate": "2027-03-06",
+      "endDate": "2027-03-06",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "宮城県内（詳細会場は公式確認）",
+      "desc": "",
+      "img": "https://www.oosaki-hachiman.or.jp/img/guidance_news.jpg",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": true,
+      "pubDate": ""
+    },
+    {
+      "id": "ev_492361e004",
+      "area": "miyagi",
+      "title": "祈願初穂料改定のお知らせ 祈願初穂料改定を改定いたしました。 令和8年3月6日更新",
+      "url": "https://www.oosaki-hachiman.or.jp/guidance/",
+      "source": "大崎八幡宮公式",
+      "category": "祭り・伝統",
+      "startDate": "2027-03-06",
+      "endDate": "2027-03-06",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "宮城県内（詳細会場は公式確認）",
+      "desc": "",
+      "img": "https://www.oosaki-hachiman.or.jp/img/kigan_main.jpg",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": true,
+      "pubDate": ""
     },
     {
       "id": "ev_485f17d2ba",
@@ -1407,7 +1407,8 @@
       "recReason": "ブルーインパルス・航空機撮影の最大チャンス",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_47a01d72b9",
@@ -1428,7 +1429,8 @@
       "recReason": "注目のドローンショー開催機会",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": "2026-12-07"
     },
     {
       "id": "ev_485f17d2ba",
@@ -1449,7 +1451,30 @@
       "recReason": "ブルーインパルス・航空機撮影の最大チャンス",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
+    },
+    {
+      "id": "ev_d56e4a75a9",
+      "area": "miyagi",
+      "title": "東北キャンピングカーショー2027｜3月20日・21日 仙台・夢メッセみやぎ",
+      "url": "https://careventnavi.jp/tohoku-camping-car-show-sendai-20270320/",
+      "source": "Car Event NAVI宮城",
+      "category": "車・バイク・レース",
+      "startDate": "2027-03-20",
+      "endDate": "2027-03-21",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "夢メッセみやぎ（仙台市宮城野区）",
+      "desc": "大人向けイベント 3月20日〜3月21日 宮城県 📍 宮城県・仙台市 東北キャンピングカーショー2027は3月20日・21日…",
+      "img": "https://careventnavi.jp/wp-content/uploads/2026/12/tohoku-camping-car-show-2027-ai.jpg",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_ec6fc51de4",
@@ -1470,7 +1495,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
       "id": "ev_6ef94b475c",
@@ -1491,7 +1517,30 @@
       "recReason": "趣味の軸が複数同時に集まる高マッチ催事",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": true
+      "isOfficial": true,
+      "pubDate": ""
+    },
+    {
+      "id": "ev_4dc3d671ed",
+      "area": "miyagi",
+      "title": "令和8年祭典行事予定 令和8年祭典行事予定を更新いたしました。 令和8年5月8日更新",
+      "url": "https://www.oosaki-hachiman.or.jp/pdf/schedule.pdf",
+      "source": "大崎八幡宮公式",
+      "category": "祭り・伝統",
+      "startDate": "2027-05-08",
+      "endDate": "2027-05-08",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "宮城県内（詳細会場は公式確認）",
+      "desc": "",
+      "img": "https://www.oosaki-hachiman.or.jp/img/festival_main.jpg",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": true,
+      "isOfficial": true,
+      "pubDate": ""
     },
     {
       "id": "ev_a9e770c10a",
@@ -1512,7 +1561,8 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": "2026-11-12"
     },
     {
       "id": "ev_88a58ac334",
@@ -1533,28 +1583,74 @@
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": false
+      "isOfficial": false,
+      "pubDate": ""
     },
     {
-      "id": "ev_7b3c0b62ba",
+      "id": "ev_35645108aa",
       "area": "miyagi",
-      "title": "2026年全日本スーパーフォーミュラ・ライツ選手権 第13戦・第14戦・第15戦 Formula Regional Japanese Championship 2026 Round 4 Race 8/9/10",
-      "url": "https://www.sportsland-sugo.co.jp/watch/14217/",
-      "source": "スポーツランドSUGO公式",
-      "category": "車・バイク・レース",
-      "startDate": "2027-08-09",
-      "endDate": "2027-08-09",
-      "time": "08:00〜16:30（未確認）",
-      "deadline": "場内駐車券の発売日要注意",
-      "venue": "スポーツランドSUGO（宮城県村田町）",
-      "desc": "29日 土 SUGOチャンピオンカップレースシリーズ Rd.6 Racing",
-      "img": "https://www.sportsland-sugo.co.jp/watch/images/f49f53963adf7a296d78373ad55ad502075551c2.png",
+      "title": "御社殿屋根柿板奉納のお願い 御社殿屋根柿板奉納のお願い 令和8年6月12日更新",
+      "url": "https://www.oosaki-hachiman.or.jp/event/kokeraita.html",
+      "source": "大崎八幡宮公式",
+      "category": "祭り・伝統",
+      "startDate": "2027-06-12",
+      "endDate": "2027-06-12",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "宮城県内（詳細会場は公式確認）",
+      "desc": "",
+      "img": "https://www.oosaki-hachiman.or.jp/img/event_kokeraita.jpg",
       "imgVer": 8,
       "isRec": false,
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": true
+      "isOfficial": true,
+      "pubDate": ""
+    },
+    {
+      "id": "ev_bd918ecdfd",
+      "area": "miyagi",
+      "title": "江戸学叢書の取扱について 大崎八幡宮の書籍について・江戸学叢書 ・神楽本… 令和5年10月3日更新",
+      "url": "https://www.oosaki-hachiman.or.jp/edogaku/",
+      "source": "大崎八幡宮公式",
+      "category": "祭り・伝統",
+      "startDate": "2027-10-03",
+      "endDate": "2027-10-03",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "大崎八幡宮（仙台市青葉区）",
+      "desc": "",
+      "img": "https://www.oosaki-hachiman.or.jp/img/edogaku.jpg",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": true,
+      "pubDate": ""
+    },
+    {
+      "id": "ev_5b65ad114a",
+      "area": "miyagi",
+      "title": "令和9年新春団体祈祷のご案内 本年も残すところ早2か月となり、新年を迎える準備に入る頃と… 令和8年10月15日更新",
+      "url": "https://www.oosaki-hachiman.or.jp/event/dantaikitou_2027.html",
+      "source": "大崎八幡宮公式",
+      "category": "祭り・伝統",
+      "startDate": "2027-10-15",
+      "endDate": "2027-10-15",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "宮城県内（詳細会場は公式確認）",
+      "desc": "",
+      "img": "https://www.oosaki-hachiman.or.jp/event/images/dantaikitou/top-thme.jpg",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": true,
+      "pubDate": ""
     },
     {
       "id": "ev_f32ab03387",
@@ -1575,9 +1671,41 @@
       "recReason": "年末年始・地元の外せない節目イベント",
       "isIllumOnly": false,
       "isTentative": false,
-      "isOfficial": true
+      "isOfficial": true,
+      "pubDate": ""
     }
   ],
+  "validation": {
+    "checked": 80,
+    "kept": 76,
+    "dropped": [
+      {
+        "title": "お知らせ 年末年始 混雑緩和へのご協力のお願い",
+        "reason": "お知らせ記事"
+      },
+      {
+        "title": "お知らせ ソウル線が本日から毎日運航に！",
+        "reason": "お知らせ記事"
+      },
+      {
+        "title": "お知らせ 屋上展望デッキ 2027年元日の営業開始時間について",
+        "reason": "お知らせ記事"
+      },
+      {
+        "title": "お知らせ 仙台空港ターミナルビルリニューアル 2027年春から新店舗が続々オープン！",
+        "reason": "お知らせ記事"
+      }
+    ],
+    "repaired": [
+      {
+        "title": "東北キャンピングカーショー2027｜3月20日・21日 仙台・夢メッセみやぎ",
+        "detail": "2026-12-21→2027-03-20"
+      }
+    ],
+    "venuePlaceholder": 31,
+    "pastKept": 10,
+    "futureKept": 66
+  },
   "discoveredSources": [],
   "triedDomains": {
     "nepconjapan.jp": "2026-12-26",
@@ -1595,6 +1723,14 @@
     "laplace-miyagi.jp": "2026-12-26",
     "the-westin-sendai.com": "2026-12-26",
     "kakinoya.net": "2026-12-26",
-    "matsushima-kanko.com": "2026-12-26"
+    "matsushima-kanko.com": "2026-12-26",
+    "realdgame.jp": "2026-12-27",
+    "sendai-green-association.jp": "2026-12-27",
+    "mag.ssbj.jp": "2026-12-27",
+    "michinoku-park.info": "2026-12-27",
+    "sendaiphil.jp": "2026-12-27",
+    "comiket.co.jp": "2026-12-27",
+    "archives.tohoku.ac.jp": "2026-12-27",
+    "rockonsocialclub.com": "2026-12-27"
   }
 }
