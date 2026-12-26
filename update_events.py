@@ -560,6 +560,19 @@ def extract_ymd(val):
         return ""
 
 
+def explicit_plain_years(text):
+    """タイトル等の明示年（2026年 / Championship 2026 等）を返す。
+    2026-27シーズン・2026年度・2026〜2027 のような年度/シーズン/期間表記は除く
+    （翌年開催でも正しいため）。"""
+    years = []
+    for m in re.finditer(r"(20\d\d)(?!\d)", str(text or "")):
+        tail = str(text)[m.end():m.end()+8]
+        if re.match(r"\s*(?:[-〜~～]\s*(?:20)?\d{2}\b|年度|シーズン|年シーズン)", tail):
+            continue
+        years.append(int(m.group(1)))
+    return years
+
+
 def parse_date_range_from_text(text, today_dt, ref_dt=None):
     if not text:
         return "", ""
@@ -613,6 +626,14 @@ def parse_date_range_from_text(text, today_dt, ref_dt=None):
     if m2:
         sm, sd = int(m2.group(1)), int(m2.group(2))
         start_dt = infer_year(sm, sd)
+        # 明示年があるのに年なし日付を翌年へ繰り上げた場合は明示年を優先する。
+        # 例:「2026年…選手権 … 8月9日」を2027-08-09にしない（過去なら後段で除外）。
+        # 1〜2月は年度/シーズン跨ぎの正当な翌年開催があり得るため対象外。
+        plain_years = explicit_plain_years(s)
+        if start_dt and plain_years and sm >= 3 and max(plain_years) < start_dt.year:
+            anchored = make_date(max(plain_years), sm, sd)
+            if anchored:
+                start_dt = anchored
         if start_dt:
             end_dt = start_dt
             if m2.group(4):
@@ -1014,8 +1035,21 @@ def normalize_event(raw):
         if area == "kanto" and not NEIGHBOR_KANTO_RE.search(blob):
             return None
 
+    # タイトルの明示年より開催年が後なら、過去年版を翌年へ繰り上げた誤りとして除外。
+    # 例: 2026年選手権が2027-08-09。シーズン/年度表記は explicit_plain_years で除外済み。
+    plain_years = explicit_plain_years(title)
+    try:
+        start_year = int(str(start)[:4]); start_month = int(str(start)[5:7])
+    except Exception:
+        start_year = start_month = 0
+    if plain_years and start_year and start_month >= 3 and max(plain_years) < start_year:
+        return None
+
     source = clean_text(raw.get("source") or "公式サイト")
     desc = truncate_ja(raw.get("desc", ""), 82)
+    # 説明文が次行の日付断片（例:「29日 土 SUGO…」）で始まる場合は隣の行の混入なので捨てる
+    if re.match(r"^\d{1,2}日\s*[月火水木金土日](?:曜|\s|$)", desc):
+        desc = ""
     venue = infer_venue(title, desc, raw.get("venue", ""), source, area)
 
     cat = classify_category(title, desc, venue, "" if raw.get("fromSearch") else raw.get("category", ""))
