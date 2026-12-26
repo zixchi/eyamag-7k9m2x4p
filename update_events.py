@@ -327,6 +327,34 @@ def is_listing_url(url):
     return False
 
 
+def is_calendar_url(url):
+    """Googleカレンダー追加リンクか。タイトルのリンク先にしてはいけない。"""
+    return bool(url) and "calendar.google.com" in str(url)
+
+
+def detail_url_from_calendar(url):
+    """カレンダー追加リンクの details 内「詳しくは：」「公式の案内：」から詳細URLを取り出す。"""
+    try:
+        qs = urllib.parse.parse_qs(urllib.parse.urlparse(str(url)).query)
+        details = (qs.get("details") or [""])[0]
+    except Exception:
+        return ""
+    for label in ("詳しくは", "公式の案内", "公式案内", "詳細"):
+        m = re.search(label + r"[：:]\s*(https?://\S+)", details)
+        if m:
+            return m.group(1).rstrip("）)。、")
+    m = re.search(r"https?://[^\s]+", details)
+    return m.group(0).rstrip("）)。、") if m else ""
+
+
+def fix_event_url(url):
+    """カレンダー追加リンクが入っていたらイベント詳細URLへ差し替える。"""
+    url = str(url or "")
+    if is_calendar_url(url):
+        return detail_url_from_calendar(url)
+    return url
+
+
 def canonical_img_key(url):
     """クエリ文字列・フラグメント・スキームを除去して重複判定用のキーを作る"""
     if not url:
@@ -761,12 +789,12 @@ def extract_html_events(soup, target, today_dt):
         wrap_a = block.find_parent("a", href=True)
         if wrap_a:
             wrap_url = urllib.parse.urljoin(target["url"], wrap_a["href"])
-            if not is_listing_url(wrap_url) and wrap_url.rstrip("/") != target["url"].rstrip("/"):
+            if not is_listing_url(wrap_url) and not is_calendar_url(wrap_url) and wrap_url.rstrip("/") != target["url"].rstrip("/"):
                 link = wrap_a
         heading = block.find(["h2", "h3", "h4"])
         if heading and link is None:
             ha = heading.find("a", href=True)
-            if ha and not is_listing_url(urllib.parse.urljoin(target["url"], ha["href"])):
+            if ha and not is_listing_url(urllib.parse.urljoin(target["url"], ha["href"])) and not is_calendar_url(urllib.parse.urljoin(target["url"], ha["href"])):
                 link = ha
         if link is None:
             cands = []
@@ -774,6 +802,8 @@ def extract_html_events(soup, target, today_dt):
                 a_txt = clean_text(a.get_text(" ", strip=True))
                 a_url = urllib.parse.urljoin(target["url"], a["href"])
                 if len(a_txt) < 5 or re.match(r"^(詳細|詳しく|こちら|もっと見る|一覧|PDF)", a_txt):
+                    continue
+                if "カレンダーに追加" in a_txt or is_calendar_url(a_url):
                     continue
                 if is_listing_url(a_url) or a_url.rstrip("/") == target["url"].rstrip("/"):
                     continue
@@ -1010,7 +1040,7 @@ def normalize_event(raw):
     if is_removed_seed(title):
         return None
     start = raw.get("startDate", "")
-    url = raw.get("url", "")
+    url = fix_event_url(raw.get("url", ""))
     if not title or not start:
         return None
     if FOREIGN_DOMAIN_RE.search(url):
@@ -1047,7 +1077,7 @@ def normalize_event(raw):
         return None
 
     source = clean_text(raw.get("source") or "公式サイト")
-    desc = truncate_ja(raw.get("desc", ""), 82)
+    desc = truncate_ja(re.sub(r"\s*カレンダー\s*Googleカレンダーに追加.*$", "", str(raw.get("desc", ""))), 82)
     # 説明文が次行の日付断片（例:「29日 土 SUGO…」）で始まる場合は隣の行の混入なので捨てる
     if re.match(r"^\d{1,2}日\s*[月火水木金土日](?:曜|\s|$)", desc):
         desc = ""
@@ -1832,6 +1862,13 @@ def validate_events(events, today_dt):
                     dropped.append((title, "公開日より過去開催")); continue
             except Exception:
                 pass
+        # タイトルリンクがカレンダー追加になっていたら詳細URLへ修復
+        if is_calendar_url(ev.get("url")):
+            fixed = detail_url_from_calendar(ev.get("url"))
+            if fixed:
+                ev["url"] = fixed; repaired.append((title, "カレンダー追加リンク→詳細URL"))
+        if "Googleカレンダーに追加" in str(ev.get("desc", "")):
+            ev["desc"] = re.sub(r"\s*カレンダー\s*Googleカレンダーに追加.*$", "", str(ev["desc"])).strip()
         # 説明文が次行の日付断片なら混入として空に
         if re.match(r"^\d{1,2}日\s*[月火水木金土日](?:曜|\s|$)", ev.get("desc", "")):
             ev["desc"] = ""; repaired.append((title, "説明文混入を除去"))

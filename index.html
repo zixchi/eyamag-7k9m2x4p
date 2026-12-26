@@ -534,6 +534,7 @@ const PASSCODE = 'Yamachi0103';
     padding-top: 4px;
     border-top: 1px solid #f1f5f9;
   }
+  .btn-cal { text-decoration: none; display: inline-block; }
   .btn-star.active { background: #fef08a; border-color: #eab308; font-weight: bold; }
   .btn-skip.active { background: #e2e8f0; border-color: #94a3b8; font-weight: bold; }
   .src-name {
@@ -1081,6 +1082,29 @@ function renderCatButtons() {
   ).join('');
 }
 
+function detailUrl(ev) {
+  const u = String(ev.url || '');
+  if (u.indexOf('calendar.google.com') === -1) return u;
+  try {
+    const details = new URL(u).searchParams.get('details') || '';
+    const m = details.match(/(?:詳しくは|公式の案内|公式案内|詳細)[：:]\s*(https?:\/\/\S+)/) || details.match(/https?:\/\/\S+/);
+    return m ? (m[1] || m[0]).replace(/[）)。、]+$/, '') : '';
+  } catch (e) { return ''; }
+}
+function gcalUrl(ev) {
+  const fmt = s => s.replace(/-/g, '');
+  const end = parseDate(ev.endDate || ev.startDate);
+  end.setDate(end.getDate() + 1);
+  const endStr = end.getFullYear() + ('0' + (end.getMonth() + 1)).slice(-2) + ('0' + end.getDate()).slice(-2);
+  const details = [ev.desc || '', detailUrl(ev) ? '詳細: ' + detailUrl(ev) : ''].filter(Boolean).join('\n');
+  const q = new URLSearchParams({
+    action: 'TEMPLATE', text: ev.title || '',
+    dates: fmt(ev.startDate) + '/' + endStr,
+    details: details, location: ev.venue || '', ctz: 'Asia/Tokyo'
+  });
+  return 'https://calendar.google.com/calendar/render?' + q.toString();
+}
+
 function buildCard(ev) {
   const isPast = ev.endDate < appState.today;
   const isLive = ev.startDate <= appState.today && ev.endDate >= appState.today;
@@ -1153,7 +1177,7 @@ const imgInner = ev.img
             ${ev.isIllumOnly ? '<span class="illum-note">撮影のついでにどうぞ</span>' : ''}
           </div>
           ${showRec && ev.recReason ? `<div class="rec-reason">★ ${esc(ev.recReason)}</div>` : ''}
-          <a class="ev-title" href="${esc(ev.url)}" target="_blank" rel="noopener">${esc(ev.title)} ↗</a>
+          ${detailUrl(ev) ? `<a class="ev-title" href="${esc(detailUrl(ev))}" target="_blank" rel="noopener" title="イベント詳細を開く">${esc(ev.title)} ↗</a>` : `<span class="ev-title">${esc(ev.title)}</span>`}
           <div class="venue-row">
             <span class="venue-txt">📍 ${esc(ev.venue)}</span>
             ${!IS_SHARE ? `<button class="btn-shift" onclick="checkShift('${ev.id}')">${sRes ? '再確認' : 'シフト確認'}</button>` : ''}
@@ -1168,6 +1192,7 @@ const imgInner = ev.img
         <div class="btn-group">
           <button class="btn btn-xs btn-star ${isStar ? 'active' : ''}" onclick="toggleStar('${ev.id}')">★ 気になる</button>
           <button class="btn btn-xs btn-skip ${isSkip ? 'active' : ''}" onclick="toggleSkip('${ev.id}')">見送り</button>
+          <a class="btn btn-xs btn-cal" href="${esc(gcalUrl(ev))}" target="_blank" rel="noopener" title="Googleカレンダーに追加">📅 カレンダー追加</a>
         </div>
         <span class="src-name">出典: ${esc(ev.source)}</span>
       </div>
