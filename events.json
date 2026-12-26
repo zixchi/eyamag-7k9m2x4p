@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026/12/27 00:28",
+  "lastUpdated": "2026/12/27 06:32",
   "count": 76,
   "events": [
     {
@@ -1007,7 +1007,7 @@
       "desc": "国内最大級のカスタムカー・モーターショー。メーカー出展＆デモラン多数。",
       "img": "https://www.m-messe.co.jp/saved/images/event/50/f1/b4bdc6fecfa8adbc7f4d015761f535c9b5c050f1.jpg",
       "imgVer": 8,
-      "isRec": false,
+      "isRec": true,
       "recReason": "外せない主要モータースポーツ・車イベント",
       "isIllumOnly": false,
       "isTentative": false,
@@ -1189,6 +1189,28 @@
       "isTentative": false,
       "isOfficial": false,
       "pubDate": ""
+    },
+    {
+      "id": "ev_f1ae121294",
+      "area": "kanto",
+      "title": "高所設備の補修に産業用ドローンを活用。SABOT-3 BLOCK2の無料実演・操作体験会を1月29日・3月12日に横浜・鶴見で開催",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBCajdZZmhfcXNUNHpSaVN3Y2JWRHQ2Z2hWUDdDdEVBQXN1QktlVHlLT0QxV0pLNTh1cTFBRmxNd09SMG5oSHU3XzcwbjBaWWIzUlJFS18zSlJJYUJ3aGlodm9oQnNGeWVScC1z?oc=5",
+      "source": "PR TIMES",
+      "category": "ドローン",
+      "startDate": "2027-01-29",
+      "endDate": "2027-01-29",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "会場は公式ページ参照",
+      "desc": "高所設備の補修に産業用ドローンを活用。SABOT-3 BLOCK2の無料実演・操作体験会を1月29日・3月12日に横浜・鶴見で開催 PR TIMES",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "2026-12-24"
     },
     {
       "id": "ev_a79ce1ca11",
@@ -1409,28 +1431,6 @@
       "isTentative": false,
       "isOfficial": false,
       "pubDate": ""
-    },
-    {
-      "id": "ev_47a01d72b9",
-      "area": "kanto",
-      "title": "日本初上陸！東京の夜空を彩る「100％ドラえもん＆フレンズ ドローンショー」が3月7日、8日に開催決定",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBzSkhJdm9ZU1QwU2lPS3dBR1NFMnFJMkRMSlJaTEtRRl9VSzZsOWVLUlU4YjNNb0IwUDJEUUZIRVJhdGkzMVh1TlItY2NkV3JDaDZoY0hn0gFbQVVfeXFMUGFuSkUzQllnWkVGSDNoUUxvSG1xRk1lQnlrakZTdWRJWU0zak1uQmNtWGpORTZwUVRiVDFGTmxFWGFQYWdWWUkwTVI3Ql9Zbm1BSjBxVXNlMXdhbw?oc=5",
-      "source": "ウォーカープラス",
-      "category": "撮影・写真",
-      "startDate": "2027-03-07",
-      "endDate": "2027-03-07",
-      "time": "時間は公式参照",
-      "deadline": "",
-      "venue": "会場は公式ページ参照",
-      "desc": "日本初上陸！東京の夜空を彩る「100％ドラえもん＆フレンズ ドローンショー」が3月7日、8日に開催決定 ウォーカープラス",
-      "img": "",
-      "imgVer": 8,
-      "isRec": true,
-      "recReason": "注目のドローンショー開催機会",
-      "isIllumOnly": false,
-      "isTentative": false,
-      "isOfficial": false,
-      "pubDate": "2026-12-07"
     },
     {
       "id": "ev_485f17d2ba",
@@ -1676,32 +1676,10 @@
     }
   ],
   "validation": {
-    "checked": 80,
+    "checked": 76,
     "kept": 76,
-    "dropped": [
-      {
-        "title": "お知らせ 年末年始 混雑緩和へのご協力のお願い",
-        "reason": "お知らせ記事"
-      },
-      {
-        "title": "お知らせ ソウル線が本日から毎日運航に！",
-        "reason": "お知らせ記事"
-      },
-      {
-        "title": "お知らせ 屋上展望デッキ 2027年元日の営業開始時間について",
-        "reason": "お知らせ記事"
-      },
-      {
-        "title": "お知らせ 仙台空港ターミナルビルリニューアル 2027年春から新店舗が続々オープン！",
-        "reason": "お知らせ記事"
-      }
-    ],
-    "repaired": [
-      {
-        "title": "東北キャンピングカーショー2027｜3月20日・21日 仙台・夢メッセみやぎ",
-        "detail": "2026-12-21→2027-03-20"
-      }
-    ],
+    "dropped": [],
+    "repaired": [],
     "venuePlaceholder": 31,
     "pastKept": 10,
     "futureKept": 66
@@ -1731,6 +1709,14 @@
     "sendaiphil.jp": "2026-12-27",
     "comiket.co.jp": "2026-12-27",
     "archives.tohoku.ac.jp": "2026-12-27",
-    "rockonsocialclub.com": "2026-12-27"
+    "rockonsocialclub.com": "2026-12-27",
+    "parks-aobayama.jp": "2026-12-27",
+    "4325.net": "2026-12-27",
+    "jp.square-enix.com": "2026-12-27",
+    "taniyuuki.com": "2026-12-27",
+    "ikukokawai.com": "2026-12-27",
+    "classics-festival.com": "2026-12-27",
+    "tristone.co.jp": "2026-12-27",
+    "hybejapan-concert.com": "2026-12-27"
   }
 }
