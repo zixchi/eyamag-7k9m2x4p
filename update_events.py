@@ -1,3 +1,4 @@
+from collections import Counter
 import datetime
 import hashlib
 import html
@@ -17,7 +18,7 @@ except ImportError:
 
 JST = datetime.timezone(datetime.timedelta(hours=9))
 EVENTS_FILE = "events.json"
-IMG_CACHE_VER = 3  # バージョン更新で実写真再取得＆テーマ別実写補完を適用
+IMG_CACHE_VER = 4  # バージョン更新で過去キャッシュ・共通画像も再検証
 
 PATROL_TARGETS = [
     # --- 宮城・仙台 ---
@@ -53,37 +54,6 @@ PATROL_TARGETS = [
     {"area": "kanto", "source": "CARJAM福島", "url": "https://carjam.jp/event/fukushima/", "defaultCat": "車・バイク・レース"},
     {"area": "kanto", "source": "CARJAM山形", "url": "https://carjam.jp/event/yamagata/", "defaultCat": "車・バイク・レース"},
 ]
-
-# 誤画像が出やすい総合展示場の一覧URLだけブロック（他サイトは実写真取得を許可）
-BLOCKED_IMG_LISTING_URLS = {
-    "https://www.m-messe.co.jp/event",
-    "https://www.bigsight.jp/visitor/event",
-    "https://www.yumemesse.or.jp/event",
-}
-
-EVENT_IMG_OVERRIDES = {
-    "tokyo auto salon": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80",
-    "東京オートサロン": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80",
-    "cp+": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80",
-    "ドローンショー": "https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=800&q=80",
-    "japan drone": "https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=800&q=80",
-    "松島基地": "https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=800&q=80",
-    "三沢基地": "https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=800&q=80",
-    "入間基地": "https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=800&q=80",
-    "仙台空港": "https://images.unsplash.com/photo-1436491865332-7b61a809bdc9?auto=format&fit=crop&w=800&q=80",
-    "大崎八幡宮": "https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=800&q=80",
-    "七夕": "https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=800&q=80",
-}
-
-THEME_FALLBACK_IMGS = {
-    "車・バイク・レース": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=800&q=80",
-    "ドローン": "https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=800&q=80",
-    "撮影・写真": "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=800&q=80",
-    "祭り・伝統": "https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=800&q=80",
-    "航空・空港": "https://images.unsplash.com/photo-1436491865332-7b61a809bdc9?auto=format&fit=crop&w=800&q=80",
-    "建築・見学会": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80",
-    "天文・季節": "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=800&q=80",
-}
 
 RSS_TARGETS = [
     {"area": "miyagi", "source": "ドローン検索パトロール（宮城）", "query": "ドローン イベント OR ドローンショー 宮城 OR 仙台", "defaultCat": "ドローン"},
@@ -197,6 +167,12 @@ BAD_IMG_RE = re.compile(
     r"\.svg(\?|$)|\.ico(\?|$)|googleusercontent\.com/proxy)",
     re.IGNORECASE,
 )
+COMMON_IMG_RE = re.compile(
+    r"(cocoon|wp-content/themes/|default[-_]?img|no[-_]?image|noimg|"
+    r"ogp[-_]?default|site[-_]?ogp|share[-_]?img|site[-_]?img|avatar|author|"
+    r"placeholder|screenshot|images\.unsplash\.com)",
+    re.IGNORECASE,
+)
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -254,13 +230,6 @@ def extract_signature_tokens(ev):
     return topics, places
 
 
-def is_blocked_img_listing_url(url):
-    if not url:
-        return True
-    u = url.split("?")[0].split("#")[0].rstrip("/").lower()
-    return u in BLOCKED_IMG_LISTING_URLS
-
-
 def is_listing_url(url):
     if not url:
         return True
@@ -270,16 +239,17 @@ def is_listing_url(url):
     return False
 
 
-def get_theme_fallback_image(title, category, is_illum_only=False):
-    low = clean_text(title).lower()
-    for key, url in EVENT_IMG_OVERRIDES.items():
-        if key in low:
-            return url
-    if is_illum_only:
-        return "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80"
-    if re.search(r"(バイク|二輪|モトクロス|ロードレース|motogp|モーターサイクル)", low):
-        return "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80"
-    return THEME_FALLBACK_IMGS.get(category, THEME_FALLBACK_IMGS["撮影・写真"])
+def is_common_or_bad_image(url, alt_text=""):
+    if not url:
+        return True
+    u = str(url).strip()
+    if not re.match(r"^https?://", u, re.IGNORECASE):
+        return True
+    if BAD_IMG_RE.search(u) or COMMON_IMG_RE.search(u):
+        return True
+    if alt_text and re.search(r"(広告|スポンサー|バナー|コスメ|化粧|美容|ファッション|ロゴ|logo)", alt_text, re.I):
+        return True
+    return False
 
 
 def infer_venue(title, desc, current_venue, source, area):
@@ -333,19 +303,6 @@ def fetch_html(url, max_bytes=None, timeout=8):
         return decode_bytes(raw, res.headers.get_content_charset())
 
 
-def is_good_image_url(url, alt_text=""):
-    if not url:
-        return False
-    u = str(url).strip()
-    if not re.match(r"^https?://", u, re.IGNORECASE):
-        return False
-    if BAD_IMG_RE.search(u):
-        return False
-    if alt_text and re.search(r"(広告|スポンサー|バナー|コスメ|化粧|美容|ファッション|ロゴ|logo)", alt_text, re.I):
-        return False
-    return True
-
-
 def normalize_image_url(url):
     if not url:
         return ""
@@ -382,7 +339,7 @@ def pick_img_src(img_tag, base_url):
         if not raw_url or raw_url.startswith("data:"):
             continue
         full = urllib.parse.urljoin(base_url, raw_url)
-        if is_good_image_url(full, alt_text):
+        if not is_common_or_bad_image(full, alt_text):
             return full
     return ""
 
@@ -412,11 +369,8 @@ def extract_venue_from_soup(soup):
 
 def fetch_detail_info(page_url, need_img=True, need_venue=False):
     result = {"img": "", "venue": ""}
-    if not page_url or FOREIGN_DOMAIN_RE.search(page_url):
+    if not page_url or FOREIGN_DOMAIN_RE.search(page_url) or is_listing_url(page_url):
         return result
-    if is_blocked_img_listing_url(page_url):
-        return result
-
     try:
         page_html = fetch_html(page_url, max_bytes=160000, timeout=6)
     except Exception:
@@ -424,17 +378,11 @@ def fetch_detail_info(page_url, need_img=True, need_venue=False):
 
     if BeautifulSoup is None:
         if need_img:
-            for pat in (
-                r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
-                r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
-                r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)["\']',
-            ):
-                m = re.search(pat, page_html, re.IGNORECASE)
-                if m:
-                    full = urllib.parse.urljoin(page_url, html.unescape(m.group(1).strip()))
-                    if is_good_image_url(full):
-                        result["img"] = normalize_image_url(full)
-                        break
+            m = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', page_html, re.I)
+            if m:
+                full = urllib.parse.urljoin(page_url, html.unescape(m.group(1).strip()))
+                if not is_common_or_bad_image(full):
+                    result["img"] = normalize_image_url(full)
         return result
 
     soup = BeautifulSoup(page_html, "html.parser")
@@ -445,50 +393,22 @@ def fetch_detail_info(page_url, need_img=True, need_venue=False):
             result["venue"] = v
 
     if need_img:
-        fallback_og = ""
-        meta_candidates = []
-        for prop in ("og:image", "og:image:secure_url"):
-            tag = soup.find("meta", attrs={"property": re.compile(f"^{prop}$", re.I)})
-            if tag and tag.get("content"):
-                meta_candidates.append(tag["content"])
-        for name in ("twitter:image", "twitter:image:src"):
-            tag = soup.find("meta", attrs={"name": re.compile(f"^{name}$", re.I)})
-            if tag and tag.get("content"):
-                meta_candidates.append(tag["content"])
-
-        for cand in meta_candidates:
-            full = urllib.parse.urljoin(page_url, html.unescape(str(cand).strip()))
-            if not full or full.startswith("data:"):
-                continue
-            if is_good_image_url(full):
-                if re.search(r"(ogp|common|default|share|site[-_]?img)", full, re.I):
-                    if not fallback_og:
-                        fallback_og = full
-                else:
-                    result["img"] = normalize_image_url(full)
-                    return result
-
-        containers = soup.select(
-            "article, .event-detail, .entry-content, .post-content, .mv, .hero, .mainVisual, main"
-        )
-        for box in containers:
+        for box in soup.select("article, .event-detail, .entry-content, .post-content, .mv, .hero, main"):
             for img in box.find_all("img"):
                 if img.find_parent(["header", "footer", "nav", "aside"]):
                     continue
-                parent_cls = " ".join(
-                    " ".join(p.get("class", [])) + " " + (p.get("id") or "")
-                    for p in img.parents
-                    if getattr(p, "get", None)
-                )
-                if re.search(r"(sidebar|related|recommend|ranking|banner|sponsor|pickup|ad-|ads|_ad|widget|footer)", parent_cls, re.I):
-                    continue
                 src = pick_img_src(img, page_url)
-                if src:
+                if src and not is_common_or_bad_image(src, img.get("alt", "")):
                     result["img"] = normalize_image_url(src)
                     return result
 
-        if fallback_og and is_good_image_url(fallback_og):
-            result["img"] = normalize_image_url(fallback_og)
+        for prop in ("og:image", "og:image:secure_url"):
+            tag = soup.find("meta", attrs={"property": re.compile(f"^{prop}$", re.I)})
+            if tag and tag.get("content"):
+                full = urllib.parse.urljoin(page_url, html.unescape(str(tag["content"]).strip()))
+                if not is_common_or_bad_image(full):
+                    result["img"] = normalize_image_url(full)
+                    return result
 
     return result
 
@@ -637,7 +557,7 @@ def parse_json_ld_blocks(raw_blocks, target):
                 "deadline": "",
                 "venue": venue,
                 "desc": truncate_ja(node.get("description", ""), 82),
-                "img": img_url,
+                "img": "" if is_common_or_bad_image(img_url) else img_url,
                 "isTentative": False,
                 "isOfficial": "公式" in target["source"],
             })
@@ -698,7 +618,7 @@ def extract_html_events(soup, target, today_dt):
         seen.add(dedup_key)
 
         card_img = ""
-        if not is_blocked_img_listing_url(target["url"]):
+        if not is_listing_url(ev_url):
             for img in block.find_all("img"):
                 cand = pick_img_src(img, target["url"])
                 if cand:
@@ -894,9 +814,7 @@ def normalize_event(raw):
     ev_id = raw.get("id") or ("ev_" + hashlib.md5(f"{area}|{norm_t[:24]}|{start[:7]}".encode("utf-8")).hexdigest()[:10])
 
     raw_img = raw.get("img") or ""
-    if raw.get("imgVer", 0) < IMG_CACHE_VER and "images.unsplash.com" not in raw_img:
-        raw_img = ""
-    if not is_good_image_url(raw_img):
+    if raw.get("imgVer", 0) < IMG_CACHE_VER or is_common_or_bad_image(raw_img):
         raw_img = ""
 
     ev = {
@@ -1034,7 +952,7 @@ def merge_two_events(existing, incoming):
     primary, secondary = (incoming, existing) if in_rank > ex_rank else (existing, incoming)
 
     merged = dict(primary)
-    if not is_good_image_url(merged.get("img")) and is_good_image_url(secondary.get("img")):
+    if is_common_or_bad_image(merged.get("img")) and not is_common_or_bad_image(secondary.get("img")):
         merged["img"] = secondary["img"]
         merged["imgVer"] = secondary.get("imgVer", 0)
     if (not merged.get("desc") or len(merged["desc"]) < 15) and secondary.get("desc"):
@@ -1508,7 +1426,7 @@ def main():
             has_any = any(e["area"] == area and e["category"] == must_cat and e["endDate"] >= today_str for e in final_list)
             if not has_any:
                 for old in prev_events:
-                    if old.get("area") == area and old.get("category") == must_cat and old.get("endDate", "") >= today_str:
+                    if old.get("area"] == area and old.get("category") == must_cat and old.get("endDate", "") >= today_str:
                         ev = normalize_event(old)
                         if ev:
                             final_list.append(ev)
@@ -1532,41 +1450,47 @@ def main():
             e["isRec"] = True
 
     detail_fetch = 0
-    real_img_ok = 0
-    fallback_img_used = 0
     venue_filled = 0
     for ev in final_list:
         ev.pop("_recScore", None)
         has_valid_real_img = (
-            is_good_image_url(ev.get("img"))
-            and "images.unsplash.com" not in ev.get("img", "")
+            not is_common_or_bad_image(ev.get("img"))
             and ev.get("imgVer", 0) >= IMG_CACHE_VER
         )
         need_img = not has_valid_real_img
         need_venue = venue_quality(ev.get("venue")) < 2
 
-        if (need_img or need_venue) and ev.get("url") and detail_fetch < 100:
+        if (need_img or need_venue) and ev.get("url") and not is_listing_url(ev["url"]) and detail_fetch < 100:
             info = fetch_detail_info(ev["url"], need_img=need_img, need_venue=need_venue)
-            if need_img and info["img"]:
-                ev["img"] = info["img"]
+            if need_img:
+                ev["img"] = "" if is_common_or_bad_image(info["img"]) else info["img"]
                 ev["imgVer"] = IMG_CACHE_VER
             if need_venue and info["venue"]:
                 ev["venue"] = info["venue"]
                 venue_filled += 1
             detail_fetch += 1
+        elif need_img:
+            ev["img"] = ""
+            ev["imgVer"] = IMG_CACHE_VER
 
-        if is_good_image_url(ev.get("img")) and "images.unsplash.com" not in ev.get("img", ""):
-            ev["img"] = normalize_image_url(ev["img"])
-            ev["imgVer"] = IMG_CACHE_VER
-            real_img_ok += 1
+        if is_common_or_bad_image(ev.get("img")):
+            ev["img"] = ""
         else:
-            ev["img"] = get_theme_fallback_image(ev["title"], ev["category"], ev["isIllumOnly"])
-            ev["imgVer"] = IMG_CACHE_VER
-            fallback_img_used += 1
+            ev["img"] = normalize_image_url(ev["img"])
+        ev["imgVer"] = IMG_CACHE_VER
+
+    # 同じ画像URLが2件以上のカードに出たら共通画像として除外（ジャンル別アイコンへフォールバック）
+    img_counts = Counter(ev["img"] for ev in final_list if ev.get("img"))
+    shared_imgs = {u for u, cnt in img_counts.items() if cnt >= 2}
+    for ev in final_list:
+        if ev.get("img") in shared_imgs:
+            ev["img"] = ""
 
     final_list.sort(key=lambda x: (x.get("startDate", ""), x.get("title", "")))
 
     rec_total = sum(1 for e in final_list if e["isRec"])
+    real_img_ok = sum(1 for e in final_list if e.get("img"))
+    icon_fallback_cnt = len(final_list) - real_img_ok
     ref_only_venues = sum(1 for e in final_list if e.get("venue") in VENUE_PLACEHOLDERS)
     output = {
         "lastUpdated": now_jst().strftime("%Y/%m/%d %H:%M"),
@@ -1578,7 +1502,8 @@ def main():
 
     print(
         f"保存完了: 全{len(final_list)}件 / 超おすすめ:{rec_total}件 "
-        f"/ 公式実写:{real_img_ok}件 / テーマ別実写補完:{fallback_img_used}件 / 会場補完:{venue_filled}件"
+        f"/ 個別実写:{real_img_ok}件 / ジャンルアイコン:{icon_fallback_cnt}件 "
+        f"/ 共通除外:{len(shared_imgs)}種 / 会場補完:{venue_filled}件 / 未補完:{ref_only_venues}件"
     )
 
 
