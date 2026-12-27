@@ -54,6 +54,20 @@ PATROL_TARGETS = [
     {"area": "kanto", "source": "Car Event NAVI岩手", "url": "https://careventnavi.jp/tag/%E5%B2%A9%E6%89%8B%E7%9C%8C/", "defaultCat": "車・バイク・レース"},
     {"area": "kanto", "source": "CARJAM福島", "url": "https://carjam.jp/event/fukushima/", "defaultCat": "車・バイク・レース"},
     {"area": "kanto", "source": "CARJAM山形", "url": "https://carjam.jp/event/yamagata/", "defaultCat": "車・バイク・レース"},
+    # --- 拡張: 近隣・首都圏の車イベント（趣味マッチ枠。後段で出典ごとに上限） ---
+    {"area": "kanto", "source": "Car Event NAVI栃木", "url": "https://careventnavi.jp/tag/%E6%A0%83%E6%9C%A8%E7%9C%8C/", "defaultCat": "車・バイク・レース"},
+    {"area": "kanto", "source": "Car Event NAVI東京", "url": "https://careventnavi.jp/tag/%E6%9D%B1%E4%BA%AC%E9%83%BD/", "defaultCat": "車・バイク・レース"},
+    {"area": "kanto", "source": "Car Event NAVI千葉", "url": "https://careventnavi.jp/tag/%E5%8D%83%E8%91%89%E7%9C%8C/", "defaultCat": "車・バイク・レース"},
+    {"area": "kanto", "source": "Car Event NAVI神奈川", "url": "https://careventnavi.jp/tag/%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C/", "defaultCat": "車・バイク・レース"},
+    {"area": "kanto", "source": "Car Event NAVI埼玉", "url": "https://careventnavi.jp/tag/%E5%9F%BC%E7%8E%89%E7%9C%8C/", "defaultCat": "車・バイク・レース"},
+    {"area": "kanto", "source": "Car Event NAVI茨城", "url": "https://careventnavi.jp/tag/%E8%8C%A8%E5%9F%8E%E7%9C%8C/", "defaultCat": "車・バイク・レース"},
+    {"area": "kanto", "source": "Car Event NAVI群馬", "url": "https://careventnavi.jp/tag/%E7%BE%A4%E9%A6%AC%E7%9C%8C/", "defaultCat": "車・バイク・レース"},
+    {"area": "kanto", "source": "Car Event NAVI青森", "url": "https://careventnavi.jp/tag/%E9%9D%92%E6%A3%AE%E7%9C%8C/", "defaultCat": "車・バイク・レース"},
+    {"area": "kanto", "source": "Car Event NAVI秋田", "url": "https://careventnavi.jp/tag/%E7%A7%8B%E7%94%B0%E7%9C%8C/", "defaultCat": "車・バイク・レース"},
+    {"area": "miyagi", "source": "せんだい旅日和（スポーツ）", "url": "https://www.sentabi.jp/events/sports", "defaultCat": ""},
+    {"area": "kanto", "source": "パシフィコ横浜公式", "url": "https://www.pacifico.co.jp/visitor/event", "defaultCat": ""},
+    {"area": "kanto", "source": "東京ビッグサイト公式2", "url": "https://www.bigsight.jp/visitor/event/search.php?page=2", "defaultCat": ""},
+    {"area": "kanto", "source": "東京ビッグサイト公式3", "url": "https://www.bigsight.jp/visitor/event/search.php?page=3", "defaultCat": ""},
 ]
 
 def build_near_term_targets(today=None):
@@ -61,7 +75,7 @@ def build_near_term_targets(today=None):
     today = today or datetime.datetime.now(JST).date()
     months=[]
     y,m=today.year,today.month
-    for i in range(3):
+    for i in range(4):
         months.append((y,m)); m+=1
         if m>12: y+=1; m=1
     targets=[]
@@ -73,6 +87,23 @@ def build_near_term_targets(today=None):
             {"area":"kanto","source":f"今日どこ福島{mm}月","url":f"https://kyodoco.com/events/%E7%A6%8F%E5%B3%B6%E7%9C%8C/{mm}%E6%9C%88/","defaultCat":""},
             {"area":"kanto","source":f"今日どこ山形{mm}月","url":f"https://kyodoco.com/events/%E5%B1%B1%E5%BD%A2%E7%9C%8C/{mm}%E6%9C%88/","defaultCat":""},
             {"area":"kanto","source":f"今日どこ岩手{mm}月","url":f"https://kyodoco.com/events/%E5%B2%A9%E6%89%8B%E7%9C%8C/{mm}%E6%9C%88/","defaultCat":""},
+            {"area":"kanto","source":f"今日どこ青森{mm}月","url":f"https://kyodoco.com/events/%E9%9D%92%E6%A3%AE%E7%9C%8C/{mm}%E6%9C%88/","defaultCat":""},
+            {"area":"kanto","source":f"今日どこ秋田{mm}月","url":f"https://kyodoco.com/events/%E7%A7%8B%E7%94%B0%E7%9C%8C/{mm}%E6%9C%88/","defaultCat":""},
+            {"area":"kanto","source":f"今日どこ栃木{mm}月","url":f"https://kyodoco.com/events/%E6%A0%83%E6%9C%A8%E7%9C%8C/{mm}%E6%9C%88/","defaultCat":""},
+            {"area":"kanto","source":f"今日どこ東京{mm}月","url":f"https://kyodoco.com/events/%E6%9D%B1%E4%BA%AC%E9%83%BD/{mm}%E6%9C%88/","defaultCat":""},
+            {"area":"kanto","source":f"今日どこ千葉{mm}月","url":f"https://kyodoco.com/events/%E5%8D%83%E8%91%89%E7%9C%8C/{mm}%E6%9C%88/","defaultCat":""},
+            {"area":"kanto","source":f"今日どこ神奈川{mm}月","url":f"https://kyodoco.com/events/%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C/{mm}%E6%9C%88/","defaultCat":""},
+            {"area":"miyagi","source":f"ウォーカープラス宮城{mm}月2","url":f"https://www.walkerplus.com/event_list/{mm:02d}/ar0204/eg0000/2.html","defaultCat":""},
+            {"area":"kanto","source":f"ウォーカープラス福島{mm}月","url":f"https://www.walkerplus.com/event_list/{mm:02d}/ar0207/eg0000/","defaultCat":""},
+            {"area":"kanto","source":f"ウォーカープラス山形{mm}月","url":f"https://www.walkerplus.com/event_list/{mm:02d}/ar0206/eg0000/","defaultCat":""},
+            {"area":"kanto","source":f"ウォーカープラス岩手{mm}月","url":f"https://www.walkerplus.com/event_list/{mm:02d}/ar0203/eg0000/","defaultCat":""},
+            {"area":"kanto","source":f"ウォーカープラス秋田{mm}月","url":f"https://www.walkerplus.com/event_list/{mm:02d}/ar0205/eg0000/","defaultCat":""},
+            {"area":"kanto","source":f"ウォーカープラス青森{mm}月","url":f"https://www.walkerplus.com/event_list/{mm:02d}/ar0202/eg0000/","defaultCat":""},
+            {"area":"kanto","source":f"ウォーカープラス東京{mm}月","url":f"https://www.walkerplus.com/event_list/{mm:02d}/ar0313/eg0000/","defaultCat":""},
+            {"area":"kanto","source":f"ウォーカープラス千葉{mm}月","url":f"https://www.walkerplus.com/event_list/{mm:02d}/ar0312/eg0000/","defaultCat":""},
+            {"area":"kanto","source":f"ウォーカープラス神奈川{mm}月","url":f"https://www.walkerplus.com/event_list/{mm:02d}/ar0314/eg0000/","defaultCat":""},
+            {"area":"miyagi","source":f"夢メッセみやぎ公式{yy}-{mm:02d}","url":f"https://www.yumemesse.or.jp/event?target-date={yy}-{mm:02d}","defaultCat":""},
+            {"area":"miyagi","source":f"宮城まるごと探訪{yy}{mm:02d}","url":f"https://www.miyagi-kankou.or.jp/calendar/?ymd={yy}{mm:02d}00&d=2","defaultCat":""},
         ]
     targets += [
         {"area":"miyagi","source":"鹽竈神社公式","url":"https://shiogamajinja.jp/","defaultCat":"祭り・伝統"},
@@ -164,7 +195,7 @@ KEY_TOPICS = [
     "松島基地", "三沢基地", "入間基地", "霞目駐屯地", "仙台空港祭", "仙台七夕",
     "青葉まつり", "どんと祭", "松焚祭", "光のページェント", "東北カスタムカー",
     "スーパーgt", "スーパーフォーミュラ", "ロボテスフェスタ", "エンジョイホンダ",
-    "東京モーターサイクルショー", "高畠クラシックカー",
+    "東京モーターサイクルショー", "高畠クラシックカー", "東北絆まつり",
 ]
 PLACE_TOKENS = [
     "お台場", "幕張", "横浜", "仙台", "松島", "名取", "村田", "sugo",
@@ -762,12 +793,12 @@ def extract_html_events(soup, target, today_dt):
     min_dt = (today_dt - datetime.timedelta(days=30)).isoformat()
     max_dt = (today_dt + datetime.timedelta(days=400)).isoformat()
 
-    blocks = soup.select("table tr, article, li, .event-item, .event_item, .card")
+    blocks = soup.select("table tr, article, li, .event-item, .event_item, .card, .archivePostList__item, .eventInr, .lyt-event-01, .m-mainlist__item")
     for block in blocks:
         if block.find_parent(["header", "footer", "nav"]):
             continue
         text = clean_text(block.get_text(" ", strip=True))
-        if len(text) < 10 or len(text) > 500:
+        if len(text) < 10 or len(text) > 900:
             continue
 
         start, end = parse_date_range_from_text(text, today_dt)
@@ -831,6 +862,10 @@ def extract_html_events(soup, target, today_dt):
                     title = clean_text(h.get_text(" ", strip=True))
 
         title = re.sub(r"^\d{4}[年/\-.]\d{1,2}[月/\-.]\d{1,2}日?\s*", "", title).strip()
+        # 会場カレンダー型「イベント 2027.01.15(金) 〜 … 題名 対象 一般」から題名だけ残す
+        title = re.sub(r"^(?:イベント|音楽イベント|即売会|展示会|その他)\s+\d{4}[./-]\d{1,2}[./-]\d{1,2}(?:\([月火水木金土日]\))?(?:\s*[〜~～-]\s*\d{4}[./-]\d{1,2}[./-]\d{1,2}(?:\([月火水木金土日]\))?)?\s*", "", title)
+        title = re.sub(r"\s*対象\s*(?:一般|関係者|その他|関係者、その他)\s*$", "", title).strip()
+        title = re.sub(r"^開催日\s*\d{4}[./-]\d{1,2}[./-]\d{1,2}(?:[〜~～-]\d{4}[./-]\d{1,2}[./-]\d{1,2})?\s*", "", title).strip()
         if len(title) < 5 or len(title) > 110:
             continue
         if re.search(r"(プライバシーポリシー|サイトマップ|お問い合わせ|採用情報|休館日|営業時間変更|駐車料金)", title):
@@ -981,15 +1016,15 @@ def classify_category(title, desc, venue, default_cat=""):
     if re.search(
         r"(super gt|スーパーgt|スーパーフォーミュラ|スーパー耐久|motogp|ロードレース|モトクロス|トライアル|"
         r"オートサロン|モーターショー|モーターサイクル|カスタムカー|クラシックカー|旧車|スーパーカー|トラックショー|"
-        r"enjoy honda|honda.*thanks|ファンミーティング|オーナーズミーティング|バイク|二輪|サーキット|ドリフト|sugo|もてぎ|富士スピードウェイ|自動車|カーショー|カーイベント|車イベント|オートフェス|モーターフェス|ライダー)",
+        r"enjoy honda|honda.*thanks|ファンミーティング|オーナーズミーティング|バイク|二輪|サーキット|ドリフト|sugo|もてぎ|富士スピードウェイ|自動車|カーショー|カーイベント|車イベント|オートフェス|モーターフェス|ライダー|新型車|実車展示|デモカー|キャンピングカー|はたらくクルマ|働く車|消防車|パトカー|白バイ|走行会|オフ会|ミーティング|ツーリング|ジムカーナ|耐久レース|車両展示|クルマ)",
         t_low,
     ):
         return "車・バイク・レース"
-    if re.search(r"(建築|見学会|一般公開|バックヤード|メディアテーク|ダム|橋梁|艦艇|オープンハウス|建物公開|施設公開|工場見学|リフォームフェア|住宅フェア|新築.*フェア)", t_low):
+    if re.search(r"(建築|見学会|一般公開|バックヤード|メディアテーク|ダム|橋梁|艦艇|オープンハウス|建物公開|施設公開|工場見学|リフォームフェア|住宅フェア|新築.*フェア|文化財|博物館|美術館|企画展|特別展)", t_low):
         return "建築・見学会"
     if re.search(r"(天文|星空|観望会|桜まつり|紅葉|花火大会)", t_low):
         return "天文・季節"
-    if re.search(r"(除夜の鐘|初詣|どんと祭|松焚祭|初日の出|仙台初売り|七夕まつり|青葉まつり|みなと祭|絆まつり|伝統|神社|例大祭|まつり|祭り|花火|雪まつり|冬まつり)", t_low):
+    if re.search(r"(除夜の鐘|初詣|どんと祭|松焚祭|初日の出|仙台初売り|七夕まつり|青葉まつり|みなと祭|絆まつり|伝統|神社|例大祭|まつり|祭り|花火|雪まつり|冬まつり|フェスティバル|フェスタ|スタンプラリー|まちあるき|獅子舞|かまくら|ぼんでん|新春|正月|謹賀新年)", t_low):
         return "祭り・伝統"
     if re.search(r"(イルミネーション|光のページェント|ライトアップ|ハーバーライト)", t_low):
         return "撮影・写真"
@@ -1027,7 +1062,7 @@ def is_kanto_hobby_match(ev):
     if ev["category"] in ("車・バイク・レース", "ドローン", "航空・空港", "建築・見学会"):
         return True
     text = f"{ev['title']} {ev['desc']}".lower()
-    return bool(re.search(r"(cp\+|カメラ|レンズ|ceatec|digiconx|ガジェット|モビリティ|ロボテス|ドローンショー|花火|どんと祭|雪まつり|冬まつり)", text))
+    return bool(re.search(r"(cp\+|カメラ|レンズ|ceatec|digiconx|ガジェット|モビリティ|ロボテス|ドローンショー|花火|どんと祭|雪まつり|冬まつり|文化財|建築|博物館|美術館|祭り|まつり|フェスティバル)", text))
 
 
 
@@ -1054,6 +1089,11 @@ def normalize_event(raw):
     if "出初式" in title and "仙台市" not in title:
         return None
     if EXCLUDE_EVENT_RE.search(combined):
+        return None
+    if re.search(r"(ウィッグ|振袖|ギフト・ショー|北海道フェア|熊本・長崎フェア|物産フェア|食品フェア)", title):
+        return None
+    # 神社公式の事務連絡（更新日を開催日と誤認するもの）はイベントではない
+    if re.search(r"(のお願い|のご案内|改定のお知らせ|取扱について|行事予定.*更新)", title):
         return None
 
     area = resolve_area(raw)
@@ -1973,10 +2013,17 @@ def main():
             if ev:
                 upsert(ev)
 
-    for raw in collected:
+    # 首都圏Car Event NAVIは件数が多いので、出典ごとに直近8件まで（宮城枠を圧迫しない）
+    _src_counts = Counter()
+    for raw in sorted(collected, key=lambda r: str(r.get("startDate", ""))):
         ev = normalize_event(raw)
-        if ev:
-            upsert(ev)
+        if not ev:
+            continue
+        if ev["area"] == "kanto" and ev["source"].startswith("Car Event NAVI"):
+            if _src_counts[ev["source"]] >= 8:
+                continue
+            _src_counts[ev["source"]] += 1
+        upsert(ev)
 
     final_list = []
     illum_count = {"miyagi": 0, "kanto": 0}
