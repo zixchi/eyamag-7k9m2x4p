@@ -1848,6 +1848,49 @@ def discover_new_sources(collected, known_targets, prev_state, today_dt):
     return new_items, discovered[:DISCOVERY_MAX_SOURCES], tried
 
 
+# --- 販売店（ディーラー）主催の小規模イベント除外 ---
+# メーカー主催・大規模会場（夢メッセ貸切の新車発表会等）は残し、
+# 販売店の店舗でやる展示会・試乗会・フェアだけを落とす。
+LARGE_VENUE_WORDS = [
+    "夢メッセ", "幕張メッセ", "東京ビッグサイト", "ビッグパレット", "ビッグウイング",
+    "パシフィコ横浜", "イオンモール", "アリオ", "サーキット", "スタジアム",
+    "モーターショー", "オートサロン", "キャンピングカーショー", "オートリミックス",
+    "MAZDA TRANS", "麻布台ヒルズ", "ウェルカムプラザ", "グローバル本社ギャラリー",
+    "メーカー主催", "新車発表会", "国際展示場", "コンベンション",
+]
+DEALER_COMPANY_RE = re.compile(
+    r"ホンダカーズ|ネッツトヨタ|トヨタカローラ|カローラ[一-龥]{2,}|日産プリンス|日産サティオ|"
+    r"マツダオートザム|スズキアリーナ|ポルシェセンター|レクサス[一-龥]{2,}|スバル東北|"
+    r"[一-龥]{2,4}(?:マツダ|スバル|三菱|ダイハツ|スズキ|トヨタ|日産|ホンダ)(?![一-龥])|"
+    r"アルパインスタイル|スーパーオートバックス|オートバックス|イエローハット|"
+    r"アップガレージ|2りんかん|ナップス")
+CAR_BRAND_RE = re.compile(
+    r"トヨタ|ホンダ|日産|マツダ|スバル|三菱|ダイハツ|スズキ|レクサス|BYD|BMW|ポルシェ|"
+    r"メルセデス|アウディ|ボルボ|ジープ|プジョー|シトロエン|ルノー|フォルクスワーゲン|"
+    r"デリカ|クロストレック|ロードスター|CX-5")
+STORE_VENUE_RE = re.compile(
+    r"[一-龥A-Za-z0-9・]{2,}店(?:[で｜\s]|$)|ショールーム|販売店|ディーラー|BESTSHOP")
+
+
+def is_small_dealer_event(ev):
+    """販売店主催の小規模な展示会・試乗会・フェアなら True。
+    大規模会場・メーカー直営拠点・メーカー主催は例外として残す。"""
+    text = f"{ev.get('title','')} {ev.get('venue','')} {ev.get('desc','')}"
+    if any(w in text for w in LARGE_VENUE_WORDS):
+        return False
+    dealer = bool(DEALER_COMPANY_RE.search(text))
+    store = bool(STORE_VENUE_RE.search(text))
+    brand = bool(CAR_BRAND_RE.search(text))
+    if dealer:
+        return True
+    if store and brand:
+        return True
+    # 店舗名が出なくても、ブランドの試乗フェアは販売店イベントとみなす
+    if "試乗" in text and brand and ("フェア" in text or store):
+        return True
+    return False
+
+
 def validate_events(events, today_dt):
     """出力前の自動検証。過去記事を未来日程に混ぜないための最終関門。
     戻り値: (残すイベント, レポートdict)。疑わしいものは理由付きで落とすか修復し、
@@ -1868,6 +1911,9 @@ def validate_events(events, today_dt):
             dropped.append((title, "45日以上過去")); continue
         if sd > today_dt + datetime.timedelta(days=400):
             dropped.append((title, "400日超未来")); continue
+        # 販売店主催の小規模イベント（店舗の展示会・試乗会）は除外
+        if is_small_dealer_event(ev):
+            dropped.append((title, "販売店主催の小規模イベント")); continue
         # 記事そのもの（お知らせ・公開日が説明文）でイベント日程でないもの
         if re.match(r"^お知らせ[\s　]", title):
             dropped.append((title, "お知らせ記事")); continue
