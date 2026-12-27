@@ -1,7 +1,29 @@
 {
-  "lastUpdated": "2026/12/27 10:18",
-  "count": 362,
+  "lastUpdated": "2026/12/28 06:35",
+  "count": 369,
   "events": [
+    {
+      "id": "ev_475fbf6715",
+      "area": "kanto",
+      "title": "企画展「サンマの学校」",
+      "url": "https://www.aquamarine.or.jp/events/exhibition_sanma2026/",
+      "source": "ウォーカープラス福島12月",
+      "category": "建築・見学会",
+      "startDate": "2026-07-15",
+      "endDate": "2027-01-11",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "環境水族館アクアマリンふくしま",
+      "desc": "アクアマリンふくしまが開館以来、研究・展示を続けてきたサンマにスポットを当てた企画展を開催。",
+      "img": "https://ms-cache.walkerplus.com/walkertouch/wtd/event/20/l/605220.jpg",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": ""
+    },
     {
       "id": "ev_aec2b698c4",
       "area": "kanto",
@@ -330,6 +352,28 @@
       "isIllumOnly": true,
       "isTentative": false,
       "isOfficial": true,
+      "pubDate": ""
+    },
+    {
+      "id": "ev_2d1e8d6fb2",
+      "area": "kanto",
+      "title": "浅草エキミセ冬祭り〜マルエフ横丁〜",
+      "url": "https://kakidaiko.com/news/th5ozjmbh9/",
+      "source": "ウォーカープラス東京3月",
+      "category": "祭り・伝統",
+      "startDate": "2026-12-04",
+      "endDate": "2027-03-31",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "EKIMISE Asakusa(エキミセ アサクサ)",
+      "desc": "浅草エキミセの屋上で炉端焼きを楽しめる期間限定の飲食スペースがオープン。牡蠣をはじめ、ホタテやサザエなどの海鮮、こだわりの一品料理をそろえた単品メニューに加え…",
+      "img": "https://ms-cache.walkerplus.com/walkertouch/wtd/event/44/l/626044.jpg",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
       "pubDate": ""
     },
     {
@@ -3721,28 +3765,6 @@
       "pubDate": ""
     },
     {
-      "id": "ev_23d5100757",
-      "area": "kanto",
-      "title": "ハローキティ&ポムポムプリン ドローンショー 12月31日 in お台場",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOem94RWJ5Q0E0OTVJRngxdE55LW5TdXIxS3JWWHc2dnY3bnVmb1J6emJ4a1Nuc0xocDI0UUY0NmlzdlBpMFgyc3FOU0lxMFJHU1BkVldBZWFBOTZRbHJPWXB3NF96dW93Qk5DZDFMY3pycTNObUp1NlBYYUNZZmZaaEQ1VzJvdEdaZ1BqNmRYMGhQQkE2NzlHRURn?oc=5",
-      "source": "コラボカフェ",
-      "category": "ドローン",
-      "startDate": "2026-12-31",
-      "endDate": "2026-12-31",
-      "time": "時間は公式参照",
-      "deadline": "",
-      "venue": "お台場海浜公園周辺（東京都港区）",
-      "desc": "ハローキティ&ポムポムプリン ドローンショー 12月31日 in お台場 コラボカフェ",
-      "img": "",
-      "imgVer": 8,
-      "isRec": true,
-      "recReason": "注目のドローンショー開催機会",
-      "isIllumOnly": false,
-      "isTentative": false,
-      "isOfficial": false,
-      "pubDate": "2026-12-25"
-    },
-    {
       "id": "ev_9635c54db7",
       "area": "miyagi",
       "title": "大崎八幡宮 除夜の鐘・初詣・松焚祭（どんと祭）",
@@ -3897,6 +3919,28 @@
       "pubDate": ""
     },
     {
+      "id": "ev_1c41582603",
+      "area": "kanto",
+      "title": "羽黒山最大の火祭り「羽黒山松例祭」",
+      "url": "https://www.walkerplus.com/event/ar0206e625521/",
+      "source": "ウォーカープラス山形12月",
+      "category": "祭り・伝統",
+      "startDate": "2026-12-31",
+      "endDate": "2026-12-31",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "山形県（詳細会場は公式確認）",
+      "desc": "羽黒山松例祭 2026年12月31日(木)・2027年1月1日(金) 山形県 鶴岡市 鶴岡市羽黒町手向 羽黒山 入場無料 祭り 年中行事・歳時記 入場無料 駐車場",
+      "img": "https://ms-cache.walkerplus.com/walkertouch/wtd/event/21/l/625521.jpg",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": ""
+    },
+    {
       "id": "ev_64730247e4",
       "area": "miyagi",
       "title": "除夜の鐘を鳴らす会",
@@ -3957,6 +4001,28 @@
       "imgVer": 8,
       "isRec": false,
       "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": ""
+    },
+    {
+      "id": "ev_43a75a39e7",
+      "area": "kanto",
+      "title": "あしかがフラワーパーク ドローンショー2026（600機）",
+      "url": "https://kyodoco.com/events/%E6%A0%83%E6%9C%A8%E7%9C%8C/1%E6%9C%88/",
+      "source": "今日どこ栃木1月",
+      "category": "ドローン",
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-12",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "足利市",
+      "desc": "年齢問わず イルミネーション・ライトアップ",
+      "img": "",
+      "imgVer": 8,
+      "isRec": true,
+      "recReason": "注目のドローンショー開催機会",
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
@@ -5280,7 +5346,7 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": "2026-12-25"
+      "pubDate": "2026-12-26"
     },
     {
       "id": "ev_b69fea0019",
@@ -5317,6 +5383,28 @@
       "deadline": "",
       "venue": "東京都（詳細会場は公式確認）",
       "desc": "子供向けイベント 1月8日 東京都 📍 東京都・江東区 2027年1月8日（金）14:30〜15:00…",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": ""
+    },
+    {
+      "id": "ev_74921410ab",
+      "area": "kanto",
+      "title": "深谷警察署「110番の日」防犯交通キャンペーン｜1月8日 アリオ深谷で白バイ展示",
+      "url": "https://careventnavi.jp/fukaya-police-110-day-ario-fukaya-20270108/",
+      "source": "Car Event NAVI埼玉",
+      "category": "車・バイク・レース",
+      "startDate": "2027-01-08",
+      "endDate": "2027-01-08",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "埼玉県（詳細会場は公式確認）",
+      "desc": "子供向けイベント 1月8日 埼玉県 📍 埼玉県・深谷市 2027年1月8日14時〜16時、埼玉県深谷市のアリオ深谷1階センターコートで深谷警察署の防犯交通キャンペー…",
       "img": "",
       "imgVer": 8,
       "isRec": false,
@@ -5943,6 +6031,28 @@
       "pubDate": ""
     },
     {
+      "id": "ev_f0e2f7cbe8",
+      "area": "kanto",
+      "title": "坂戸・鶴ヶ島消防出初め式・消防フェア2027｜1月10日 ワカバウォークではしご車体験",
+      "url": "https://careventnavi.jp/sakado-tsurugashima-fire-fair-wakaba-20270110/",
+      "source": "Car Event NAVI埼玉",
+      "category": "車・バイク・レース",
+      "startDate": "2027-01-10",
+      "endDate": "2027-01-10",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "埼玉県（詳細会場は公式確認）",
+      "desc": "子供向けイベント 1月10日 埼玉県 📍 埼玉県・鶴ヶ島市 2027年1月10日、埼玉県鶴ヶ島市のワカバウォークで消防出初め式と消防フェア。",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": ""
+    },
+    {
       "id": "ev_472041d4a4",
       "area": "kanto",
       "title": "大船渡「110番の日」2027｜1月10日 おおふなぽーとで白バイ・パトカー乗車体験",
@@ -6374,6 +6484,28 @@
       "venue": "白石市",
       "desc": "年齢問わず お祭り・体験・ワークショップ・講座",
       "img": "https://img.kyodoco.com/7f7635ec3ae495b4398d/0.jpg",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": ""
+    },
+    {
+      "id": "ev_bb7aa02956",
+      "area": "kanto",
+      "title": "片岡龍也ドライビングレッスン StepUp｜1月13日 茂原ツインサーキット",
+      "url": "https://careventnavi.jp/kataoka-driving-lesson-stepup-mobara-20270113/",
+      "source": "Car Event NAVI千葉",
+      "category": "車・バイク・レース",
+      "startDate": "2027-01-13",
+      "endDate": "2027-01-13",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "千葉県（詳細会場は公式確認）",
+      "desc": "1月13日 千葉県 📍 千葉県・茂原市 2027年1月13日、茂原ツインサーキット東コースで片岡龍也ドライビングレッスン StepUp。",
+      "img": "",
       "imgVer": 8,
       "isRec": false,
       "recReason": "",
@@ -7571,6 +7703,28 @@
       "pubDate": ""
     },
     {
+      "id": "ev_6758a2f675",
+      "area": "miyagi",
+      "title": "せんだいメディアテークゆるゆるシネマ「すみっコぐらしとびだす絵本とひみつのコ」",
+      "url": "https://www.smt.jp/projects/bfdesign/",
+      "source": "せんだい旅日和（展示会等）",
+      "category": "建築・見学会",
+      "startDate": "2027-02-18",
+      "endDate": "2027-02-18",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "せんだいメディアテーク",
+      "desc": "2月18日 せんだいメディアテーク せんだいメディアテーク 150",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": ""
+    },
+    {
       "id": "ev_ede45038cf",
       "area": "kanto",
       "title": "蔵王樹氷まつり 冬の働く車大集合！｜2027年2月23日 大森ゲレンデ",
@@ -7968,13 +8122,9 @@
     }
   ],
   "validation": {
-    "checked": 376,
-    "kept": 362,
+    "checked": 384,
+    "kept": 369,
     "dropped": [
-      {
-        "title": "ポルシェ911 GT3 Artisan Editionを東北初展示｜12月12・13日 ポルシェセンター仙台",
-        "reason": "販売店主催の小規模イベント"
-      },
       {
         "title": "AutoExeロードスターND-07展示｜12月25～28日 関東マツダ深川店",
         "reason": "販売店主催の小規模イベント"
@@ -8024,14 +8174,22 @@
         "reason": "販売店主催の小規模イベント"
       },
       {
+        "title": "TEIN車高調フェア｜2027年2月6・7日 スーパーオートバックス厚木",
+        "reason": "販売店主催の小規模イベント"
+      },
+      {
         "title": "クロストレック tb実車展示｜2027年2月6・7日 神奈川スバル 戸塚店",
         "reason": "販売店主催の小規模イベント"
+      },
+      {
+        "title": "1時間で16haに農薬散布！DJI製農薬散布ドローンの無料実演会を宮城県栗原市にて6月27日（月）／28日（火）に開催",
+        "reason": "曜日不一致"
       }
     ],
     "repaired": [],
-    "venuePlaceholder": 79,
-    "pastKept": 11,
-    "futureKept": 351
+    "venuePlaceholder": 83,
+    "pastKept": 19,
+    "futureKept": 350
   },
   "discoveredSources": [],
   "triedDomains": {
@@ -8082,6 +8240,14 @@
     "benibananosato.com": "2026-12-27",
     "anacpakita.jp": "2026-12-27",
     "kanko-koriyama.gr.jp": "2026-12-27",
-    "aquamarine.or.jp": "2026-12-27"
+    "aquamarine.or.jp": "2026-12-27",
+    "sagae-illumiterrace.jp": "2026-12-28",
+    "kankou.yamagata.yamagata.jp": "2026-12-28",
+    "kajocentral.com": "2026-12-28",
+    "iwate-stamprally2026.pref.iwate.jp": "2026-12-28",
+    "malios.co.jp": "2026-12-28",
+    "scrapmagazine.com": "2026-12-28",
+    "tsutetsu.com": "2026-12-28",
+    "city.aomori.aomori.jp": "2026-12-28"
   }
 }
