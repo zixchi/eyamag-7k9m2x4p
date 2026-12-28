@@ -193,6 +193,24 @@ const PASSCODE = 'Yamachi0103';
     font-size: var(--ui-font);
     width: 170px;
   }
+  .date-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .date-filter label { font-size: var(--ui-font); white-space: nowrap; }
+  .date-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 2px 5px;
+    font-size: var(--ui-font);
+    width: 138px;
+    max-width: 46vw;
+    background: #fff;
+    color: var(--text);
+  }
+  .date-cnt { font-size: var(--ui-font); color: var(--primary); font-weight: bold; white-space: nowrap; }
 
   .container {
     width: 100%;
@@ -592,6 +610,8 @@ const PASSCODE = 'Yamachi0103';
     .filter-panel { display: none; }
     .filter-panel.open { display: flex; }
     .search-box { width: 100%; }
+    .date-filter { width: 100%; }
+    .date-box { flex: 1; width: auto; max-width: none; }
   }
 </style>
 </head>
@@ -641,6 +661,12 @@ const PASSCODE = 'Yamachi0103';
         <button class="btn btn-xs" id="btn-star" onclick="toggleStarOnly()">★ 気になるのみ</button>
         <button class="btn btn-xs" id="btn-past" onclick="togglePast()">過去日も表示 (<span id="past-cnt">0</span>)</button>
         <input type="text" class="search-box" id="kw-input" placeholder="検索（例: イルミ / バイク）" oninput="render()">
+        <span class="date-filter">
+          <label for="date-input">📅 日付で探す</label>
+          <input type="date" class="date-box" id="date-input" onchange="render()" oninput="render()" aria-label="開催日で絞り込む">
+          <button class="btn btn-xs" id="btn-date-clear" onclick="clearDateFilter()" style="display:none;">日付クリア</button>
+          <span class="date-cnt" id="date-cnt"></span>
+        </span>
         <button class="btn btn-xs" onclick="clearFilters()">クリア</button>
       </div>
     </div>
@@ -740,6 +766,7 @@ let appState = {
   newOnly: false,
   starOnly: false,
   showPast: false,
+  dateFilter: '',
   stars: JSON.parse(localStorage.getItem('ev_stars_gh') || '{}'),
   skips: JSON.parse(localStorage.getItem('ev_skips_gh') || '{}'),
   shiftResults: JSON.parse(localStorage.getItem('ev_shift_res_gh') || '{}'),
@@ -888,13 +915,28 @@ function togglePast() {
   document.getElementById('btn-past').classList.toggle('active', appState.showPast);
   render();
 }
+function clearDateFilter() {
+  appState.dateFilter = '';
+  const di = document.getElementById('date-input');
+  if (di) di.value = '';
+  render();
+}
+function fmtDateJP(ymd) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd || '');
+  if (!m) return ymd || '';
+  const wd = ['日','月','火','水','木','金','土'][new Date(Date.UTC(+m[1], +m[2]-1, +m[3])).getUTCDay()];
+  return `${+m[1]}年${+m[2]}月${+m[3]}日（${wd}）`;
+}
 function clearFilters() {
   appState.category = 'すべて';
   appState.recOnly = false;
   appState.newOnly = false;
   appState.starOnly = false;
   appState.showPast = false;
+  appState.dateFilter = '';
   document.getElementById('kw-input').value = '';
+  const di = document.getElementById('date-input');
+  if (di) di.value = '';
   document.getElementById('btn-rec').classList.remove('active');
   document.getElementById('btn-new').classList.remove('active');
   document.getElementById('btn-star').classList.remove('active');
@@ -1230,6 +1272,9 @@ const imgInner = ev.img
 
 function render() {
   const kw = document.getElementById('kw-input').value.trim();
+  const dateEl = document.getElementById('date-input');
+  const dateFilter = (dateEl && /^\d{4}-\d{2}-\d{2}$/.test(dateEl.value)) ? dateEl.value : '';
+  appState.dateFilter = dateFilter;
   const areaList = appState.events.filter(e => e.area === appState.area);
 
   document.getElementById('past-cnt').textContent = areaList.filter(e => e.endDate < appState.today).length;
@@ -1241,12 +1286,15 @@ function render() {
   if (appState.newOnly) sumTags.push('🆕新着');
   if (appState.recOnly) sumTags.push('超おすすめ');
   if (appState.starOnly) sumTags.push('★気になる');
+  if (dateFilter) sumTags.push('📅' + fmtDateJP(dateFilter));
   if (kw) sumTags.push('"' + kw + '"');
   document.getElementById('mobile-summary').textContent = sumTags.length ? sumTags.join(' / ') : 'すべて';
 
   const filtered = areaList.filter(ev => {
     const isPast = ev.endDate < appState.today;
-    if (!appState.showPast && isPast) return false;
+    // 日付指定時は、その日に開催中なら過去日でも表示する（長期開催も含む）
+    if (dateFilter && !(ev.startDate <= dateFilter && dateFilter <= ev.endDate)) return false;
+    if (!dateFilter && !appState.showPast && isPast) return false;
     if (appState.category !== 'すべて' && ev.category !== appState.category) return false;
     if (appState.newOnly && !isNewEvent(ev)) return false;
     if (appState.recOnly && (!ev.isRec || ev.isIllumOnly || isPast || appState.skips[ev.id])) return false;
@@ -1254,6 +1302,11 @@ function render() {
     if (kw && !matchKeyword(ev, kw)) return false;
     return true;
   });
+
+  const dateCntEl = document.getElementById('date-cnt');
+  if (dateCntEl) dateCntEl.textContent = dateFilter ? `${filtered.length}件` : '';
+  const dateClearEl = document.getElementById('btn-date-clear');
+  if (dateClearEl) dateClearEl.style.display = dateFilter ? '' : 'none';
 
   const next30 = filtered
     .filter(ev => ev.endDate >= appState.today && diffDays(appState.today, ev.startDate) <= 30)
@@ -1281,6 +1334,19 @@ function render() {
   });
 
   const grid30Cls = next30.length === 1 ? 'grid-30d cnt-1' : (next30.length === 2 ? 'grid-30d cnt-2' : 'grid-30d');
+
+  if (dateFilter) {
+    const dateHtml = `
+    <div class="sec-head">
+      <span>📅 ${fmtDateJP(dateFilter)}に開催中（${sorted.length}件）</span>
+      <span style="font-size:11px;font-weight:normal;color:#64748b;">※開始日〜終了日にその日を含むイベント（長期開催も含む）</span>
+    </div>
+    <div class="grid-monthly${sorted.length === 1 ? ' cnt-1' : (sorted.length % 2 === 1 ? ' is-odd' : '')}">
+      ${sorted.length ? sorted.map(buildCard).join('') : '<div style="color:#64748b;font-size:13px;">この日に開催中のイベントはありません（ジャンル・検索などの絞り込みも確認してください）</div>'}
+    </div>`;
+    document.getElementById('app-root').innerHTML = dateHtml;
+    return;
+  }
 
   let html = `
     <div class="sec-head">
