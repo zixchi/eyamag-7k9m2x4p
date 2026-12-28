@@ -1,6 +1,7 @@
 {
-  "lastUpdated": "2026/12/28 06:35",
-  "count": 369,
+  "lastUpdated": "2026/12/28 15:13",
+  "count": 381,
+  "newCount": 11,
   "events": [
     {
       "id": "ev_475fbf6715",
@@ -22,7 +23,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_aec2b698c4",
@@ -44,7 +46,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_91b7c55c64",
@@ -66,7 +69,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_cd4475d719",
@@ -88,7 +92,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_5c32a7ef78",
@@ -110,7 +115,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_ce9a999128",
@@ -132,7 +138,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_8da86d4441",
@@ -154,7 +161,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_7f249a9dae",
@@ -176,7 +184,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_3060e696cd",
@@ -198,7 +207,8 @@
       "isIllumOnly": true,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_0726ed662a",
@@ -220,7 +230,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_d76f501cf2",
@@ -242,7 +253,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_95827273de",
@@ -264,7 +276,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_13fe7374c2",
@@ -286,7 +299,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_7f06dc7e7d",
@@ -308,7 +322,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_c538a03bfa",
@@ -330,7 +345,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": true,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_f9be4af924",
@@ -352,7 +368,8 @@
       "isIllumOnly": true,
       "isTentative": false,
       "isOfficial": true,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_2d1e8d6fb2",
@@ -374,7 +391,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_63f962ba09",
@@ -396,7 +414,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_6afa4cc6c2",
@@ -418,7 +437,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_33702e2771",
@@ -440,7 +460,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_c12a1f7359",
@@ -462,7 +483,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_903fd08857",
@@ -484,7 +506,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_ec66982c0f",
@@ -506,7 +529,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_afc2fa82cf",
@@ -528,7 +552,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_7247bf20a2",
@@ -550,7 +575,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_dbe19cfab2",
@@ -572,7 +598,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_975546ba20",
@@ -594,7 +621,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_519760cfc2",
@@ -616,7 +644,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_fdad536632",
@@ -638,7 +667,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_42bb438b66",
@@ -660,7 +690,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_ec0c1adb2b",
@@ -682,7 +713,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_9a56fe0755",
@@ -704,7 +736,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_4624817564",
@@ -726,7 +759,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_a1c6972733",
@@ -748,7 +782,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_5bff8013d4",
@@ -770,7 +805,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_1e0eabefc3",
@@ -792,7 +828,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_5157b5fda2",
@@ -814,7 +851,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": true,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_2685f04374",
@@ -836,7 +874,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": true,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_4987319dd2",
@@ -858,7 +897,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_0ac86bccf9",
@@ -880,7 +920,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_d56fb5ed52",
@@ -902,7 +943,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_81ad42f0a8",
@@ -924,7 +966,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_7040e35730",
@@ -946,7 +989,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_14eeac9f34",
@@ -968,7 +1012,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_8472aa74c1",
@@ -990,7 +1035,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_11ebc90f00",
@@ -1012,7 +1058,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_a2d86a0264",
@@ -1034,7 +1081,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_b6026b4041",
@@ -1056,7 +1104,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_b04bf737ae",
@@ -1078,7 +1127,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_c4c71187ab",
@@ -1100,7 +1150,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_3974e558e2",
@@ -1122,7 +1173,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_f03e01257b",
@@ -1144,7 +1196,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_9d2d31f2e3",
@@ -1166,7 +1219,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_71f82e6931",
@@ -1188,7 +1242,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_dd25ab0ac4",
@@ -1210,7 +1265,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_e7cf6ee4e9",
@@ -1232,7 +1288,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_f20d855bd7",
@@ -1254,7 +1311,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_4201a324a5",
@@ -1276,7 +1334,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_cf1faba182",
@@ -1298,7 +1357,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_d7dde2a05f",
@@ -1320,7 +1380,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_4aa3edcec4",
@@ -1342,7 +1403,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_3d6fe12ba2",
@@ -1364,7 +1426,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_ecdbe7ff6c",
@@ -1386,7 +1449,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_3f1204b341",
@@ -1408,7 +1472,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_079ecc34f0",
@@ -1430,7 +1495,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_205a6325cd",
@@ -1452,7 +1518,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_d91738af1c",
@@ -1474,7 +1541,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_f5a1faf753",
@@ -1496,7 +1564,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_58e23c12e8",
@@ -1518,7 +1587,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_384f112f67",
@@ -1533,14 +1603,15 @@
       "deadline": "",
       "venue": "紫波町",
       "desc": "大人向け 展覧会・企画展",
-      "img": "",
+      "img": "https://lh3.googleusercontent.com/grass-cs/AL4_8WiHGQWni4uh1t1oYKokcYbzouB3ggAatrRx0rHDxE2I_KvUin60JcOylIzFGjRUNVUrFS_dboCofelyfdwfmFU21vaV5g1sVlaV1Rv6_j3ZW8CkF1x2ioNs8GMEku11Ov3Lladw=s4800-w400",
       "imgVer": 8,
       "isRec": false,
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_1d33fb7b1c",
@@ -1562,7 +1633,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_e1947cf77d",
@@ -1584,7 +1656,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_c2f083aed0",
@@ -1606,7 +1679,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_a7129df379",
@@ -1628,7 +1702,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_8793eb80a2",
@@ -1650,7 +1725,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_d1219da45f",
@@ -1672,7 +1748,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_5cafae16b9",
@@ -1694,7 +1771,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_40c84bc156",
@@ -1716,7 +1794,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_713f2d5d6c",
@@ -1738,7 +1817,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_de52fc71a5",
@@ -1760,7 +1840,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_bba2de15cf",
@@ -1782,7 +1863,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_e647e4b4e4",
@@ -1804,7 +1886,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_ccc5dae792",
@@ -1826,7 +1909,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_cf98ab0e62",
@@ -1848,7 +1932,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_cb167219f1",
@@ -1870,7 +1955,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_42bb438b66",
@@ -1892,7 +1978,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_c5f2e4e6c4",
@@ -1914,7 +2001,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_89930ab782",
@@ -1936,7 +2024,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_1a58ae6e81",
@@ -1958,7 +2047,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_627f5ca88f",
@@ -1980,7 +2070,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_c9e0150a5e",
@@ -2002,7 +2093,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_91aca8c6a2",
@@ -2024,7 +2116,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_aa7b89e1d0",
@@ -2046,7 +2139,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_07fae3b28e",
@@ -2068,7 +2162,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_e78d48d4c6",
@@ -2090,7 +2185,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_e90f58369c",
@@ -2112,7 +2208,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_656bc5a538",
@@ -2134,7 +2231,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_f18fd7874f",
@@ -2156,7 +2254,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_a35e35d5c6",
@@ -2178,7 +2277,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_dd6270cf10",
@@ -2200,7 +2300,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_3ec6c4daaa",
@@ -2222,7 +2323,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_2c14278a53",
@@ -2244,7 +2346,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_0f3238fe48",
@@ -2266,7 +2369,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_3d6e95da03",
@@ -2288,7 +2392,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_38ba9fabf2",
@@ -2310,7 +2415,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_68d2283261",
@@ -2332,7 +2438,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_31ada2b717",
@@ -2354,7 +2461,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_136968224d",
@@ -2376,7 +2484,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_f3b834e3a6",
@@ -2398,7 +2507,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_2242e5fdfc",
@@ -2420,7 +2530,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_214c12118f",
@@ -2442,7 +2553,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_9d4adeb72c",
@@ -2464,7 +2576,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_29427c740d",
@@ -2479,14 +2592,15 @@
       "deadline": "",
       "venue": "足立区",
       "desc": "年齢問わず 展覧会・企画展",
-      "img": "https://img.kyodoco.com/k-mu6s8m61-4o6yd4/0.webp",
+      "img": "",
       "imgVer": 8,
       "isRec": false,
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_8dc57a7b69",
@@ -2508,7 +2622,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_eceb893e5d",
@@ -2530,7 +2645,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_f4a0261a8d",
@@ -2552,7 +2668,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_9c8de28afd",
@@ -2574,7 +2691,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_c6fcd32985",
@@ -2596,7 +2714,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_c18e8cf1fa",
@@ -2618,7 +2737,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_12de18d080",
@@ -2640,7 +2760,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_dac14fb565",
@@ -2662,7 +2783,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_f21e3a5c55",
@@ -2684,7 +2806,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_01fb250684",
@@ -2706,7 +2829,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_d76dda36df",
@@ -2728,7 +2852,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_f3da038c78",
@@ -2750,7 +2875,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_a31c561d44",
@@ -2772,7 +2898,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_9aa6d65804",
@@ -2794,7 +2921,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_03be37bded",
@@ -2816,7 +2944,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_9324d989d2",
@@ -2838,7 +2967,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_8fec3f0bdb",
@@ -2860,7 +2990,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_616e787907",
@@ -2882,7 +3013,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_3a909a471f",
@@ -2904,7 +3036,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_2eefa61596",
@@ -2926,7 +3059,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_c4f3be2b5a",
@@ -2948,7 +3082,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_b400492397",
@@ -2970,7 +3105,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_a29636dae3",
@@ -2992,7 +3128,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_eb516ebf07",
@@ -3014,7 +3151,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_f45b86a1a9",
@@ -3036,7 +3174,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_aa80dc0386",
@@ -3058,7 +3197,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_192ab2954b",
@@ -3080,7 +3220,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_6162ff5f11",
@@ -3102,7 +3243,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_8d1fb6c2f0",
@@ -3124,7 +3266,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_007053db2c",
@@ -3146,7 +3289,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_879eb3009b",
@@ -3168,7 +3312,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_4d9f2a18fa",
@@ -3190,7 +3335,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_3b93df3928",
@@ -3212,7 +3358,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_d1c1fe87a7",
@@ -3234,7 +3381,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_686d5368bc",
@@ -3256,7 +3404,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_6a3db3141b",
@@ -3278,7 +3427,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_aa2dcc16c8",
@@ -3300,7 +3450,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_c68e55208a",
@@ -3322,7 +3473,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_bda110364d",
@@ -3344,7 +3496,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_6d0638c760",
@@ -3366,7 +3519,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_e68a5f0cc3",
@@ -3388,7 +3542,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_cc6d3802d9",
@@ -3410,7 +3565,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_bcb8eb7274",
@@ -3432,7 +3588,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_1cb468928b",
@@ -3454,7 +3611,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_eb9b50d560",
@@ -3476,7 +3634,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_c5485dbc6e",
@@ -3498,7 +3657,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_04b591d114",
@@ -3520,7 +3680,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_c9d400d154",
@@ -3542,7 +3703,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_0d93f294b7",
@@ -3564,7 +3726,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_4fd45a3e84",
@@ -3586,7 +3749,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_a7f4ae46e3",
@@ -3608,7 +3772,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_49ee51660c",
@@ -3630,7 +3795,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_36a94e487f",
@@ -3652,7 +3818,100 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
+    },
+    {
+      "id": "ev_95f56eb6e4",
+      "area": "kanto",
+      "title": "もっともっとモルモットキャンペーン3 企画展「かわいいのその先へ」",
+      "url": "https://kyodoco.com/events/%E6%9D%B1%E4%BA%AC%E9%83%BD/12%E6%9C%88/",
+      "source": "今日どこ東京12月",
+      "category": "建築・見学会",
+      "startDate": "2026-12-28",
+      "endDate": "2027-03-26",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "足立区",
+      "desc": "年齢問わず 展覧会・企画展",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2026-12-28"
+    },
+    {
+      "id": "ev_24a655681b",
+      "area": "kanto",
+      "title": "企画展『「モノ」を視る―白樺派の視線―』",
+      "url": "https://kyodoco.com/events/%E5%8D%83%E8%91%89%E7%9C%8C/12%E6%9C%88/",
+      "source": "今日どこ千葉12月",
+      "category": "建築・見学会",
+      "startDate": "2026-12-28",
+      "endDate": "2027-03-25",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "我孫子市",
+      "desc": "大人向け 展覧会・企画展",
+      "img": "https://img.kyodoco.com/bef38be3122ec6730403/0.webp",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2026-12-28"
+    },
+    {
+      "id": "ev_2fcafd9dce",
+      "area": "kanto",
+      "title": "特別展「東京メトロ東西線とJR線 相互直通運転60年のあゆみ展 東西線を走ったパープルライン」",
+      "url": "https://kyodoco.com/events/%E6%9D%B1%E4%BA%AC%E9%83%BD/12%E6%9C%88/",
+      "source": "今日どこ東京12月",
+      "category": "建築・見学会",
+      "startDate": "2026-12-28",
+      "endDate": "2027-03-27",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "江戸川区",
+      "desc": "年齢問わず 展覧会・企画展",
+      "img": "https://img.kyodoco.com/8b1fc268c75af7c31ee5/0.webp",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2026-12-28"
+    },
+    {
+      "id": "ev_c550bbf775",
+      "area": "kanto",
+      "title": "秋季企画展「楚人冠の本棚 和綴じコレクション」",
+      "url": "https://kyodoco.com/events/%E5%8D%83%E8%91%89%E7%9C%8C/12%E6%9C%88/",
+      "source": "今日どこ千葉12月",
+      "category": "建築・見学会",
+      "startDate": "2026-12-28",
+      "endDate": "2027-03-26",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "我孫子市",
+      "desc": "大人向け 展覧会・企画展",
+      "img": "https://img.kyodoco.com/08376b78ab4de4278d45/0.webp",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2026-12-28"
     },
     {
       "id": "ev_29f3ab8d00",
@@ -3674,7 +3933,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_9b72992873",
@@ -3696,7 +3956,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_d47696383f",
@@ -3718,7 +3979,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_07fb0707e4",
@@ -3740,7 +4002,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_53bcb8d745",
@@ -3762,7 +4025,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_9635c54db7",
@@ -3784,7 +4048,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": true,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_7731c16baa",
@@ -3806,7 +4071,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_634fd9c046",
@@ -3828,7 +4094,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_39d317f587",
@@ -3850,7 +4117,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_bb2b7ab58e",
@@ -3872,7 +4140,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_3887b56f0b",
@@ -3894,7 +4163,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_cf1d224693",
@@ -3916,7 +4186,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_1c41582603",
@@ -3938,7 +4209,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_64730247e4",
@@ -3953,14 +4225,15 @@
       "deadline": "",
       "venue": "白石市",
       "desc": "2026.12.31 ～ 2027.1.1",
-      "img": "https://img.kyodoco.com/0fbf0cc40d9cb9db1a1a/0.jpg",
+      "img": "",
       "imgVer": 8,
       "isRec": false,
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_45492a454a",
@@ -3982,7 +4255,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_21713cf1e6",
@@ -4004,7 +4278,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_43a75a39e7",
@@ -4026,7 +4301,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_7ccbc5064c",
@@ -4048,7 +4324,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_eca3e60131",
@@ -4070,7 +4347,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_606b066252",
@@ -4092,7 +4370,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_a6ae989591",
@@ -4114,7 +4393,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_8ab052354a",
@@ -4136,7 +4416,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_dee043e263",
@@ -4158,7 +4439,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_916594885f",
@@ -4180,7 +4462,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": true,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_47669fcb2c",
@@ -4202,7 +4485,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_a94cd0f22a",
@@ -4224,7 +4508,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_6e8761cf12",
@@ -4246,7 +4531,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_abff2818f5",
@@ -4268,7 +4554,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_7bbf12b892",
@@ -4290,7 +4577,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_ed32162e34",
@@ -4312,7 +4600,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_4924e6531e",
@@ -4334,7 +4623,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_509ffae1a2",
@@ -4356,7 +4646,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_1f3d963528",
@@ -4378,7 +4669,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_32bbdf6deb",
@@ -4400,7 +4692,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_b3ca568347",
@@ -4422,7 +4715,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_cc4bfa5f19",
@@ -4444,7 +4738,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_ef1cc6a2dc",
@@ -4466,7 +4761,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_09b96fc37a",
@@ -4488,7 +4784,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_d93fd99267",
@@ -4510,7 +4807,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_fae981bd6a",
@@ -4532,7 +4830,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_d4853d66aa",
@@ -4554,7 +4853,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_42130adccd",
@@ -4576,7 +4876,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_8c113f7a4c",
@@ -4598,7 +4899,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_e4e86ca683",
@@ -4620,7 +4922,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_2436fd70fa",
@@ -4642,7 +4945,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_6d81521795",
@@ -4664,7 +4968,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_4735e465a8",
@@ -4686,7 +4991,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_e0efc1d29d",
@@ -4708,7 +5014,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_6cf7ae9229",
@@ -4730,7 +5037,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_ee6aa5cd1b",
@@ -4752,7 +5060,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_f520b62b4b",
@@ -4774,7 +5083,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_10c94a7aaa",
@@ -4796,7 +5106,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_8ca0d8734a",
@@ -4818,7 +5129,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_7394809bd6",
@@ -4840,7 +5152,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_adf3967859",
@@ -4862,7 +5175,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_15f21d31e5",
@@ -4884,7 +5198,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_19c7517dda",
@@ -4906,7 +5221,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_6e98491524",
@@ -4928,7 +5244,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_b7e5a317b8",
@@ -4950,7 +5267,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_613eb19b0e",
@@ -4972,7 +5290,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_a2fcbf6ea4",
@@ -4994,7 +5313,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_276aca48a1",
@@ -5016,7 +5336,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_f5cf9d8d7b",
@@ -5038,7 +5359,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_c8addc3985",
@@ -5060,7 +5382,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_c55126d5fb",
@@ -5082,7 +5405,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_8ec47a68fa",
@@ -5104,7 +5428,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_77075487bd",
@@ -5126,7 +5451,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_26e5472122",
@@ -5148,7 +5474,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_2155d3361d",
@@ -5170,7 +5497,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_27d15e6297",
@@ -5192,7 +5520,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_4ca1aa5e9f",
@@ -5214,7 +5543,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_0e71211664",
@@ -5236,7 +5566,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_288e6634b0",
@@ -5258,7 +5589,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_9d4a211c91",
@@ -5280,7 +5612,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_9d097ab863",
@@ -5302,7 +5635,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_3200000d2f",
@@ -5324,7 +5658,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_5b3381ac09",
@@ -5346,7 +5681,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": "2026-12-26"
+      "pubDate": "2026-12-26",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_b69fea0019",
@@ -5368,7 +5704,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_4aa72c36d2",
@@ -5390,7 +5727,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_74921410ab",
@@ -5412,7 +5750,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_0e183370f8",
@@ -5434,7 +5773,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_6c9bf234a9",
@@ -5456,7 +5796,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_b3579df255",
@@ -5478,7 +5819,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_86361d1d47",
@@ -5500,7 +5842,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_21621718bd",
@@ -5522,7 +5865,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_6c29d0e20f",
@@ -5544,7 +5888,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_229a0a3290",
@@ -5566,7 +5911,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_f271454f06",
@@ -5588,7 +5934,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_6b0c7b8cc5",
@@ -5610,7 +5957,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_f2b7fc5afa",
@@ -5632,7 +5980,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_e2ff8456a3",
@@ -5654,7 +6003,31 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
+    },
+    {
+      "id": "ev_d6fddba09a",
+      "area": "kanto",
+      "title": "新春はしご乗り＆消防フェア2027｜1月9日 いわき平中央公園で消防車・救急車の乗車体験",
+      "url": "https://careventnavi.jp/iwaki-fire-fair-taira-central-park-20270109/",
+      "source": "Car Event NAVI福島",
+      "category": "車・バイク・レース",
+      "startDate": "2027-01-09",
+      "endDate": "2027-01-09",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "福島県（詳細会場は公式確認）",
+      "desc": "子供向けイベント 1月9日 福島県 📍 福島県・いわき市 2027年1月9日、福島県いわき市平中央公園で消防フェア。",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2026-12-28"
     },
     {
       "id": "ev_a0d546242c",
@@ -5676,7 +6049,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_b860506d50",
@@ -5698,7 +6072,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_109535a032",
@@ -5720,7 +6095,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_060c7655f7",
@@ -5742,7 +6118,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_11f927851a",
@@ -5764,7 +6141,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_5794abd689",
@@ -5786,7 +6164,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_bc4684a992",
@@ -5808,7 +6187,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_a3bf4cf9f0",
@@ -5830,7 +6210,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_8465521846",
@@ -5852,7 +6233,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_85734a698d",
@@ -5874,7 +6256,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_1e21ce7f27",
@@ -5896,7 +6279,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_5dd79a33cd",
@@ -5918,7 +6302,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_bb69402038",
@@ -5940,7 +6325,31 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
+    },
+    {
+      "id": "ev_85c1f9e41d",
+      "area": "kanto",
+      "title": "プロアイズ筑波2000走行会2027｜1月10日 グリップ・同乗レッスン",
+      "url": "https://careventnavi.jp/pro-iz-tsukuba2000-20270110/",
+      "source": "Car Event NAVI茨城",
+      "category": "車・バイク・レース",
+      "startDate": "2027-01-10",
+      "endDate": "2027-01-10",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "茨城県（詳細会場は公式確認）",
+      "desc": "1月10日 茨城県 📍 茨城県・下妻市 2027年1月10日、茨城県下妻市の筑波サーキット コース2000でグリップ走行会。",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2026-12-28"
     },
     {
       "id": "ev_f0980407fa",
@@ -5962,7 +6371,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_7f36627d61",
@@ -5984,7 +6394,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_1c2787c3aa",
@@ -6006,7 +6417,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_b9dfbe7198",
@@ -6028,7 +6440,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_f0e2f7cbe8",
@@ -6050,7 +6463,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_472041d4a4",
@@ -6072,7 +6486,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_a7b496e847",
@@ -6094,7 +6509,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_015b3cb366",
@@ -6116,7 +6532,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_add4128996",
@@ -6138,7 +6555,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_3940124a3e",
@@ -6160,7 +6578,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_598db36122",
@@ -6182,7 +6601,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_204e078f1f",
@@ -6204,7 +6624,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_4c0bc7e301",
@@ -6226,7 +6647,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_7545134661",
@@ -6248,7 +6670,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_ed6881904e",
@@ -6270,7 +6693,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_879e5d185d",
@@ -6292,7 +6716,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_f82af685ee",
@@ -6314,7 +6739,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_908df788a7",
@@ -6336,7 +6762,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_ca79dc4570",
@@ -6358,7 +6785,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_a607ca681e",
@@ -6380,7 +6808,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_9fbf9be222",
@@ -6402,7 +6831,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_15e1bfc29c",
@@ -6424,7 +6854,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_5e2a78f5c5",
@@ -6446,7 +6877,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_c4aec311e9",
@@ -6468,7 +6900,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_a83a9527d5",
@@ -6490,7 +6923,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_bb7aa02956",
@@ -6512,7 +6946,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_3130e09858",
@@ -6534,7 +6969,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_2265edcf74",
@@ -6556,7 +6992,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": true,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_abd7c26d27",
@@ -6578,7 +7015,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_c823fee790",
@@ -6600,7 +7038,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": true,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_807094675b",
@@ -6622,7 +7061,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_72333d9571",
@@ -6644,7 +7084,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_079ee32e3d",
@@ -6666,7 +7107,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_afe8d60cab",
@@ -6688,7 +7130,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_17368ddabd",
@@ -6710,7 +7153,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": true,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_7770af865b",
@@ -6732,7 +7176,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_0b2de0599b",
@@ -6754,7 +7199,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_8fd700a0a5",
@@ -6776,7 +7222,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_2e793f4304",
@@ -6798,7 +7245,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_4521aa9acc",
@@ -6820,7 +7268,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_65b2c2a3e8",
@@ -6842,7 +7291,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_4b995709a8",
@@ -6864,7 +7314,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_accf44ef47",
@@ -6886,7 +7337,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_4c1df0e676",
@@ -6908,7 +7360,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_128b8ba0aa",
@@ -6930,7 +7383,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_cde6a4e91d",
@@ -6952,7 +7406,31 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
+    },
+    {
+      "id": "ev_99cb50a04c",
+      "area": "kanto",
+      "title": "とびラーによる建築ツアー",
+      "url": "https://tobikan.jp/learn/architecturaltour.html",
+      "source": "tobikan.jp（自動発見）",
+      "category": "建築・見学会",
+      "startDate": "2027-01-23",
+      "endDate": "2027-01-23",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "東京都美術館の建物その（詳細会場は公式確認）",
+      "desc": "2027/1/23 (土) 2027/1/23 (土) 事前申込制 東京都美術館の建物そのものを楽しんでいただくツアーです。",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2026-12-28"
     },
     {
       "id": "ev_fb46ea01c8",
@@ -6974,7 +7452,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_176e24a089",
@@ -6996,7 +7475,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_1338c328d9",
@@ -7011,14 +7491,38 @@
       "deadline": "",
       "venue": "奥州市牛の博物館",
       "desc": "岩手県南地方に伝わる稲作にまつわる祭礼や信仰を紹介。",
-      "img": "https://ms-cache.walkerplus.com/walkertouch/wtd/event/18/l/594218.jpg",
+      "img": "",
       "imgVer": 8,
       "isRec": false,
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
+    },
+    {
+      "id": "ev_02725c3d42",
+      "area": "kanto",
+      "title": "郷土の企画展「稲作の信仰 ー神々と暮らすー」",
+      "url": "https://www.city.oshu.iwate.jp/section/ushi/",
+      "source": "ウォーカープラス岩手3月",
+      "category": "建築・見学会",
+      "startDate": "2027-01-23",
+      "endDate": "2027-03-22",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "奥州市牛の博物館",
+      "desc": "かつて稲作に関する農耕儀礼は、旧暦に基づいて行われていた。しかし、新暦の普及や品種改良、農業技術の進歩によって田植えや収穫の時期が早まり…",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_24f8fd0d33",
@@ -7040,7 +7544,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_093af80695",
@@ -7062,7 +7567,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_65b904d3f4",
@@ -7084,7 +7590,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_8ee821aa7c",
@@ -7106,7 +7613,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_f7cd5000ff",
@@ -7128,7 +7636,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_08709eb2ef",
@@ -7150,7 +7659,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_1d42452cb9",
@@ -7172,7 +7682,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_82f25104e8",
@@ -7194,7 +7705,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_f4dc48cd14",
@@ -7216,7 +7728,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_ca43e93e41",
@@ -7238,7 +7751,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_03abf019a1",
@@ -7260,7 +7774,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_f1ae121294",
@@ -7282,7 +7797,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": "2026-12-24"
+      "pubDate": "2026-12-24",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_a79ce1ca11",
@@ -7304,7 +7820,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_8ce0cafc58",
@@ -7326,7 +7843,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_db7454ea52",
@@ -7348,7 +7866,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_22f6d34c2a",
@@ -7370,7 +7889,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_554e78444c",
@@ -7392,7 +7912,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_70dca9e60c",
@@ -7414,7 +7935,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_c759c5ee5f",
@@ -7436,7 +7958,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_6653015316",
@@ -7451,14 +7974,15 @@
       "deadline": "",
       "venue": "秋田市",
       "desc": "大人向け 季節の催し",
-      "img": "",
+      "img": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wj-HS9E1snVdKqezDj98lru2cl69DHc1lLg-XVadPlY0P18ZuNrhxK1W6LgLUC_SMJD5BXhOxDDBqHWvXX2y-uBY932MTdMq_C5A7N9TRIXqzCAjlFUmR_aH-yNYtiaz5xbtLTJf_48Gp4f=s4800-w400",
       "imgVer": 8,
       "isRec": false,
       "recReason": "",
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_b42b1cb770",
@@ -7480,7 +8004,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_bf93d17b53",
@@ -7502,7 +8027,31 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
+    },
+    {
+      "id": "ev_c61bdb36a0",
+      "area": "kanto",
+      "title": "東京都美術館開館100周年記念 オルセー美術館所蔵 いまを生きる歓び 記念講演会",
+      "url": "https://tobikan.jp/exhibition/2026_orsay.html",
+      "source": "tobikan.jp（自動発見）",
+      "category": "建築・見学会",
+      "startDate": "2027-02-06",
+      "endDate": "2027-02-06",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "東京都美術館開館100（詳細会場は公式確認）",
+      "desc": "2027/2/6 (土) 2027/2/6 (土) 事前申込制 「オルセー美術館所蔵 いまを生きる歓び」の開催を記念して、東京都美術館館長で…",
+      "img": "https://tobikan.jp/media/img/poster/2026_orsay.jpg",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2026-12-28"
     },
     {
       "id": "ev_a8316b0892",
@@ -7524,7 +8073,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_72aad81b03",
@@ -7546,7 +8096,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_e4eef70c2d",
@@ -7568,7 +8119,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_295e0963a1",
@@ -7590,7 +8142,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_e41266aebf",
@@ -7612,7 +8165,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_dd26f6f677",
@@ -7634,7 +8188,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_12d495cf0c",
@@ -7656,7 +8211,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": true,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_584bf22f7e",
@@ -7678,7 +8234,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_22808534c9",
@@ -7700,7 +8257,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_6758a2f675",
@@ -7722,7 +8280,31 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
+    },
+    {
+      "id": "ev_836f74b058",
+      "area": "kanto",
+      "title": "日本最大級のクラシックカー祭典「ノスタルジック２デイズ 2027」、2月20・21日にパシフィコ横浜で開催…整備士を目指す学生は入場無料に",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9MU3NyNWtuMGxoQkhlU2JVdnZJbDZJdTBsNzBRaW5mRVRKTWcwN3F5dlJhZmxOcmJQNjRld0g5T1hkbUMzZ1JqVWw5clhJdFdaTDdiX2FOYlRxajhRUW9adU5n?oc=5",
+      "source": "CAR CARE PLUS",
+      "category": "車・バイク・レース",
+      "startDate": "2027-02-20",
+      "endDate": "2027-02-20",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "パシフィコ横浜（横浜市西区）",
+      "desc": "日本最大級のクラシックカー祭典「ノスタルジック２デイズ 2027」、2月20・21日にパシフィコ横浜で開催…整備士を目指す学生は入場無料に CAR CARE…",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "2026-12-28",
+      "firstSeen": "2026-12-28"
     },
     {
       "id": "ev_ede45038cf",
@@ -7744,7 +8326,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_a17e5f084b",
@@ -7766,7 +8349,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": true,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_9bdde45b77",
@@ -7788,7 +8372,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_cf9f4f851f",
@@ -7810,7 +8395,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_66b88a0639",
@@ -7832,7 +8418,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_485f17d2ba",
@@ -7854,7 +8441,54 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
+    },
+    {
+      "id": "ev_47a01d72b9",
+      "area": "kanto",
+      "title": "日本初上陸！東京の夜空を彩る「100％ドラえもん＆フレンズ ドローンショー」が3月7日、8日に開催決定",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBzSkhJdm9ZU1QwU2lPS3dBR1NFMnFJMkRMSlJaTEtRRl9VSzZsOWVLUlU4YjNNb0IwUDJEUUZIRVJhdGkzMVh1TlItY2NkV3JDaDZoY0hn0gFbQVVfeXFMUGFuSkUzQllnWkVGSDNoUUxvSG1xRk1lQnlrakZTdWRJWU0zak1uQmNtWGpORTZwUVRiVDFGTmxFWGFQYWdWWUkwTVI3Ql9Zbm1BSjBxVXNlMXdhbw?oc=5",
+      "source": "ウォーカープラス",
+      "category": "撮影・写真",
+      "startDate": "2027-03-07",
+      "endDate": "2027-03-07",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "会場は公式ページ参照",
+      "desc": "日本初上陸！東京の夜空を彩る「100％ドラえもん＆フレンズ ドローンショー」が3月7日、8日に開催決定 ウォーカープラス",
+      "img": "",
+      "imgVer": 8,
+      "isRec": true,
+      "recReason": "注目のドローンショー開催機会",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "2026-12-07",
+      "firstSeen": "2026-12-28"
+    },
+    {
+      "id": "ev_21ca02a02c",
+      "area": "kanto",
+      "title": "とびラーによる建築ツアー",
+      "url": "https://tobikan.jp/learn/architecturaltour.html",
+      "source": "tobikan.jp（自動発見）",
+      "category": "建築・見学会",
+      "startDate": "2027-03-13",
+      "endDate": "2027-03-13",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "東京都美術館の建物その（詳細会場は公式確認）",
+      "desc": "2027/3/13 (土) 2027/3/13 (土) 事前申込制 東京都美術館の建物そのものを楽しんでいただくツアーです。",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2026-12-28"
     },
     {
       "id": "ev_d256078740",
@@ -7876,7 +8510,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_485f17d2ba",
@@ -7898,7 +8533,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_d56e4a75a9",
@@ -7920,7 +8556,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_d216cacff8",
@@ -7942,7 +8579,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_21b4f6fd68",
@@ -7964,7 +8602,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_ec6fc51de4",
@@ -7986,7 +8625,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_6ef94b475c",
@@ -8008,7 +8648,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": true,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_a9e770c10a",
@@ -8030,7 +8671,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": "2026-11-12"
+      "pubDate": "2026-11-12",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_99a3184e6d",
@@ -8052,7 +8694,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": "2026-12-26"
+      "pubDate": "2026-12-26",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_88a58ac334",
@@ -8074,7 +8717,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_7f1508791e",
@@ -8096,7 +8740,8 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "ev_f32ab03387",
@@ -8118,12 +8763,13 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": true,
-      "pubDate": ""
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
     }
   ],
   "validation": {
-    "checked": 384,
-    "kept": 369,
+    "checked": 395,
+    "kept": 381,
     "dropped": [
       {
         "title": "AutoExeロードスターND-07展示｜12月25～28日 関東マツダ深川店",
@@ -8135,10 +8781,6 @@
       },
       {
         "title": "蔵王樹氷まつり2027",
-        "reason": "明示年2027>開催年2026"
-      },
-      {
-        "title": "2027 地だこ・ふぐ祭り（大原漁港 港の朝市）",
         "reason": "明示年2027>開催年2026"
       },
       {
@@ -8187,11 +8829,18 @@
       }
     ],
     "repaired": [],
-    "venuePlaceholder": 83,
+    "venuePlaceholder": 89,
     "pastKept": 19,
-    "futureKept": 350
+    "futureKept": 362
   },
-  "discoveredSources": [],
+  "discoveredSources": [
+    {
+      "area": "auto",
+      "source": "tobikan.jp（自動発見）",
+      "url": "https://tobikan.jp/event/",
+      "defaultCat": ""
+    }
+  ],
   "triedDomains": {
     "nepconjapan.jp": "2026-12-26",
     "oosaki-hachiman.or.jp": "2026-12-26",
@@ -8248,6 +8897,14 @@
     "malios.co.jp": "2026-12-28",
     "scrapmagazine.com": "2026-12-28",
     "tsutetsu.com": "2026-12-28",
-    "city.aomori.aomori.jp": "2026-12-28"
+    "city.aomori.aomori.jp": "2026-12-28",
+    "tokyo.timburtonexhibition.com": "2026-12-28",
+    "tobikan.jp": "2026-12-28",
+    "nazoad.com": "2026-12-28",
+    "global.toyota": "2026-12-28",
+    "tutankhamen.jp": "2026-12-28",
+    "stbl-fruit-farm.jp": "2026-12-28",
+    "aquaignis-sendai.jp": "2026-12-28",
+    "niitaka-plus.com": "2026-12-28"
   }
 }
