@@ -1,7 +1,7 @@
 {
-  "lastUpdated": "2026/12/28 15:13",
-  "count": 381,
-  "newCount": 11,
+  "lastUpdated": "2026/12/29 06:44",
+  "count": 390,
+  "newCount": 20,
   "events": [
     {
       "id": "ev_475fbf6715",
@@ -5225,6 +5225,29 @@
       "firstSeen": "2026-12-20"
     },
     {
+      "id": "ev_2f18e2eaf0",
+      "area": "kanto",
+      "title": "エビスサーキット 新春走り初め2027｜1月2・3日 グリップ・ドリフト走行",
+      "url": "https://careventnavi.jp/ebisu-new-year-trackday-20270102/",
+      "source": "Car Event NAVI福島",
+      "category": "車・バイク・レース",
+      "startDate": "2027-01-02",
+      "endDate": "2027-01-02",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "エビスサーキット（福島県二本松市）",
+      "desc": "1月2日〜1月3日 福島県 📍 福島県・二本松市 2027年1月2・3日、福島県二本松市のエビスサーキットで新春走り初め。",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "id": "ev_6e98491524",
       "area": "kanto",
       "title": "ニューイヤーフェスティバル2027",
@@ -5681,7 +5704,7 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": "2026-12-26",
+      "pubDate": "2026-12-29",
       "firstSeen": "2026-12-20"
     },
     {
@@ -6189,6 +6212,29 @@
       "isOfficial": false,
       "pubDate": "",
       "firstSeen": "2026-12-20"
+    },
+    {
+      "id": "ev_2abbea0dec",
+      "area": "kanto",
+      "title": "[2027]山形市&鶴岡市で\"どんがら汁\"販売！庄内の冬の味覚 寒鱈汁・あんこう鍋を味わう鍋まつりが1月10日(日)から開催。12月より公式通販でも販売開始【庄内観光物産館】 | 株式会社 庄交コーポレーションのプレスリリース",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE16VEM1Tk9wYzM3RE1JWHprTUg2TUUzSGlKVXNiZzRpZHEzbDc1OGhnaU1DaE1CTGVfSkkxSmR4SWtWSVIxb28yZThSdlFkM1l2eHpESkhYQjNPZ0lSWnJQbjhFU1JkSXNicS1z?oc=5",
+      "source": "PR TIMES",
+      "category": "祭り・伝統",
+      "startDate": "2027-01-10",
+      "endDate": "2027-01-10",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "会場は公式ページ参照",
+      "desc": "[2027]山形市&鶴岡市で\"どんがら汁\"販売！庄内の冬の味覚 寒鱈汁・あんこう鍋を味わう鍋まつりが1月10日(日)から開催。",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "2026-12-28",
+      "firstSeen": "2026-12-29"
     },
     {
       "id": "ev_a3bf4cf9f0",
@@ -6835,6 +6881,29 @@
       "firstSeen": "2026-12-20"
     },
     {
+      "id": "ev_8c793dfc0a",
+      "area": "kanto",
+      "title": "FLUKE 新春平日フリー走行会｜2027年1月12日 日光サーキット",
+      "url": "https://careventnavi.jp/fluke-weekday-free-drift-20270112/",
+      "source": "Car Event NAVI栃木",
+      "category": "車・バイク・レース",
+      "startDate": "2027-01-12",
+      "endDate": "2027-01-12",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "栃木県（詳細会場は公式確認）",
+      "desc": "1月12日 栃木県 📍 栃木県・宇都宮市 2027年1月12日、日光サーキットでFLUKEの新春平日フリー走行会。",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "id": "ev_15e1bfc29c",
       "area": "kanto",
       "title": "ズミー走2027｜1月12日 筑波サーキットTC2000・平日タイムアタック",
@@ -7019,6 +7088,29 @@
       "firstSeen": "2026-12-20"
     },
     {
+      "id": "ev_9a77f93eda",
+      "area": "kanto",
+      "title": "NoLimit 筑波TC1000練習走行会｜2027年1月15日",
+      "url": "https://careventnavi.jp/nolimit-tc1000-practice-20270115/",
+      "source": "Car Event NAVI茨城",
+      "category": "車・バイク・レース",
+      "startDate": "2027-01-15",
+      "endDate": "2027-01-15",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "茨城県（詳細会場は公式確認）",
+      "desc": "1月15日 茨城県 📍 茨城県・下妻市 2027年1月15日、筑波サーキット コース1000でNoLimit練習走行会。",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "id": "ev_c823fee790",
       "area": "kanto",
       "title": "TOKYO AUTO SALON 2027（東京オートサロン）",
@@ -7086,6 +7178,29 @@
       "isOfficial": false,
       "pubDate": "",
       "firstSeen": "2026-12-20"
+    },
+    {
+      "id": "ev_c1a1270184",
+      "area": "kanto",
+      "title": "R-Community-Base レディースデイ the 2nd｜1月16日 栃木・矢板でホンダオーナー交流会",
+      "url": "https://careventnavi.jp/r-community-base-ladies-day-yaita-20270116/",
+      "source": "Car Event NAVI栃木",
+      "category": "車・バイク・レース",
+      "startDate": "2027-01-16",
+      "endDate": "2027-01-16",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "栃木県（詳細会場は公式確認）",
+      "desc": "大人向けイベント 1月16日 栃木県 📍 栃木県・矢板市 2027年1月16日、矢板市R-Community-Baseでホンダ車好きの女性向け交流会。",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2026-12-29"
     },
     {
       "id": "ev_079ee32e3d",
@@ -7226,6 +7341,29 @@
       "firstSeen": "2026-12-20"
     },
     {
+      "id": "ev_e808488892",
+      "area": "kanto",
+      "title": "習志野市消防ふれあい広場｜1月16日 中央消防署で消防車展示・はしご車体験",
+      "url": "https://careventnavi.jp/narashino-fire-open-day-central-20270116/",
+      "source": "Car Event NAVI千葉",
+      "category": "車・バイク・レース",
+      "startDate": "2027-01-16",
+      "endDate": "2027-01-16",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "千葉県（詳細会場は公式確認）",
+      "desc": "子供向けイベント 1月16日 千葉県 📍 千葉県・習志野市 2027年1月16日、習志野市中央消防署で消防ふれあい広場。",
+      "img": "https://careventnavi.jp/wp-content/uploads/2026/12/cen0315-central.jpg",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "id": "ev_2e793f4304",
       "area": "kanto",
       "title": "はたらくクルマ大集合！2027｜1月17日 高崎市でショベルカー運転体験",
@@ -7270,6 +7408,29 @@
       "isOfficial": false,
       "pubDate": "",
       "firstSeen": "2026-12-20"
+    },
+    {
+      "id": "ev_c9669cb0a8",
+      "area": "kanto",
+      "title": "イオン横浜新吉田 防災イベント2027｜1月17日 消防車展示・乗車体験",
+      "url": "https://careventnavi.jp/yokohama-shinyoshida-bousai-20270117/",
+      "source": "Car Event NAVI神奈川",
+      "category": "車・バイク・レース",
+      "startDate": "2027-01-17",
+      "endDate": "2027-01-17",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "神奈川県（詳細会場は公式確認）",
+      "desc": "子供向けイベント 1月17日 神奈川県 📍 神奈川県・横浜市 2027年1月17日、イオン横浜新吉田店で消防車展示・乗車体験とこども用防火服体験などの防災イベント。",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2026-12-29"
     },
     {
       "id": "ev_65b2c2a3e8",
@@ -7514,7 +7675,7 @@
       "deadline": "",
       "venue": "奥州市牛の博物館",
       "desc": "かつて稲作に関する農耕儀礼は、旧暦に基づいて行われていた。しかし、新暦の普及や品種改良、農業技術の進歩によって田植えや収穫の時期が早まり…",
-      "img": "",
+      "img": "https://ms-cache.walkerplus.com/walkertouch/wtd/event/18/l/594218.jpg",
       "imgVer": 8,
       "isRec": false,
       "recReason": "",
@@ -7985,6 +8146,29 @@
       "firstSeen": "2026-12-20"
     },
     {
+      "id": "ev_80967836b5",
+      "area": "miyagi",
+      "title": "若きクリエーター展＆職業体験フェスタ2027",
+      "url": "https://www.sca.ac.jp/information/sendai_syokutai/index.php",
+      "source": "夢メッセみやぎ公式2027-02",
+      "category": "祭り・伝統",
+      "startDate": "2027-02-05",
+      "endDate": "2027-02-06",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "| 本館展示場BC 時間 | 5日（金）12：00～16：30 6日（土）1",
+      "desc": "開催日 2027.02.05〜2027.02.06 会場 | 本館展示場BC 時間 | 5日（金）12：00～16：30 6日（土）11：00～16：30 内容…",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": true,
+      "pubDate": "",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "id": "ev_b42b1cb770",
       "area": "miyagi",
       "title": "企画展「紅花の道ー村田のひなまつりー」 '27.2.6(土)~3.28(日)",
@@ -8075,6 +8259,29 @@
       "isOfficial": false,
       "pubDate": "",
       "firstSeen": "2026-12-20"
+    },
+    {
+      "id": "ev_061f3c5ac6",
+      "area": "kanto",
+      "title": "「儒烏風亭らでん」2027年2月7日に東京国立博物館にてトークショー開催決定！",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5TWjRNd1BhNXVIbVZfTk4xX0swZTY3SWhZbkI4eDhybDl5TW9LTkItUVFZc2J0cmF5Y04wckExZjJRRzRkcWZwLWxOMUc3cVlnNkl3aVd5ZVNIaUgzVnU3cXlPS0c?oc=5",
+      "source": "ホロライブ公式",
+      "category": "建築・見学会",
+      "startDate": "2027-02-07",
+      "endDate": "2027-02-07",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "会場は公式ページ参照",
+      "desc": "「儒烏風亭らでん」2027年2月7日に東京国立博物館にてトークショー開催決定！ ホロライブ公式",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": true,
+      "pubDate": "2026-12-28",
+      "firstSeen": "2026-12-29"
     },
     {
       "id": "ev_72aad81b03",
@@ -8284,6 +8491,29 @@
       "firstSeen": "2026-12-20"
     },
     {
+      "id": "ev_96c90f1838",
+      "area": "miyagi",
+      "title": "AJ東北＆南海部品仙台店 バイクフェスタ2027 in 夢メッセみやぎ",
+      "url": "https://www.bikefesta-miyagi.com/",
+      "source": "夢メッセみやぎ公式2027-02",
+      "category": "車・バイク・レース",
+      "startDate": "2027-02-20",
+      "endDate": "2027-02-21",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "| 本館展示場AB 時間 | 20日（土）10：00～17：00 21日（日",
+      "desc": "開催日 2027.02.20〜2027.02.21 会場 | 本館展示場AB 時間 | 20日（土）10：00～17：00 21日（日） 9：00～15：00…",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": true,
+      "pubDate": "",
+      "firstSeen": "2026-12-29"
+    },
+    {
       "id": "ev_836f74b058",
       "area": "kanto",
       "title": "日本最大級のクラシックカー祭典「ノスタルジック２デイズ 2027」、2月20・21日にパシフィコ横浜で開催…整備士を目指す学生は入場無料に",
@@ -8443,29 +8673,6 @@
       "isOfficial": false,
       "pubDate": "",
       "firstSeen": "2026-12-20"
-    },
-    {
-      "id": "ev_47a01d72b9",
-      "area": "kanto",
-      "title": "日本初上陸！東京の夜空を彩る「100％ドラえもん＆フレンズ ドローンショー」が3月7日、8日に開催決定",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBzSkhJdm9ZU1QwU2lPS3dBR1NFMnFJMkRMSlJaTEtRRl9VSzZsOWVLUlU4YjNNb0IwUDJEUUZIRVJhdGkzMVh1TlItY2NkV3JDaDZoY0hn0gFbQVVfeXFMUGFuSkUzQllnWkVGSDNoUUxvSG1xRk1lQnlrakZTdWRJWU0zak1uQmNtWGpORTZwUVRiVDFGTmxFWGFQYWdWWUkwTVI3Ql9Zbm1BSjBxVXNlMXdhbw?oc=5",
-      "source": "ウォーカープラス",
-      "category": "撮影・写真",
-      "startDate": "2027-03-07",
-      "endDate": "2027-03-07",
-      "time": "時間は公式参照",
-      "deadline": "",
-      "venue": "会場は公式ページ参照",
-      "desc": "日本初上陸！東京の夜空を彩る「100％ドラえもん＆フレンズ ドローンショー」が3月7日、8日に開催決定 ウォーカープラス",
-      "img": "",
-      "imgVer": 8,
-      "isRec": true,
-      "recReason": "注目のドローンショー開催機会",
-      "isIllumOnly": false,
-      "isTentative": false,
-      "isOfficial": false,
-      "pubDate": "2026-12-07",
-      "firstSeen": "2026-12-28"
     },
     {
       "id": "ev_21ca02a02c",
@@ -8675,18 +8882,18 @@
       "firstSeen": "2026-12-20"
     },
     {
-      "id": "ev_99a3184e6d",
+      "id": "ev_3c6fc09b9e",
       "area": "kanto",
-      "title": "東北絆まつり来年は福島市で開催 5月22日～23日 青森から中型ねぶた1台が出陣",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5ncmNzTUFrSElRNmdlX2pMRVJ0OS1JQ000SFpJcjVnV3dicXB5Z2Q4UlNlYzItbmFzNUhaR2tONEFET2IyV3YxcUIxV0I4UWVmZFZsUi1DY05fZXRKUXN4dnZHVEJqSmJBSU5XaElPWE1TZ3hFWjR0TjYyS01NRGs?oc=5",
-      "source": "日テレNEWS NNN",
+      "title": "東北絆まつり２０２７ 福島市で５月２２・２３日開催",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE96RUZIZmZ5ZDdtYnlSTTdVTTNzZ3RCTVhEcU1acTBaX3pDRTNOMXhaZm42elBPNmNJbEx2WnpodzVKWGtaR29maGxZRkRZbFdydWVvTlNJRQ?oc=5",
+      "source": "IAT岩手朝日テレビ",
       "category": "祭り・伝統",
       "startDate": "2027-05-22",
-      "endDate": "2027-05-23",
+      "endDate": "2027-05-22",
       "time": "時間は公式参照",
       "deadline": "",
       "venue": "会場は公式ページ参照",
-      "desc": "東北絆まつり来年は福島市で開催 5月22日～23日 青森から中型ねぶた1台が出陣 日テレNEWS NNN",
+      "desc": "東北絆まつり２０２７ 福島市で５月２２・２３日開催 IAT岩手朝日テレビ",
       "img": "",
       "imgVer": 8,
       "isRec": false,
@@ -8694,7 +8901,7 @@
       "isIllumOnly": false,
       "isTentative": false,
       "isOfficial": false,
-      "pubDate": "2026-12-26",
+      "pubDate": "2026-12-24",
       "firstSeen": "2026-12-20"
     },
     {
@@ -8768,8 +8975,8 @@
     }
   ],
   "validation": {
-    "checked": 395,
-    "kept": 381,
+    "checked": 405,
+    "kept": 390,
     "dropped": [
       {
         "title": "AutoExeロードスターND-07展示｜12月25～28日 関東マツダ深川店",
@@ -8808,6 +9015,10 @@
         "reason": "販売店主催の小規模イベント"
       },
       {
+        "title": "クロストレック tbの実車展示｜1月23・24日 富士スバル 太田店",
+        "reason": "販売店主催の小規模イベント"
+      },
+      {
         "title": "デリカフェスタ｜1月23・24日 仙台泉加茂でデリカD:5カスタム車を展示",
         "reason": "販売店主催の小規模イベント"
       },
@@ -8829,9 +9040,9 @@
       }
     ],
     "repaired": [],
-    "venuePlaceholder": 89,
+    "venuePlaceholder": 95,
     "pastKept": 19,
-    "futureKept": 362
+    "futureKept": 371
   },
   "discoveredSources": [
     {
@@ -8905,6 +9116,14 @@
     "tutankhamen.jp": "2026-12-28",
     "stbl-fruit-farm.jp": "2026-12-28",
     "aquaignis-sendai.jp": "2026-12-28",
-    "niitaka-plus.com": "2026-12-28"
+    "niitaka-plus.com": "2026-12-28",
+    "onagawa-matsuri.jp": "2026-12-29",
+    "odaka6014.jp": "2026-12-29",
+    "fks-ab.co.jp": "2026-12-29",
+    "town.koori.fukushima.jp": "2026-12-29",
+    "r.goope.jp": "2026-12-29",
+    "higashine-shikisai.com": "2026-12-29",
+    "city.tsuruoka.lg.jp": "2026-12-29",
+    "sakata-kankou.com": "2026-12-29"
   }
 }
