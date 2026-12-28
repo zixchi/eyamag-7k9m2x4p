@@ -20,6 +20,8 @@ except ImportError:
 JST = datetime.timezone(datetime.timedelta(hours=9))
 EVENTS_FILE = "events.json"
 IMG_CACHE_VER = 8  # 一覧カード画像を捨てない版（imgVer無し=新規収集は保持）
+NEW_DAYS = 7  # firstSeenからこの日数未満（発見日含め7日間）を「新着」とする
+FIRST_SEEN_SEED_DAYS_AGO = 8  # 初回導入時、既存イベントはこの日数前の日付でシードし新着にしない
 
 PATROL_TARGETS = [
     # --- 宮城・仙台 ---
@@ -1070,6 +1072,15 @@ def is_removed_seed(title):
     nt = norm_title_for_dedup(title)
     return any(nt.startswith(norm_title_for_dedup(t)[:18]) for t in REMOVED_SEED_TITLES)
 
+def valid_ymd(s):
+    """YYYY-MM-DDとして妥当ならその文字列、そうでなければ空文字。"""
+    s = str(s or "").strip()
+    try:
+        return datetime.date.fromisoformat(s).isoformat()
+    except Exception:
+        return ""
+
+
 def normalize_event(raw):
     title = clean_text(raw.get("title", ""))
     if is_removed_seed(title):
@@ -1162,6 +1173,7 @@ def normalize_event(raw):
         "isTentative": is_tentative,
         "isOfficial": bool(raw.get("isOfficial")) or ("公式" in source),
         "pubDate": clean_text(raw.get("pubDate") or ""),
+        "firstSeen": valid_ymd(raw.get("firstSeen")),
     }
     if area == "kanto" and not is_kanto_hobby_match(ev):
         return None
@@ -1290,6 +1302,9 @@ def merge_two_events(existing, incoming):
         merged["deadline"] = secondary["deadline"]
     if venue_quality(secondary.get("venue")) > venue_quality(merged.get("venue")):
         merged["venue"] = secondary["venue"]
+    # 新着判定用: どちらか古い方のfirstSeenを引き継ぐ（再収集で新着に戻さない）
+    seen_dates = [d for d in (valid_ymd(existing.get("firstSeen")), valid_ymd(incoming.get("firstSeen"))) if d]
+    merged["firstSeen"] = min(seen_dates) if seen_dates else ""
     return merged
 
 
@@ -1891,6 +1906,85 @@ def is_small_dealer_event(ev):
     return False
 
 
+def event_identity_keys(ev):
+    """firstSeen引き継ぎ用の安定キー群（正規化タイトル+開始日 / URL+開始日 / id）。"""
+    keys = []
+    nt = norm_title_for_dedup(ev.get("title", ""))
+    sd = str(ev.get("startDate", ""))
+    if nt and sd:
+        keys.append(f"t|{ev.get('area','')}|{nt}|{sd}")
+    url = str(ev.get("url", "")).split("?")[0].rstrip("/")
+    if url and sd:
+        keys.append(f"u|{url}|{sd}")
+    if ev.get("id"):
+        keys.append(f"i|{ev['id']}")
+    return keys
+
+
+def assign_first_seen(final_list, prev_events, today_dt):
+    """各イベントに firstSeen（初回掲載日 YYYY-MM-DD）を付ける。
+
+    - 前回events.jsonに同じイベント（安定キー一致、または is_same_event の
+      あいまい一致）があれば、その firstSeen を引き継ぐ。
+    - 前回データに firstSeen がまだ無い初回導入時は、既存イベントを
+      FIRST_SEEN_SEED_DAYS_AGO 日前でシードして全件新着にしない。
+      前回に無かったものだけ当日＝新着になる。
+    - 以降、前回に無いものは当日＝新着。
+    戻り値: (新着件数, 引き継ぎ件数, シード件数)
+    """
+    today_str = today_dt.isoformat()
+    seed_str = (today_dt - datetime.timedelta(days=FIRST_SEEN_SEED_DAYS_AGO)).isoformat()
+    prev_has_first_seen = any(valid_ymd(e.get("firstSeen")) for e in prev_events)
+
+    prev_by_key = {}
+    prev_norm = []
+    for raw in prev_events:
+        ev = normalize_event(raw)
+        if not ev:
+            continue
+        ev["firstSeen"] = valid_ymd(raw.get("firstSeen"))
+        prev_norm.append(ev)
+        for k in event_identity_keys(ev):
+            prev_by_key.setdefault(k, ev)
+        # 生データ側のキー（タイトル表記が正規化で変わる場合の保険）
+        for k in event_identity_keys(raw):
+            prev_by_key.setdefault(k, ev)
+
+    carried = seeded = 0
+    for ev in final_list:
+        if valid_ymd(ev.get("firstSeen")):
+            carried += 1
+            continue
+        match = None
+        for k in event_identity_keys(ev):
+            if k in prev_by_key:
+                match = prev_by_key[k]
+                break
+        if match is None:
+            for prev in prev_norm:
+                if is_same_event(prev, ev):
+                    match = prev
+                    break
+        if match is not None:
+            if valid_ymd(match.get("firstSeen")):
+                ev["firstSeen"] = match["firstSeen"]
+                carried += 1
+            elif not prev_has_first_seen:
+                ev["firstSeen"] = seed_str
+                seeded += 1
+            else:
+                # 前回に居たのにfirstSeen欠落（途中導入等）は既存扱いでシード
+                ev["firstSeen"] = seed_str
+                seeded += 1
+        else:
+            ev["firstSeen"] = today_str
+    new_count = sum(
+        1 for e in final_list
+        if 0 <= (today_dt - datetime.date.fromisoformat(e["firstSeen"])).days < NEW_DAYS
+    )
+    return new_count, carried, seeded
+
+
 def validate_events(events, today_dt):
     """出力前の自動検証。過去記事を未来日程に混ぜないための最終関門。
     戻り値: (残すイベント, レポートdict)。疑わしいものは理由付きで落とすか修復し、
@@ -2179,6 +2273,8 @@ def main():
         dup_next30 = {}
 
     final_list, validation_report = validate_events(final_list, today_dt)
+    new_count, fs_carried, fs_seeded = assign_first_seen(final_list, prev_events, today_dt)
+    print(f"[NEW] 新着{new_count}件 / firstSeen引き継ぎ{fs_carried}件 / 既存シード{fs_seeded}件")
     final_list.sort(key=lambda x: (x.get("startDate", ""), x.get("title", "")))
     rec_total = sum(1 for e in final_list if e["isRec"])
     real_img_ok = sum(1 for e in final_list if e.get("img"))
@@ -2187,6 +2283,7 @@ def main():
     output = {
         "lastUpdated": now_jst().strftime("%Y/%m/%d %H:%M"),
         "count": len(final_list),
+        "newCount": new_count,
         "events": final_list,
         "validation": validation_report,
         "discoveredSources": discovered_sources,
@@ -2196,7 +2293,7 @@ def main():
         json.dump(output, f, ensure_ascii=False, indent=2)
 
     print(
-        f"保存完了: 全{len(final_list)}件 / 超おすすめ:{rec_total}件 "
+        f"保存完了: 全{len(final_list)}件 / 新着:{new_count}件 / 超おすすめ:{rec_total}件 "
         f"/ 個別実写:{real_img_ok}件 / ジャンルアイコン:{icon_fallback_cnt}件 "
         f"/ 全体重複除外:{len(shared_global_keys)}種 / 出典内重複除外:{len(shared_source_pairs)}種 "
         f"/ 直近30日重複:{len(dup_next30)}件 / 会場補完:{venue_filled}件 / 未補完:{ref_only_venues}件"

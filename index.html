@@ -415,6 +415,15 @@ const PASSCODE = 'Yamachi0103';
     color: #fff;
     white-space: nowrap;
   }
+  .new-badge {
+    font-size: 10.5px;
+    font-weight: bold;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #0284c7;
+    color: #fff;
+    white-space: nowrap;
+  }
   .tent-badge {
     font-size: 10px;
     font-weight: bold;
@@ -627,6 +636,7 @@ const PASSCODE = 'Yamachi0103';
     <div class="filter-panel" id="filter-panel">
       <div class="btn-group" id="cat-wrap"></div>
       <div class="btn-group">
+        <button class="btn btn-xs" id="btn-new" onclick="toggleNewOnly()">🆕 新着のみ (<span id="new-cnt">0</span>)</button>
         <button class="btn btn-xs rec-btn" id="btn-rec" onclick="toggleRec()">◎ やまっち超おすすめだけ (<span id="rec-cnt">0</span>)</button>
         <button class="btn btn-xs" id="btn-star" onclick="toggleStarOnly()">★ 気になるのみ</button>
         <button class="btn btn-xs" id="btn-past" onclick="togglePast()">過去日も表示 (<span id="past-cnt">0</span>)</button>
@@ -727,6 +737,7 @@ let appState = {
   area: 'miyagi',
   category: 'すべて',
   recOnly: false,
+  newOnly: false,
   starOnly: false,
   showPast: false,
   stars: JSON.parse(localStorage.getItem('ev_stars_gh') || '{}'),
@@ -744,11 +755,19 @@ function normSearch(s) {
     .replace(/[\u30a1-\u30f6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
 }
 
+const NEW_DAYS = 7; // firstSeen（初回掲載日）から発見日含め7日間を新着とする
+function isNewEvent(ev) {
+  if (!ev.firstSeen || !/^\d{4}-\d{2}-\d{2}$/.test(ev.firstSeen)) return false;
+  const age = diffDays(ev.firstSeen, appState.today);
+  return age >= 0 && age < NEW_DAYS;
+}
+
 function buildSearchBlob(ev) {
   const extra = [];
   if (ev.isIllumOnly) extra.push('イルミネーション イルミ ライトアップ 夜景');
   if (ev.isTentative) extra.push('未確定 例年想定 予定');
   if (ev.isRec) extra.push('超おすすめ おすすめ');
+  if (isNewEvent(ev)) extra.push('新着 new');
   return normSearch([
     ev.title, ev.venue, ev.desc, ev.category, ev.source,
     ev.recReason, ev.deadline, ev.time, ev.startDate, extra.join(' ')
@@ -849,6 +868,11 @@ function setArea(a) {
 function toggleMobileFilter() {
   document.getElementById('filter-panel').classList.toggle('open');
 }
+function toggleNewOnly() {
+  appState.newOnly = !appState.newOnly;
+  document.getElementById('btn-new').classList.toggle('active', appState.newOnly);
+  render();
+}
 function toggleRec() {
   appState.recOnly = !appState.recOnly;
   document.getElementById('btn-rec').classList.toggle('active', appState.recOnly);
@@ -867,10 +891,12 @@ function togglePast() {
 function clearFilters() {
   appState.category = 'すべて';
   appState.recOnly = false;
+  appState.newOnly = false;
   appState.starOnly = false;
   appState.showPast = false;
   document.getElementById('kw-input').value = '';
   document.getElementById('btn-rec').classList.remove('active');
+  document.getElementById('btn-new').classList.remove('active');
   document.getElementById('btn-star').classList.remove('active');
   document.getElementById('btn-past').classList.remove('active');
   renderCatButtons();
@@ -1059,8 +1085,9 @@ async function loadEvents(isManual) {
     appState.events = data.events || [];
     const miyagiCnt = appState.events.filter(e => e.area === 'miyagi').length;
     const kantoCnt  = appState.events.filter(e => e.area === 'kanto').length;
+    const newCnt = appState.events.filter(e => isNewEvent(e) && e.endDate >= appState.today).length;
     document.getElementById('meta-info').textContent =
-      `最終自動更新: ${data.lastUpdated || '不明'}（毎朝06:00巡回・全${appState.events.length}件：宮城${miyagiCnt} / 近隣・首都圏${kantoCnt}）`;
+      `最終自動更新: ${data.lastUpdated || '不明'}（毎朝06:00巡回・全${appState.events.length}件：宮城${miyagiCnt} / 近隣・首都圏${kantoCnt} / 🆕新着${newCnt}件）`;
     updateTodayShiftBadge();
     render();
   } catch (err) {
@@ -1172,6 +1199,7 @@ const imgInner = ev.img
         <div class="right-col">
           <div class="tag-row">
             <span class="cat-pill">${esc(ev.category)}</span>
+            ${isNewEvent(ev) && !isPast ? `<span class="new-badge" title="初回掲載: ${esc(ev.firstSeen)}">🆕 新着</span>` : ''}
             ${showRec ? '<span class="rec-badge">◎ やまっち超おすすめ</span>' : ''}
             ${isTent ? '<span class="tent-badge">日程未確定・例年想定</span>' : ''}
             ${ev.isIllumOnly ? '<span class="illum-note">撮影のついでにどうぞ</span>' : ''}
@@ -1205,10 +1233,12 @@ function render() {
   const areaList = appState.events.filter(e => e.area === appState.area);
 
   document.getElementById('past-cnt').textContent = areaList.filter(e => e.endDate < appState.today).length;
+  document.getElementById('new-cnt').textContent = areaList.filter(e => isNewEvent(e) && e.endDate >= appState.today).length;
   document.getElementById('rec-cnt').textContent = areaList.filter(e => e.isRec && !e.isIllumOnly && e.endDate >= appState.today && !appState.skips[e.id]).length;
 
   const sumTags = [];
   if (appState.category !== 'すべて') sumTags.push(appState.category);
+  if (appState.newOnly) sumTags.push('🆕新着');
   if (appState.recOnly) sumTags.push('超おすすめ');
   if (appState.starOnly) sumTags.push('★気になる');
   if (kw) sumTags.push('"' + kw + '"');
@@ -1218,6 +1248,7 @@ function render() {
     const isPast = ev.endDate < appState.today;
     if (!appState.showPast && isPast) return false;
     if (appState.category !== 'すべて' && ev.category !== appState.category) return false;
+    if (appState.newOnly && !isNewEvent(ev)) return false;
     if (appState.recOnly && (!ev.isRec || ev.isIllumOnly || isPast || appState.skips[ev.id])) return false;
     if (appState.starOnly && !appState.stars[ev.id]) return false;
     if (kw && !matchKeyword(ev, kw)) return false;
