@@ -1,7 +1,7 @@
 {
-  "lastUpdated": "2026/12/30 06:48",
-  "count": 403,
-  "newCount": 34,
+  "lastUpdated": "2026/12/31 08:47",
+  "count": 415,
+  "newCount": 45,
   "events": [
     {
       "id": "ev_475fbf6715",
@@ -591,7 +591,7 @@
       "deadline": "",
       "venue": "盛岡市",
       "desc": "展覧会・企画展 前回：2026年12月12日〜3月22日 盛岡市 岩手県 ・ 石川啄木記念館",
-      "img": "",
+      "img": "https://kyodoco.com/features/%E5%B1%95%E8%A6%A7%E4%BC%9A%E3%83%BB%E4%BC%81%E7%94%BB%E5%B1%95.webp",
       "imgVer": 8,
       "isRec": false,
       "recReason": "",
@@ -1108,6 +1108,29 @@
       "firstSeen": "2026-12-20"
     },
     {
+      "id": "ev_73ba711a98",
+      "area": "miyagi",
+      "title": "生きものたちと迎える楽しいお正月",
+      "url": "https://www.walkerplus.com/event/ar0204e629224/",
+      "source": "ウォーカープラス仙台12月",
+      "category": "祭り・伝統",
+      "startDate": "2026-12-26",
+      "endDate": "2027-01-11",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "宮城県（詳細会場は公式確認）",
+      "desc": "うみの杜謹賀新年 開催中 2026年12月26日(土)～2027年1月11日(月) 宮城県 仙台市宮城野区 仙台うみの杜水族館 フェスティバル…",
+      "img": "https://ms-cache.walkerplus.com/walkertouch/wtd/event/24/l/629224.jpg",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2026-12-31"
+    },
+    {
       "id": "ev_b04bf737ae",
       "area": "kanto",
       "title": "習志野市消防ふれあい広場｜12月26日 東消防署ではしご車に乗れる",
@@ -1235,7 +1258,7 @@
       "deadline": "",
       "venue": "仙台市青葉区",
       "desc": "年齢問わず 体験・ワークショップ・講座・季節の催し",
-      "img": "",
+      "img": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wg-IdC312eoJhY-4B0MXO_UPupXth8fMlYN_U4yvIJSza0pDCKnhtgXyFkz6LaimAcSA0kYqeC8eHVVSjLLVZmj9urgwgfbBTD8F3fubxYDIhjWEQngIwRLyWVswIvxTRDfTjCGEYQ8vaI=s4800-w400",
       "imgVer": 8,
       "isRec": false,
       "recReason": "",
@@ -3397,7 +3420,7 @@
       "deadline": "",
       "venue": "盛岡市",
       "desc": "大人向け 展覧会・企画展",
-      "img": "",
+      "img": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgNUdaslwm8MnrWYsRTovwEKvmn8ooqxL8dZIidEsJYEY19N8r-Ap2zuRJD4sNR1z66HwU-s-p91myoEfCoPCOm8Fk8mLq1ZVMAz3NgUzKiL4Iv_scD_f_k_xKTIxv1QjMuPn-S=s4800-w400",
       "imgVer": 8,
       "isRec": false,
       "recReason": "",
@@ -4075,6 +4098,75 @@
       "firstSeen": "2026-12-20"
     },
     {
+      "id": "ev_ebffa55b71",
+      "area": "kanto",
+      "title": "ダイハツ「デビきゃんばす」実車展示｜1月23・24日 SHIBUYA109渋谷で車内撮影体験",
+      "url": "https://careventnavi.jp/shibuya109-daihatsu-devi-canbus-20270123/",
+      "source": "Car Event NAVI東京",
+      "category": "車・バイク・レース",
+      "startDate": "2026-12-30",
+      "endDate": "2026-12-30",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "東京都（詳細会場は公式確認）",
+      "desc": "大人向けイベント 1月23日（開催日要確認） 東京都 📍 東京都・渋谷区 SHIBUYA109渋谷店の店頭イベントスペースで…",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2026-12-31"
+    },
+    {
+      "id": "ev_fcf0453069",
+      "area": "kanto",
+      "title": "中里郷土の森 冬の企画展「じっくり観察！ねりまの野鳥」",
+      "url": "https://kyodoco.com/events/%E6%9D%B1%E4%BA%AC%E9%83%BD/12%E6%9C%88/",
+      "source": "今日どこ東京12月",
+      "category": "建築・見学会",
+      "startDate": "2026-12-30",
+      "endDate": "2027-03-29",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "練馬区",
+      "desc": "年齢問わず 展覧会・企画展・体験・ワークショップ・講座",
+      "img": "https://img.kyodoco.com/86f0aaa164adfe278b02/0.webp",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2026-12-31"
+    },
+    {
+      "id": "ev_43698485fb",
+      "area": "kanto",
+      "title": "特別展「小笠原の船2026〜はじまりは、いつも船から〜」",
+      "url": "https://kyodoco.com/events/%E6%9D%B1%E4%BA%AC%E9%83%BD/12%E6%9C%88/",
+      "source": "今日どこ東京12月",
+      "category": "建築・見学会",
+      "startDate": "2026-12-30",
+      "endDate": "2027-03-30",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "小笠原村",
+      "desc": "年齢問わず 展覧会・企画展",
+      "img": "https://img.kyodoco.com/k-mu6tomy0-vrp3yp/0.jpg",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2026-12-31"
+    },
+    {
       "id": "ev_53bcb8d745",
       "area": "kanto",
       "title": "APPIワンダーランドパーティー・年越し花火",
@@ -4349,6 +4441,29 @@
       "isOfficial": false,
       "pubDate": "",
       "firstSeen": "2026-12-20"
+    },
+    {
+      "id": "ev_9ab1974a3d",
+      "area": "kanto",
+      "title": "【関東】2027年1月1日～3日｜お正月開催の無料イベント11選 獅子舞＆花火＆だるま市も",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9TUGZqd1dELVNPemR2NGlVZE9VYkJaMG5zTENZODhIYXV0czVPV0ktaXVuLUhmaU5fSG10NU9ZTnVXYXVPdkRyV1RmTDhnbzdmU1E?oc=5",
+      "source": "いこーよニュース",
+      "category": "祭り・伝統",
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-03",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "会場は公式ページ参照",
+      "desc": "【関東】2027年1月1日～3日｜お正月開催の無料イベント11選 獅子舞＆花火＆だるま市も いこーよニュース",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "2026-12-30",
+      "firstSeen": "2026-12-31"
     },
     {
       "id": "ev_43a75a39e7",
@@ -4823,7 +4938,7 @@
       "deadline": "",
       "venue": "山形市",
       "desc": "大人向け 展覧会・企画展",
-      "img": "",
+      "img": "https://img.kyodoco.com/f34ed52d99b2c4089d03/0.webp",
       "imgVer": 8,
       "isRec": false,
       "recReason": "",
@@ -5800,6 +5915,29 @@
       "firstSeen": "2026-12-20"
     },
     {
+      "id": "ev_54601a47fc",
+      "area": "kanto",
+      "title": "画像1 / 7＞日本初上陸！東京の夜空を彩る「100％ドラえもん＆フレンズ ドローンショー」が3月7日、8日に開催決定",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9iLU5CUVNrM2dabklhaU5MOWVFM1A4MXpsLXpyUzV4UlFPb1k4VXM4NXhGLWZGUUkzYzFId1dRRWdqNWIyRWtsMENjZW5zendJbEE0djJzS0hGSE92ekZIOWZYcm9SdGlFemMtWXRB?oc=5",
+      "source": "ウォーカープラス",
+      "category": "撮影・写真",
+      "startDate": "2027-01-07",
+      "endDate": "2027-01-07",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "会場は公式ページ参照",
+      "desc": "画像1 / 7＞日本初上陸！東京の夜空を彩る「100％ドラえもん＆フレンズ ドローンショー」が3月7日、8日に開催決定 ウォーカープラス",
+      "img": "",
+      "imgVer": 8,
+      "isRec": true,
+      "recReason": "注目のドローンショー開催機会",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "2026-12-29",
+      "firstSeen": "2026-12-31"
+    },
+    {
       "id": "ev_5b3381ac09",
       "area": "kanto",
       "title": "＜画像1 / 7＞NHK横浜で水中カメラの操作が体験できる！",
@@ -6511,6 +6649,29 @@
       "isOfficial": false,
       "pubDate": "",
       "firstSeen": "2026-12-20"
+    },
+    {
+      "id": "ev_9649d6343f",
+      "area": "kanto",
+      "title": "スマイルカーズ こどもフェスティバル2027｜1月10日 坂戸でスーパーカー乗車体験",
+      "url": "https://careventnavi.jp/smile-cars-kodomo-festival-sakado-20270110/",
+      "source": "Car Event NAVI埼玉",
+      "category": "車・バイク・レース",
+      "startDate": "2027-01-10",
+      "endDate": "2027-01-10",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "埼玉県（詳細会場は公式確認）",
+      "desc": "子供向けイベント 1月10日 埼玉県 📍 埼玉県・坂戸市 2027年1月10日、埼玉県坂戸市北峰183-2でスーパーカー乗車体験と実車にお絵描きする親子イベント。",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2026-12-31"
     },
     {
       "id": "ev_bb69402038",
@@ -7778,6 +7939,29 @@
       "firstSeen": "2026-12-20"
     },
     {
+      "id": "ev_d1c738afb4",
+      "area": "kanto",
+      "title": "くろかわ冬まつり2027｜1月23日 横手でスノーモービルそり体験",
+      "url": "https://careventnavi.jp/kurokawa-winter-festival-yokote-snowmobile-20270123/",
+      "source": "Car Event NAVI秋田",
+      "category": "祭り・伝統",
+      "startDate": "2027-01-23",
+      "endDate": "2027-01-23",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "会場は公式ページ参照",
+      "desc": "子供向けイベント 1月23日 秋田県 📍 秋田県・横手市 秋田県横手市の黒川地区交流センター・オアシス館で冬まつりが開かれます。",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2026-12-20"
+    },
+    {
       "id": "ev_99cb50a04c",
       "area": "kanto",
       "title": "とびラーによる建築ツアー",
@@ -7845,6 +8029,29 @@
       "isOfficial": false,
       "pubDate": "",
       "firstSeen": "2026-12-20"
+    },
+    {
+      "id": "ev_45128d55d7",
+      "area": "kanto",
+      "title": "成田空港の非公開エリアを巡るスペシャルバスツアー、1月23日・24日開催",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1aWTM3REE3WmtZM20zb2s5WUdiMkFFeklqZWgtV2RPeHR3RDB1VnpwRDZwekpOREdKZTlyZDdxSW5qYmlNMnRJWUUzSGw4dw?oc=5",
+      "source": "AIRLINE web",
+      "category": "航空・空港",
+      "startDate": "2027-01-23",
+      "endDate": "2027-01-23",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "会場は公式ページ参照",
+      "desc": "成田空港の非公開エリアを巡るスペシャルバスツアー、1月23日・24日開催 AIRLINE web",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "2026-12-15",
+      "firstSeen": "2026-12-31"
     },
     {
       "id": "ev_176e24a089",
@@ -8215,6 +8422,29 @@
       "firstSeen": "2026-12-20"
     },
     {
+      "id": "ev_70b2ddaec9",
+      "area": "miyagi",
+      "title": "第22回 花山雪っこまつり2027｜1月30・31日 栗原でスノーモービル雪上乗車体験",
+      "url": "https://careventnavi.jp/hanayama-yukikko-matsuri-20270130/",
+      "source": "Car Event NAVI宮城",
+      "category": "祭り・伝統",
+      "startDate": "2027-01-30",
+      "endDate": "2027-01-30",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "宮城県（詳細会場は公式確認）",
+      "desc": "子供向けイベント 1月30日〜1月31日 宮城県 📍 宮城県・栗原市 2027年1月30・31日、宮城県栗原市の花山雪っこまつり。",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2026-12-31"
+    },
+    {
       "id": "ev_8ce0cafc58",
       "area": "kanto",
       "title": "第2回なかはらまるまる防災博｜1月30日 武蔵小杉で働く車が10台以上集合",
@@ -8376,6 +8606,29 @@
       "firstSeen": "2026-12-20"
     },
     {
+      "id": "ev_da717d11b8",
+      "area": "kanto",
+      "title": "自衛隊×音楽堂2027｜1月31日 福島市で車両試乗・記念撮影",
+      "url": "https://careventnavi.jp/jsdf-fukushima-ongakudo-20270131/",
+      "source": "Car Event NAVI福島",
+      "category": "車・バイク・レース",
+      "startDate": "2027-01-31",
+      "endDate": "2027-01-31",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "福島県（詳細会場は公式確認）",
+      "desc": "子供向けイベント 1月31日 福島県 📍 福島県・福島市 2027年1月31日、福島市のふくしん夢の音楽堂で車両試乗・記念撮影、音楽隊コンサートなどを開催予定。",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2026-12-31"
+    },
+    {
       "id": "ev_80967836b5",
       "area": "miyagi",
       "title": "若きクリエーター展＆職業体験フェスタ2027",
@@ -8397,6 +8650,29 @@
       "isOfficial": true,
       "pubDate": "",
       "firstSeen": "2026-12-29"
+    },
+    {
+      "id": "ev_2be22330b3",
+      "area": "kanto",
+      "title": "GAZOO Racing Rally Challenge いわて雫石2027｜2月6・7日 小岩井農場",
+      "url": "https://careventnavi.jp/gazoo-racing-rally-challenge-iwate-shizukuishi-20270206/",
+      "source": "Car Event NAVI岩手",
+      "category": "車・バイク・レース",
+      "startDate": "2027-02-06",
+      "endDate": "2027-02-06",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "岩手県（詳細会場は公式確認）",
+      "desc": "大人向けイベント 2月6日〜2月7日 岩手県 📍 岩手県・雫石町 2027年2月6・7日、岩手県の小岩井農場でラリーチャレンジ開幕戦を開催予定。",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2026-12-31"
     },
     {
       "id": "ev_b42b1cb770",
@@ -9274,19 +9550,23 @@
     }
   ],
   "validation": {
-    "checked": 415,
-    "kept": 403,
+    "checked": 431,
+    "kept": 415,
     "dropped": [
       {
         "title": "蔵王樹氷まつり2027",
         "reason": "明示年2027>開催年2026"
       },
       {
-        "title": "ガラスのお正月展2027",
+        "title": "2027 地だこ・ふぐ祭り（大原漁港 港の朝市）",
         "reason": "明示年2027>開催年2026"
       },
       {
         "title": "もてぎチャンピオンカップレース2027 第1戦｜3月13・14日 栃木でフォーミュラ・実車レース",
+        "reason": "明示年2027>開催年2026"
+      },
+      {
+        "title": "ガラスのお正月展2027",
         "reason": "明示年2027>開催年2026"
       },
       {
@@ -9322,27 +9602,35 @@
         "reason": "販売店主催の小規模イベント"
       },
       {
+        "title": "TEIN車高調フェア｜2027年2月6・7日 スーパーオートバックス厚木",
+        "reason": "販売店主催の小規模イベント"
+      },
+      {
+        "title": "クロストレック tb実車展示｜2027年2月6・7日 神奈川スバル 戸塚店",
+        "reason": "販売店主催の小規模イベント"
+      },
+      {
+        "title": "もてぎカートレース2027 Round1｜3月21日 栃木・北ショートコース",
+        "reason": "重複"
+      },
+      {
         "title": "1時間で16haに農薬散布！DJI製農薬散布ドローンの無料実演会を宮城県栗原市にて6月27日（月）／28日（火）に開催",
         "reason": "曜日不一致"
       }
     ],
     "repaired": [
       {
-        "title": "2027ポッキリレース｜1月2日 宮城・アトムサーキット",
-        "detail": "2026-12-29→2027-01-02"
-      },
-      {
-        "title": "FDREAM GAMES 2027 スプリントRd.1・2・3｜1月10日 F.ドリーム平塚",
-        "detail": "2026-12-29→2027-01-10"
+        "title": "くろかわ冬まつり2027｜1月23日 横手でスノーモービルそり体験",
+        "detail": "2026-12-30→2027-01-23"
       },
       {
         "title": "もてぎカートレース2027 Round1｜3月21日 栃木・北ショートコース",
         "detail": "2026-12-30→2027-03-21"
       }
     ],
-    "venuePlaceholder": 102,
-    "pastKept": 20,
-    "futureKept": 383
+    "venuePlaceholder": 112,
+    "pastKept": 23,
+    "futureKept": 392
   },
   "discoveredSources": [
     {
@@ -9438,6 +9726,14 @@
     "tvi.jp": "2026-12-30",
     "town.ogawara.miyagi.jp": "2026-12-30",
     "city.minamisoma.lg.jp": "2026-12-30",
-    "matsudoeki.net": "2026-12-30"
+    "matsudoeki.net": "2026-12-30",
+    "city.oshu.iwate.jp": "2026-12-31",
+    "ala-date.com": "2026-12-31",
+    "yamamoto-ichigo.com": "2026-12-31",
+    "kanko-hanamaki.ne.jp": "2026-12-31",
+    "kanchokai.net": "2026-12-31",
+    "akita-nakaichi.com": "2026-12-31",
+    "hirosaki-fuyusakura.jimdofree.com": "2026-12-31",
+    "keepallsmiles.com": "2026-12-31"
   }
 }
