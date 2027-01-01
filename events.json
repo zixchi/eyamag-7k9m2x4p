@@ -1,7 +1,7 @@
 {
-  "lastUpdated": "2027/01/01 06:40",
-  "count": 428,
-  "newCount": 60,
+  "lastUpdated": "2027/01/02 06:36",
+  "count": 439,
+  "newCount": 71,
   "events": [
     {
       "id": "ev_475fbf6715",
@@ -4466,6 +4466,98 @@
       "firstSeen": "2026-12-20"
     },
     {
+      "id": "ev_2a5597a356",
+      "area": "miyagi",
+      "title": "JAF全日本ジムカーナ選手権2027 第3戦｜6月5・6日 宮城SUGO国際西コース",
+      "url": "https://careventnavi.jp/jaf-gymkhana-round3-sugo-20270605/",
+      "source": "Car Event NAVI宮城",
+      "category": "車・バイク・レース",
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-01",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "スポーツランドSUGO（宮城県村田町）",
+      "desc": "大人向けイベント 6月5日〜6月6日 宮城県 📍 宮城県・村田町 6月5・6日、宮城県村田町のスポーツランドSUGO国際西コースで全日本ジムカーナ選手権2027第3…",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "id": "ev_9c45348d33",
+      "area": "kanto",
+      "title": "JAF全日本ダートトライアル選手権2027 第3戦｜5月15・16日 丸和オートランド那須",
+      "url": "https://careventnavi.jp/jaf-dirt-trial-round3-maruwa-nasu-20270515/",
+      "source": "Car Event NAVI栃木",
+      "category": "車・バイク・レース",
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-01",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "栃木県（詳細会場は公式確認）",
+      "desc": "大人向けイベント 5月15日〜5月16日 栃木県 📍 栃木県・那須塩原市 5月15・16日…",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "id": "ev_b3c86e9bf9",
+      "area": "miyagi",
+      "title": "「良い年にできれば」県内で初日の出や年賀状の配達出発式 新年の幕開け祝う＜宮城＞（2027年1月1日掲載）",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1fcm9wSmwybS0yTEphcjlWdWJjSjVUWDZ2UlpTc0xXT3doZlVBX0pNRHZrRGJXdEVBdGxYQUplbzBvOF9zU0VfU0lsa1Fmb3Exb1NaaDVKd2hubVgzZnV5dXEwckNlZ1RWc0E2N0FMWDlPZkdDdDNydUgyOW9KWkU?oc=5",
+      "source": "日テレNEWS NNN",
+      "category": "祭り・伝統",
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-01",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "宮城県内（詳細会場は公式確認）",
+      "desc": "「良い年にできれば」県内で初日の出や年賀状の配達出発式 新年の幕開け祝う＜宮城＞（2027年1月1日掲載） 日テレNEWS NNN",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "2027-01-01",
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "id": "ev_9ab1974a3d",
+      "area": "kanto",
+      "title": "【関東】2027年1月1日～3日｜お正月開催の無料イベント11選 獅子舞＆花火＆だるま市も",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9TUGZqd1dELVNPemR2NGlVZE9VYkJaMG5zTENZODhIYXV0czVPV0ktaXVuLUhmaU5fSG10NU9ZTnVXYXVPdkRyV1RmTDhnbzdmU1E?oc=5",
+      "source": "いこーよニュース",
+      "category": "祭り・伝統",
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-03",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "会場は公式ページ参照",
+      "desc": "【関東】2027年1月1日～3日｜お正月開催の無料イベント11選 獅子舞＆花火＆だるま市も いこーよニュース",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "2026-12-30",
+      "firstSeen": "2027-01-02"
+    },
+    {
       "id": "ev_43a75a39e7",
       "area": "kanto",
       "title": "あしかがフラワーパーク ドローンショー2026（600機）",
@@ -4487,6 +4579,29 @@
       "isOfficial": false,
       "pubDate": "",
       "firstSeen": "2026-12-20"
+    },
+    {
+      "id": "ev_8cc0a5b79c",
+      "area": "kanto",
+      "title": "せど森の宴 スノーモービル雪原ツーリング｜1月30日 福島・昭和村で宿泊付き同乗体験",
+      "url": "https://careventnavi.jp/sedomori-snowmobile-showa-20270130/",
+      "source": "Car Event NAVI福島",
+      "category": "車・バイク・レース",
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-01",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "福島県（詳細会場は公式確認）",
+      "desc": "子供向けイベント 1月30日 福島県 📍 福島県・昭和村 福島県昭和村で1月30日、ガイド運転のスノーモービルに同乗する雪原体験。",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2027-01-02"
     },
     {
       "id": "ev_7ccbc5064c",
@@ -4641,7 +4756,7 @@
       "desc": "元旦の朝焼けと離発着機の撮影チャンス。車移動でアクセス良好。",
       "img": "https://www.sendai-airport.co.jp/assets/suzumemanzyu_1.jpg",
       "imgVer": 8,
-      "isRec": true,
+      "isRec": false,
       "recReason": "航空機・基地公開の重要撮影チャンス",
       "isIllumOnly": false,
       "isTentative": false,
@@ -5064,6 +5179,29 @@
       "firstSeen": "2026-12-20"
     },
     {
+      "id": "ev_36feee071c",
+      "area": "kanto",
+      "title": "宇都宮市東消防署 防災フェア2027｜1月17日 ベルモールで救急車両見学・体験搭乗",
+      "url": "https://careventnavi.jp/utsunomiya-higashi-fire-disaster-fair-bellmall-20270117/",
+      "source": "Car Event NAVI栃木",
+      "category": "車・バイク・レース",
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-01",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "栃木県（詳細会場は公式確認）",
+      "desc": "子供向けイベント 1月17日 栃木県 📍 栃木県・宇都宮市 1月17日、栃木県宇都宮市のベルモールで東消防署防災フェア。救急車両見学・体験搭乗、応急処置体験。",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2027-01-02"
+    },
+    {
       "id": "ev_8c113f7a4c",
       "area": "miyagi",
       "title": "張海輪雑技団新春スペシャル 中国雑技団ショー（イオンモール新利府）",
@@ -5099,7 +5237,7 @@
       "deadline": "",
       "venue": "印西市",
       "desc": "年齢問わず 季節の催し・お祭り",
-      "img": "",
+      "img": "https://img.kyodoco.com/6ec7303de00e7acf785a/0.webp",
       "imgVer": 8,
       "isRec": false,
       "recReason": "",
@@ -8491,6 +8629,29 @@
       "firstSeen": "2026-12-20"
     },
     {
+      "id": "ev_f1ae121294",
+      "area": "kanto",
+      "title": "高所設備の補修に産業用ドローンを活用。SABOT-3 BLOCK2の無料実演・操作体験会を1月29日・3月12日に横浜・鶴見で開催",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBCajdZZmhfcXNUNHpSaVN3Y2JWRHQ2Z2hWUDdDdEVBQXN1QktlVHlLT0QxV0pLNTh1cTFBRmxNd09SMG5oSHU3XzcwbjBaWWIzUlJFS18zSlJJYUJ3aGlodm9oQnNGeWVScC1z?oc=5",
+      "source": "PR TIMES",
+      "category": "ドローン",
+      "startDate": "2027-01-29",
+      "endDate": "2027-01-29",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "会場は公式ページ参照",
+      "desc": "高所設備の補修に産業用ドローンを活用。SABOT-3 BLOCK2の無料実演・操作体験会を1月29日・3月12日に横浜・鶴見で開催 PR TIMES",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "2026-12-24",
+      "firstSeen": "2027-01-02"
+    },
+    {
       "id": "ev_a79ce1ca11",
       "area": "kanto",
       "title": "四季の里 冬の花火大会",
@@ -8949,6 +9110,29 @@
       "isOfficial": false,
       "pubDate": "",
       "firstSeen": "2026-12-20"
+    },
+    {
+      "id": "ev_0fbdb5205f",
+      "area": "kanto",
+      "title": "東京メトロ 綾瀬車両基地 5000系見学会（2027年2月13日）",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE4xMVMwRTl1ZzVoZ2FPMmtRbVJLMUs3cWJfRFRVNDBSM1FoQjYyZ0pVTlIyeTctZVV5REtRdG53VEllMVRnQ1dxTHYwLUU?oc=5",
+      "source": "Tetsudo.com（鉄道コム）",
+      "category": "航空・空港",
+      "startDate": "2027-02-13",
+      "endDate": "2027-02-13",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "会場は公式ページ参照",
+      "desc": "東京メトロ 綾瀬車両基地 5000系見学会（2027年2月13日） Tetsudo.com（鉄道コム）",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "2026-11-06",
+      "firstSeen": "2027-01-02"
     },
     {
       "id": "ev_e41266aebf",
@@ -9595,6 +9779,29 @@
       "firstSeen": "2026-12-20"
     },
     {
+      "id": "ev_cedb998ec1",
+      "area": "kanto",
+      "title": "東北ダートトライアル IN KIRIYANAI 2027｜7月17・18日 全日本ダートトライアル第5戦",
+      "url": "https://careventnavi.jp/jaf-dirt-trial-round5-kiriyanai-20270717/",
+      "source": "Car Event NAVI青森",
+      "category": "車・バイク・レース",
+      "startDate": "2027-07-17",
+      "endDate": "2027-07-17",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "青森県（詳細会場は公式確認）",
+      "desc": "大人向けイベント 7月17日〜7月18日 青森県 📍 青森県・五戸町 2027年7月17・18日…",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2027-01-02"
+    },
+    {
       "id": "ev_a358e0d683",
       "area": "kanto",
       "title": "「山形花笠まつり」",
@@ -9616,6 +9823,52 @@
       "isOfficial": false,
       "pubDate": "",
       "firstSeen": "2026-12-30"
+    },
+    {
+      "id": "ev_939b82caa7",
+      "area": "miyagi",
+      "title": "Radical Cup Japan 2027 最終戦｜8月7・8日 宮城・スポーツランドSUGO",
+      "url": "https://careventnavi.jp/radical-cup-japan-sugo-20270807/",
+      "source": "Car Event NAVI宮城",
+      "category": "車・バイク・レース",
+      "startDate": "2027-08-07",
+      "endDate": "2027-08-07",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "スポーツランドSUGO（宮城県村田町）",
+      "desc": "大人向けイベント 8月7日〜8月8日 宮城県 📍 宮城県・村田町 2027年8月7・8日にスポーツランドSUGOでラディカルカップジャパン最終戦を開催予定。",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "id": "ev_bce2c6ca3f",
+      "area": "kanto",
+      "title": "MSCCラリー in 福島 2027｜10月1〜3日 全日本ラリー選手権第7戦",
+      "url": "https://careventnavi.jp/mscc-rally-fukushima-20271001/",
+      "source": "Car Event NAVI福島",
+      "category": "車・バイク・レース",
+      "startDate": "2027-10-01",
+      "endDate": "2027-10-03",
+      "time": "時間は公式参照",
+      "deadline": "",
+      "venue": "福島県（詳細会場は公式確認）",
+      "desc": "大人向けイベント 10月1日〜10月3日 福島県 2027年10月1〜3日、福島県で全日本ラリー選手権第7戦・MSCCラリー in 福島 2027を開催予定。",
+      "img": "",
+      "imgVer": 8,
+      "isRec": false,
+      "recReason": "",
+      "isIllumOnly": false,
+      "isTentative": false,
+      "isOfficial": false,
+      "pubDate": "",
+      "firstSeen": "2027-01-02"
     },
     {
       "id": "ev_7f1508791e",
@@ -9849,19 +10102,11 @@
     }
   ],
   "validation": {
-    "checked": 441,
-    "kept": 428,
+    "checked": 449,
+    "kept": 439,
     "dropped": [
       {
         "title": "蔵王樹氷まつり2027",
-        "reason": "明示年2027>開催年2026"
-      },
-      {
-        "title": "SRO Japan Cup 2027 開幕戦｜5月15・16日 もてぎでGTカーレース開催予定",
-        "reason": "明示年2027>開催年2026"
-      },
-      {
-        "title": "もてぎ2&4レース2027｜4月17・18日 スーパーフォーミュラ第3・4戦と全日本ロードレース",
         "reason": "明示年2027>開催年2026"
       },
       {
@@ -9899,25 +10144,12 @@
       {
         "title": "クロストレック tb実車展示｜2027年2月6・7日 神奈川スバル 戸塚店",
         "reason": "販売店主催の小規模イベント"
-      },
-      {
-        "title": "1時間で16haに農薬散布！DJI製農薬散布ドローンの無料実演会を宮城県栗原市にて6月27日（月）／28日（火）に開催",
-        "reason": "曜日不一致"
       }
     ],
-    "repaired": [
-      {
-        "title": "大井署 110番広報キャンペーン2027｜1月9日 品川でパトカー・消防車・道路パトロールカー展示",
-        "detail": "2026-12-31→2027-01-09"
-      },
-      {
-        "title": "第42回からむし織の里雪まつり2027｜2月21日 福島・昭和村でスノーモービル体験",
-        "detail": "2026-12-31→2027-02-21"
-      }
-    ],
-    "venuePlaceholder": 119,
-    "pastKept": 28,
-    "futureKept": 400
+    "repaired": [],
+    "venuePlaceholder": 128,
+    "pastKept": 48,
+    "futureKept": 391
   },
   "discoveredSources": [
     {
@@ -10029,6 +10261,14 @@
     "akihaku.jp": "2027-01-01",
     "santa-farm.jp": "2027-01-01",
     "reserva.be": "2027-01-01",
-    "smt.jp": "2027-01-01"
+    "smt.jp": "2027-01-01",
+    "housing-reformfair.com": "2027-01-02",
+    "note.com": "2027-01-02",
+    "wig-yuki.co.jp": "2027-01-02",
+    "sokkuri3.com": "2027-01-02",
+    "hiroshige-tendo.jp": "2027-01-02",
+    "yamagata-q1.com": "2027-01-02",
+    "ayu-m.jp": "2027-01-02",
+    "ibc.co.jp": "2027-01-02"
   }
 }
